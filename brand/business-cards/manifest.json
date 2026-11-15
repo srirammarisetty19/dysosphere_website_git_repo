@@ -1,0 +1,177 @@
+{
+  "company": {
+    "name": "DysoSphere",
+    "product": "SphereX",
+    "phoneRaw": "+919866646713",
+    "phoneDisplay": "+91 98666 46713",
+    "email": "contact@dysosphere.ai",
+    "website": "dysosphere.ai",
+    "url": "https://dysosphere.ai"
+  },
+  "profiles": [
+    {
+      "id": "sriram",
+      "name": "Sriram Marisetty",
+      "lastName": "Marisetty",
+      "firstName": "Sriram",
+      "initials": "SM",
+      "role": "Co-Founder",
+      "phoneRaw": "+919491797226",
+      "phoneDisplay": "+91 94917 97226",
+      "companyPhoneDisplay": "+91 98666 46713",
+      "email": "sriram.marisetty@dysosphere.ai",
+      "companyEmail": "contact@dysosphere.ai",
+      "website": "dysosphere.ai"
+    },
+    {
+      "id": "akash",
+      "name": "Akash Pahariya",
+      "lastName": "Pahariya",
+      "firstName": "Akash",
+      "initials": "AP",
+      "role": "Co-Founder",
+      "phoneRaw": "+919425112482",
+      "phoneDisplay": "+91 94251 12482",
+      "companyPhoneDisplay": "+91 98666 46713",
+      "email": "akash.pahariya@dysosphere.ai",
+      "companyEmail": "contact@dysosphere.ai",
+      "website": "dysosphere.ai"
+    },
+    {
+      "id": "mayank",
+      "name": "Mayank Sensharma",
+      "lastName": "Sensharma",
+      "firstName": "Mayank",
+      "initials": "MS",
+      "role": "Co-Founder",
+      "phoneRaw": "+919875557630",
+      "phoneDisplay": "+91 98755 57630",
+      "companyPhoneDisplay": "+91 98666 46713",
+      "email": "mayank.sensharma@dysosphere.ai",
+      "companyEmail": "contact@dysosphere.ai",
+      "website": "dysosphere.ai"
+    },
+    {
+      "id": "company",
+      "name": "DysoSphere",
+      "lastName": "DysoSphere",
+      "firstName": "SphereX",
+      "initials": "DS",
+      "role": "Private AI &amp; Smart NAS",
+      "phoneRaw": "+919866646713",
+      "phoneDisplay": "+91 98666 46713",
+      "companyPhoneDisplay": "+91 98666 46713",
+      "email": "contact@dysosphere.ai",
+      "companyEmail": "contact@dysosphere.ai",
+      "website": "dysosphere.ai",
+      "isCompany": true
+    }
+  ],
+  "files": [
+    {
+      "version": "v1",
+      "side": "front",
+      "profile": "all",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v1_front.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v1_front_bleed.svg"
+    },
+    {
+      "version": "v1",
+      "side": "back",
+      "profile": "sriram",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v1_back_sriram.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v1_back_sriram_bleed.svg"
+    },
+    {
+      "version": "v1",
+      "side": "back",
+      "profile": "akash",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v1_back_akash.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v1_back_akash_bleed.svg"
+    },
+    {
+      "version": "v1",
+      "side": "back",
+      "profile": "mayank",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v1_back_mayank.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v1_back_mayank_bleed.svg"
+    },
+    {
+      "version": "v1",
+      "side": "back",
+      "profile": "company",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v1_back_company.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v1_back_company_bleed.svg"
+    },
+    {
+      "version": "v2",
+      "side": "front",
+      "profile": "all",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v2_front.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v2_front_bleed.svg"
+    },
+    {
+      "version": "v2",
+      "side": "back",
+      "profile": "sriram",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v2_back_sriram.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v2_back_sriram_bleed.svg"
+    },
+    {
+      "version": "v2",
+      "side": "back",
+      "profile": "akash",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v2_back_akash.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v2_back_akash_bleed.svg"
+    },
+    {
+      "version": "v2",
+      "side": "back",
+      "profile": "mayank",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v2_back_mayank.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v2_back_mayank_bleed.svg"
+    },
+    {
+      "version": "v2",
+      "side": "back",
+      "profile": "company",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v2_back_company.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v2_back_company_bleed.svg"
+    },
+    {
+      "version": "v3",
+      "side": "front",
+      "profile": "all",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v3_front.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v3_front_bleed.svg"
+    },
+    {
+      "version": "v3",
+      "side": "back",
+      "profile": "sriram",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v3_back_sriram.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v3_back_sriram_bleed.svg"
+    },
+    {
+      "version": "v3",
+      "side": "back",
+      "profile": "akash",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v3_back_akash.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v3_back_akash_bleed.svg"
+    },
+    {
+      "version": "v3",
+      "side": "back",
+      "profile": "mayank",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v3_back_mayank.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v3_back_mayank_bleed.svg"
+    },
+    {
+      "version": "v3",
+      "side": "back",
+      "profile": "company",
+      "trimSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg/v3_back_company.svg",
+      "bleedSvg": "/Users/srirammarisetty/Desktop/NAS/git_releases/website/dysosphere_website_git_repo/brand/business-cards/svg_bleed/v3_back_company_bleed.svg"
+    }
+  ]
+}
