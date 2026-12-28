@@ -24,8 +24,8 @@ export default function TermsPage() {
         </p>
         <div className="mk-prose" style={{ marginTop: 32 }}>
           <p>
-            These terms apply to your use of the dysosphere.ai website. Purchases of SphereX hardware and related services
-            are governed by the separate agreement provided with your quote.
+            These terms apply to your use of the dysosphere.ai website. SphereX pilots, software deployments, hardware
+            purchases and managed services are governed by the separate written agreement provided with your proposal.
           </p>
 
           <h2>Using this website</h2>
@@ -36,8 +36,8 @@ export default function TermsPage() {
 
           <h2>Information on this site</h2>
           <p>
-            We work to keep product information accurate, but features, specifications and availability may change.
-            Example conversations and figures shown on the site are illustrative. Product images are representative.
+            We work to keep product information accurate, but features, pricing and availability may change. Example
+            conversations and figures shown on the site are illustrative.
           </p>
 
           <h2>Intellectual property</h2>

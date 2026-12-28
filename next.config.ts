@@ -13,15 +13,17 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // The marketing site used to be static HTML in /public. It now lives in
-  // src/app/(marketing). Keep old URLs working for bookmarks and search engines.
+  // Clean redirects for legacy & consolidated marketing routes.
   async redirects() {
     return [
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/about.html", destination: "/about", permanent: true },
-      { source: "/contact.html", destination: "/contact", permanent: true },
-      { source: "/product.html", destination: "/product", permanent: true },
-      { source: "/solutions.html", destination: "/solutions", permanent: true },
+      { source: "/contact", destination: "/get-started", permanent: true },
+      { source: "/contact.html", destination: "/get-started", permanent: true },
+      { source: "/product", destination: "/#platform", permanent: true },
+      { source: "/product.html", destination: "/#platform", permanent: true },
+      { source: "/solutions", destination: "/#use-cases", permanent: true },
+      { source: "/solutions.html", destination: "/#use-cases", permanent: true },
     ];
   },
 };

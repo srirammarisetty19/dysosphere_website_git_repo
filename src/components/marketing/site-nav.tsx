@@ -1,7 +1,8 @@
 "use client";
 
 // ============================================================================
-// Marketing navigation — sticky, blurs on scroll, mobile drawer, sign-in menu
+// Marketing navigation — RouterPlus-style top pilot bar + clean sticky nav,
+// preserving the Sphere AI / SphereX Storage sign-in dropdown for existing users.
 // ============================================================================
 
 import Link from "next/link";
@@ -9,7 +10,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, HardDrive, Menu, MessageSquare, X } from "lucide-react";
 import { DSLogo } from "@/components/ui/ds-logo";
-import { NAV_LINKS, QUOTE_HREF } from "./site";
+import { BOOK_DEMO_URL, GET_STARTED_HREF, NAV_LINKS } from "./site";
 
 const SIGN_IN_OPTIONS = [
   {
@@ -29,8 +30,6 @@ const SIGN_IN_OPTIONS = [
 function rememberService(service: string) {
   try {
     localStorage.setItem("spherex_service", service);
-    // The website and the SphereX API share one origin, so /login can go
-    // straight to username + password (same as the legacy gateway).
     localStorage.setItem("spherex_server", window.location.origin);
   } catch {
     /* storage unavailable — non-critical */
@@ -42,6 +41,7 @@ export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [signInOpen, setSignInOpen] = useState(false);
+  const [bannerVisible, setBannerVisible] = useState(true);
   const signInRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -51,7 +51,6 @@ export function SiteNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close menus on route change (adjust state during render — no effect needed)
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
     setLastPath(pathname);
@@ -59,7 +58,6 @@ export function SiteNav() {
     setSignInOpen(false);
   }
 
-  // Close sign-in dropdown on outside click / Escape
   useEffect(() => {
     if (!signInOpen) return;
     const onDown = (e: MouseEvent) => {
@@ -74,102 +72,151 @@ export function SiteNav() {
     };
   }, [signInOpen]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => !href.startsWith("/#") && (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <header className="mk-nav" data-scrolled={scrolled} data-open={open}>
-      <div className="mk-container mk-nav-inner">
-        <Link href="/" className="mk-logo" aria-label="DysoSphere SphereX — home" id="nav-logo">
-          <DSLogo size={20} className="mk-logo-mark" />
-          <span className="mk-logo-sep" aria-hidden="true" />
-          <span>SphereX</span>
-        </Link>
+    <>
+      {bannerVisible && (
+        <div className="mk-banner" role="region" aria-label="Pilot offer">
+          <div className="mk-container mk-banner-inner">
+            <span className="mk-banner-tag">Pilot</span>
+            <p className="mk-banner-text">
+              30-day office pilots from <strong>₹50,000</strong> — 100% refundable if we miss the agreed goals.
+            </p>
+            <Link href={`${GET_STARTED_HREF}?plan=pilot`} className="mk-banner-link" id="banner-pilot">
+              Get started <ArrowRight size={13} />
+            </Link>
+            <button
+              type="button"
+              className="mk-banner-close"
+              aria-label="Dismiss announcement"
+              onClick={() => setBannerVisible(false)}
+            >
+              <X size={14} />
+            </button>
+          </div>
+        </div>
+      )}
 
-        <nav aria-label="Main" className="mk-nav-links">
+      <header className="mk-nav" data-scrolled={scrolled} data-open={open}>
+        <div className="mk-container mk-nav-inner">
+          <Link href="/" className="mk-logo" aria-label="DysoSphere — home" id="nav-logo">
+            <DSLogo size={20} className="mk-logo-mark" />
+            <span>DysoSphere</span>
+          </Link>
+
+          <nav aria-label="Main" className="mk-nav-links">
+            {NAV_LINKS.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                id={`nav-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
+                aria-current={isActive(l.href) ? "page" : undefined}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="mk-nav-actions">
+            <div className="mk-signin" ref={signInRef}>
+              <button
+                type="button"
+                className="mk-btn mk-btn-ghost mk-btn-sm"
+                aria-haspopup="menu"
+                aria-expanded={signInOpen}
+                onClick={() => setSignInOpen((v) => !v)}
+                id="nav-signin"
+              >
+                Login <ChevronDown size={14} />
+              </button>
+              {signInOpen && (
+                <div className="mk-signin-menu" role="menu">
+                  {SIGN_IN_OPTIONS.map(({ service, title, desc, Icon }) => (
+                    <a
+                      key={service}
+                      role="menuitem"
+                      href={`/login?service=${service}`}
+                      onClick={() => rememberService(service)}
+                      id={`nav-signin-${service}`}
+                    >
+                      <Icon size={18} />
+                      <div>
+                        <strong>{title}</strong>
+                        <span>{desc}</span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <a
+              href={BOOK_DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mk-btn mk-btn-secondary mk-btn-sm"
+              id="nav-book-demo"
+            >
+              Book a demo
+            </a>
+
+            <Link href={GET_STARTED_HREF} className="mk-btn mk-btn-primary mk-btn-sm" id="nav-get-started">
+              Get started
+            </Link>
+          </div>
+
+          <button
+            type="button"
+            className="mk-nav-toggle"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            id="nav-toggle"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+
+        <div className="mk-mobile-menu">
+          <Link
+            href="/"
+            className="mk-mobile-link"
+            aria-current={pathname === "/" ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            Home
+          </Link>
           {NAV_LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              id={`nav-${l.label.toLowerCase()}`}
+              className="mk-mobile-link"
               aria-current={isActive(l.href) ? "page" : undefined}
+              onClick={() => setOpen(false)}
             >
               {l.label}
             </Link>
           ))}
-        </nav>
-
-        <div className="mk-nav-actions">
-          <div className="mk-signin" ref={signInRef}>
-            <button
-              type="button"
-              className="mk-btn mk-btn-ghost mk-btn-sm"
-              aria-haspopup="menu"
-              aria-expanded={signInOpen}
-              onClick={() => setSignInOpen((v) => !v)}
-              id="nav-signin"
+          <div className="mk-actions">
+            <a href="/login?service=ai" className="mk-btn mk-btn-ghost" onClick={() => rememberService("ai")}>
+              Login
+            </a>
+            <a
+              href={BOOK_DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mk-btn mk-btn-secondary"
+              onClick={() => setOpen(false)}
             >
-              Login <ChevronDown size={14} />
-            </button>
-            {signInOpen && (
-              <div className="mk-signin-menu" role="menu">
-                {SIGN_IN_OPTIONS.map(({ service, title, desc, Icon }) => (
-                  <a
-                    key={service}
-                    role="menuitem"
-                    href={`/login?service=${service}`}
-                    onClick={() => rememberService(service)}
-                    id={`nav-signin-${service}`}
-                  >
-                    <Icon size={18} />
-                    <div>
-                      <strong>{title}</strong>
-                      <span>{desc}</span>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            )}
+              Book a demo
+            </a>
+            <Link href={GET_STARTED_HREF} className="mk-btn mk-btn-primary" onClick={() => setOpen(false)}>
+              Get started <ArrowRight size={16} />
+            </Link>
           </div>
-          <Link href={QUOTE_HREF} className="mk-btn mk-btn-primary mk-btn-sm" id="nav-quote">
-            Request a quote
-          </Link>
         </div>
-
-        <button
-          type="button"
-          className="mk-nav-toggle"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          id="nav-toggle"
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </div>
-
-      <div className="mk-mobile-menu">
-        <Link href="/" className="mk-mobile-link" aria-current={pathname === "/" ? "page" : undefined}>
-          Home
-        </Link>
-        {NAV_LINKS.map((l) => (
-          <Link
-            key={l.href}
-            href={l.href}
-            className="mk-mobile-link"
-            aria-current={isActive(l.href) ? "page" : undefined}
-          >
-            {l.label}
-          </Link>
-        ))}
-        <div className="mk-actions">
-          <a href="/login?service=ai" className="mk-btn mk-btn-secondary" onClick={() => rememberService("ai")}>
-            Login
-          </a>
-          <Link href={QUOTE_HREF} className="mk-btn mk-btn-primary">
-            Request a quote <ArrowRight size={16} />
-          </Link>
-        </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

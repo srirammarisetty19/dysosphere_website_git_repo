@@ -1,31 +1,64 @@
 // ============================================================================
-// /about — mission, why cloud AI is broken, values, founders (no photos)
+// /about — mission, why cloud AI falls short, values, founders (names & emails
+// only, no photos or LinkedIn links per founder preference).
 // ============================================================================
 
 import type { Metadata } from "next";
-import { Ban, Boxes, EyeOff, Globe, HandCoins, Lock, Mail, ShieldCheck, Users } from "lucide-react";
+import { Ban, Boxes, EyeOff, Globe, HandCoins, Lock, Mail, MapPin, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { CtaBand, SectionHead } from "@/components/marketing/blocks";
-import { CONTACT_EMAIL, FOUNDERS } from "@/components/marketing/site";
+import { CITIES_LABEL, CONTACT_EMAIL, EVENT_PROOF_LABEL, FOUNDERS } from "@/components/marketing/site";
 
 export const metadata: Metadata = {
-  title: "About us — the team behind SphereX",
+  title: "About DysoSphere — full-stack private AI for businesses",
   description:
-    "DysoSphere builds SphereX so every business can use AI on its own hardware, with its data under its own control. Meet the founders.",
+    "DysoSphere builds full-stack private AI — software, agent harness, workflows and optional on-premise hardware — so businesses can run AI without sending their data to the cloud.",
   alternates: { canonical: "/about" },
 };
 
 const PROBLEMS = [
-  { Icon: EyeOff, title: "Privacy erosion", body: "Every cloud AI conversation can feed someone else's model. Your files and know-how become their product." },
-  { Icon: HandCoins, title: "Subscription fatigue", body: "Per-seat AI, cloud storage, per-token APIs — the bills compound forever, and you never own anything." },
-  { Icon: Lock, title: "Vendor lock-in", body: "Files on one platform, AI history on another. Switching is made painful on purpose." },
-  { Icon: Globe, title: "Loss of sovereignty", body: "Your data sits in data centres you don't control, under jurisdictions and policies that can change." },
+  {
+    Icon: EyeOff,
+    title: "Privacy erosion",
+    body: "Sensitive client files pasted into external tools create confidentiality and compliance exposure you can't easily undo.",
+  },
+  {
+    Icon: HandCoins,
+    title: "Compounding bills",
+    body: "Per-seat subscriptions, cloud storage and per-token API charges grow every month as your team adopts more workflows.",
+  },
+  {
+    Icon: Lock,
+    title: "Vendor lock-in",
+    body: "Documents in one cloud, chat history in another, automations in a third — switching becomes painful by design.",
+  },
+  {
+    Icon: Globe,
+    title: "Engineering gap",
+    body: "Raw LLM APIs aren't a product. Turning models into reliable daily workflows takes infrastructure and harness engineering.",
+  },
 ];
 
 const VALUES = [
-  { Icon: ShieldCheck, title: "Privacy first", body: "No telemetry, no analytics, no data collection. SphereX never phones home." },
-  { Icon: Boxes, title: "Open architecture", body: "Open models and open standards. Your hardware, your choice." },
-  { Icon: Ban, title: "No rent-seeking", body: "Buy once and own it. No per-token fees and no “free trial ended” messages." },
-  { Icon: Users, title: "Built with customers", body: "We build alongside the businesses that use SphereX every day." },
+  {
+    Icon: ShieldCheck,
+    title: "Privacy first",
+    body: "Zero telemetry, zero cloud AI relay. Your files and prompts stay inside your office network.",
+  },
+  {
+    Icon: Boxes,
+    title: "Open architecture",
+    body: "Open models (Gemma, Llama, Qwen, Mistral) and open standards — deploy on your own hardware or ours.",
+  },
+  {
+    Icon: Ban,
+    title: "No token rent",
+    body: "Unlimited local inference with ₹0 per-token fees, backed by clear, risk-reversed 30-day pilots.",
+  },
+  {
+    Icon: Users,
+    title: "Built with customers",
+    body: "We work directly with every team — wiring workflows, training staff and supporting you locally.",
+  },
 ];
 
 export default function AboutPage() {
@@ -38,20 +71,29 @@ export default function AboutPage() {
             We believe your intelligence should belong to you.
           </h1>
           <p className="mk-lead">
-            The promise of AI was empowerment. Instead, it became a data-extraction engine: every file and every
-            question feeds someone else&apos;s model, sold back to you as a subscription. DysoSphere was founded on a
-            simple idea — your AI should run on your hardware, process your data locally, and answer only to you.
+            AI shouldn&apos;t force businesses to hand over their most sensitive documents or pay per-token rent forever.
+            DysoSphere is a full-stack private AI company built on a simple principle: your AI should run inside your
+            office, work on your real workflows, and answer only to you.
           </p>
           <p className="mk-lead">
-            SphereX is the first product of that vision: a device that gives any business a private AI assistant, AI
-            agents and secure storage — in one box, under its own control.
+            Through our SphereX platform — spanning the OS, agent harness, custom workflows and optional on-premise
+            hardware — you can take just the software on servers you already own, or let us deliver and run the entire
+            stack end-to-end.
           </p>
+          <div className="mk-hero-micro" style={{ marginTop: 28 }}>
+            <span>
+              <MapPin size={15} /> {CITIES_LABEL}
+            </span>
+            <span>
+              <Sparkles size={15} /> {EVENT_PROOF_LABEL}
+            </span>
+          </div>
         </div>
       </section>
 
       <section className="mk-section mk-section-alt" aria-labelledby="why-title">
         <div className="mk-container">
-          <SectionHead eyebrow="Why we exist" title={<span id="why-title">Cloud AI is broken for most businesses</span>} />
+          <SectionHead eyebrow="Why we exist" title={<span id="why-title">Cloud AI doesn&apos;t fit every business.</span>} />
           <div className="mk-grid-4">
             {PROBLEMS.map(({ Icon, title, body }) => (
               <article key={title} className="mk-card mk-reveal">
@@ -68,7 +110,7 @@ export default function AboutPage() {
 
       <section className="mk-section" aria-labelledby="values-title">
         <div className="mk-container">
-          <SectionHead eyebrow="Our values" title={<span id="values-title">What we stand for</span>} />
+          <SectionHead eyebrow="Our values" title={<span id="values-title">What we stand for.</span>} />
           <div className="mk-grid-4">
             {VALUES.map(({ Icon, title, body }) => (
               <article key={title} className="mk-card mk-reveal">
@@ -87,8 +129,8 @@ export default function AboutPage() {
         <div className="mk-container">
           <SectionHead
             eyebrow="Founding team"
-            title={<span id="team-title">The people behind DysoSphere</span>}
-            lead="A small team on a big mission: bringing private AI to every business. Reach any of us directly."
+            title={<span id="team-title">The people behind DysoSphere.</span>}
+            lead="A focused engineering team building private AI for businesses across India. Reach any of us directly."
           />
           <div className="mk-grid-3">
             {FOUNDERS.map((f) => (
@@ -105,16 +147,17 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="mk-footnote" style={{ marginTop: 24 }}>
-            General enquiries: <a href={`mailto:${CONTACT_EMAIL}`} className="mk-link">{CONTACT_EMAIL}</a>
+            General enquiries:{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="mk-link" style={{ fontSize: "0.86rem" }}>
+              {CONTACT_EMAIL}
+            </a>
           </p>
         </div>
       </section>
 
       <CtaBand
-        title="Let's build your private AI"
-        lead="Whether you want to deploy SphereX, partner with us or invest — we'd love to hear from you."
-        label="Get in touch"
-        href="/contact"
+        title="Let's build your private AI team."
+        lead="Whether you need software + harness on your own server or a turnkey full-stack deployment, we reply within one business day."
       />
     </>
   );

@@ -1,96 +1,101 @@
 "use client";
 
 // ============================================================================
-// Interactive product demo — tabbed example conversations with SphereX.
+// Interactive product demo — tabbed example workflows running locally on SphereX.
 // Auto-advances until the visitor picks a tab themselves.
 // ============================================================================
 
 import { useEffect, useState } from "react";
-import { CalendarClock, FileText, Globe, Image as ImageIcon, Lock } from "lucide-react";
+import { CalendarClock, FileText, Globe, Lock, MessageCircle, WifiOff } from "lucide-react";
 
 type Demo = {
   id: string;
   title: string;
   desc: string;
   Icon: typeof FileText;
+  offline: boolean;
   question: string;
   answer: React.ReactNode;
-  source?: string;
+  source: string;
 };
 
 const DEMOS: Demo[] = [
   {
     id: "docs",
     title: "Ask your documents",
-    desc: "Answers from your own files, with the exact source.",
+    desc: "Plain-English and Hinglish answers from your own files, with exact citations.",
     Icon: FileText,
-    question: "What's our parental leave policy for employees with 3+ years of tenure?",
+    offline: true,
+    question: "What's our payment-terms and late-fee clause across all active vendor agreements?",
     answer: (
       <>
-        <strong>Parental leave (3+ years tenure):</strong>
+        <strong>Across 12 active vendor agreements:</strong>
         <ul>
-          <li>Primary caregiver: 26 weeks paid</li>
-          <li>Secondary caregiver: 4 weeks paid</li>
-          <li>Plus 12 weeks unpaid, job-protected</li>
+          <li>Standard terms: Net 30 days (9 contracts), Net 45 days (3 contracts)</li>
+          <li>2 agreements include a 1.5% monthly late-payment penalty</li>
+          <li>Highest renewal exposure: Apex-Supply-MSA.pdf (auto-renews 15 May)</li>
         </ul>
       </>
     ),
-    source: "HR-Policy-Handbook.pdf · Section 12.3, page 47",
+    source: "Cited from /Contracts/2025 · 4 files · 0 bytes sent to cloud",
+  },
+  {
+    id: "whatsapp",
+    title: "24×7 WhatsApp receptionist",
+    desc: "Answer enquiries, share pricing, book slots and send reminders automatically.",
+    Icon: MessageCircle,
+    offline: false,
+    question: "Kal subah 10 baje appointment mil sakti hai? Consultation fees kitni hai?",
+    answer: (
+      <>
+        <strong>Ji bilkul — 10:15 AM aur 11:00 AM slots available hain.</strong>
+        <ul>
+          <li>Consultation fee: ₹800</li>
+          <li>Location: Indiranagar branch (parking available)</li>
+          <li>Confirm karne ke liye 10:15 ya 11:00 reply karein</li>
+        </ul>
+      </>
+    ),
+    source: "WhatsApp Business · Replied in 11s · Patient history stays local",
   },
   {
     id: "briefing",
-    title: "Daily briefings, automated",
-    desc: "AI agents that work on a schedule — even while you sleep.",
+    title: "Scheduled daily briefings",
+    desc: "Agents that monitor your folders, invoices and calendars while you sleep.",
     Icon: CalendarClock,
-    question: "Every weekday at 8am, send me a briefing on WhatsApp.",
+    offline: true,
+    question: "Every weekday at 8:00 AM, send me a summary of overdue follow-ups and updated files.",
     answer: (
       <>
-        <strong>Done — scheduled for weekdays at 8:00 AM.</strong> Here&apos;s today&apos;s:
+        <strong>Scheduled for weekdays at 8:00 AM.</strong> Today&apos;s summary:
         <ul>
-          <li>3 meetings — first one is the 10:00 product standup</li>
-          <li>Q3 budget proposal is due tomorrow</li>
-          <li>4 files updated overnight, including Sales-deck v3.2</li>
+          <li>4 client follow-ups due today — 2 waiting on revised quotes</li>
+          <li>₹3.8L in invoices past 30 days (summary sheet attached)</li>
+          <li>6 files updated overnight across /Accounts and /Legal</li>
         </ul>
       </>
     ),
-    source: "Delivered via WhatsApp · processed on your SphereX",
-  },
-  {
-    id: "photos",
-    title: "Search photos by describing them",
-    desc: "On-device vision AI finds images without filenames or tags.",
-    Icon: ImageIcon,
-    question: "Find site photos showing cracks in the walls from last year.",
-    answer: (
-      <>
-        <strong>Found 38 photos</strong> across 6 project folders.
-        <div className="mk-photo-grid" aria-hidden="true">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <i key={i} />
-          ))}
-        </div>
-      </>
-    ),
-    source: "/Projects/2025/Site-Inspections",
+    source: "Automated schedule · Processed locally · ₹0 token fees",
   },
   {
     id: "research",
-    title: "Research the web for you",
-    desc: "A browser agent that visits sites and summarises what it finds.",
+    title: "Autonomous web research",
+    desc: "A browser agent that visits sites, compares vendors and saves structured reports.",
     Icon: Globe,
-    question: "Compare the prices and warranty terms of the 3 shortlisted printer vendors.",
+    offline: false,
+    question: "Compare pricing, SLA and warranty terms for the 3 shortlisted industrial UPS vendors.",
     answer: (
       <>
-        <strong>Visited 9 pages across 3 vendor sites.</strong>
+        <strong>Reviewed 9 product &amp; SLA pages across 3 vendors:</strong>
         <ul>
-          <li>Vendor A — lowest price, 1-year warranty</li>
-          <li>Vendor B — 8% more, 3-year on-site warranty</li>
-          <li>Vendor C — mid-priced, warranty excludes the print head</li>
+          <li>Vendor A — ₹1.45L, 1-year carry-in warranty</li>
+          <li>Vendor B — ₹1.58L, 3-year on-site replacement SLA</li>
+          <li>Vendor C — ₹1.52L, excludes battery pack after year 1</li>
         </ul>
-        Recommendation: Vendor B for the lowest 3-year cost.
+        Recommendation: Vendor B for lowest 3-year total cost.
       </>
     ),
-    source: "Summary saved to /Purchasing/Printers.md",
+    source: "Report saved to /Purchasing/UPS-Comparison.md",
   },
 ];
 
@@ -144,26 +149,25 @@ export function DemoShowcase() {
               <i />
               <i />
             </span>
-            <span>Sphere AI</span>
-            <span className="mk-window-status">
-              <Lock size={12} /> Running locally
+            <span className="mk-mono">Sphere AI</span>
+            <span className="mk-window-status mk-mono">
+              {demo.offline ? <WifiOff size={12} /> : <Lock size={12} />}{" "}
+              {demo.offline ? "Internet: OFF · Local" : "Running locally"}
             </span>
           </div>
           <div className="mk-window-body mk-demo-panel" key={demo.id}>
             <div className="mk-msg-user">{demo.question}</div>
             <div className="mk-msg-ai">
               {demo.answer}
-              {demo.source && (
-                <div>
-                  <span className="mk-msg-src">
-                    <FileText size={12} /> {demo.source}
-                  </span>
-                </div>
-              )}
+              <div>
+                <span className="mk-msg-src mk-mono">
+                  <FileText size={12} /> {demo.source}
+                </span>
+              </div>
             </div>
           </div>
         </div>
-        <p className="mk-demo-note">Example conversations. Names and figures are illustrative.</p>
+        <p className="mk-demo-note">Illustrative workflow examples. We run live offline demos on documents like yours.</p>
       </div>
     </div>
   );

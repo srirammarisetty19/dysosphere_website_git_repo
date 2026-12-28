@@ -25,15 +25,15 @@ export default function PrivacyPage() {
         <div className="mk-prose" style={{ marginTop: 32 }}>
           <p>
             Privacy is the reason DysoSphere exists, so we keep this simple. This policy explains what information we
-            collect through this website (dysosphere.ai) and how we use it. It does not cover data stored on a SphereX
-            device — that data stays on your hardware and is never sent to us.
+            collect through this website (dysosphere.ai) and how we use it. It does not cover data stored on your
+            SphereX deployment — that data stays on your own network and is never sent to us.
           </p>
 
           <h2>What we collect</h2>
           <ul>
             <li>
-              <strong>Information you send us</strong> — when you request a quote or email us, we receive the details you
-              provide, such as your name, email, company, phone number and message.
+              <strong>Information you send us</strong> — when you submit a requirement, request a quote or email us, we
+              receive the details you provide, such as your name, work email, company, phone number and workflow notes.
             </li>
             <li>
               <strong>Basic technical logs</strong> — our servers may keep standard request logs (such as IP address and

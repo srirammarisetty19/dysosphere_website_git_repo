@@ -1,130 +1,230 @@
 // ============================================================================
-// Homepage — follows the "textbook" structure:
-// hero → proof → problem → solution → how it works → outcomes → demo →
-// platform → cost comparison → industries → security → FAQ → final CTA
+// Homepage — clean, RouterPlus-inspired layout positioning DysoSphere as a
+// full-stack private AI company (software + harness only, or full stack).
+//
+// Sections:
+// 1. Hero ("Your own AI team, working inside your office.") + live local preview
+// 2. Proof strip (Bharat AI 2026 · open models · AES-256 · DPDP Ready)
+// 3. 4 terse value cards (offline · 0 bytes · ₹0 tokens · done-for-you)
+// 4. Generic use cases (+ industry examples inline) & interactive preview
+// 5. Full stack vs Software + Harness (#platform)
+// 6. How it works 01–04 (#how-it-works)
+// 7. Hybrid Pricing in ₹ (#pricing) + concise cloud comparison
+// 8. Objection-handling FAQ (#faq)
+// 9. Final CTA band
 // ============================================================================
 
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   BadgeCheck,
   Bot,
-  Briefcase,
+  CalendarClock,
   Check,
   CloudOff,
   Cpu,
-  EyeOff,
-  Factory,
-  FileLock2,
-  FolderUp,
-  GraduationCap,
-  Image as ImageIcon,
+  FileSearch,
+  FolderLock,
+  Globe,
+  IndianRupee,
+  Layers,
   Lock,
   MessageCircle,
-  Plug,
-  RefreshCw,
-  Scale,
-  Search,
+  Server,
   ShieldCheck,
   Sparkles,
-  Stethoscope,
-  Store,
-  Workflow,
+  WifiOff,
+  Wrench,
   X,
 } from "lucide-react";
-import { CtaBand, Faq, QuoteButton, SectionHead, type FaqItem } from "@/components/marketing/blocks";
+import {
+  BookDemoButton,
+  CtaBand,
+  Faq,
+  GetStartedButton,
+  SectionHead,
+  VideoSlot,
+  type FaqItem,
+} from "@/components/marketing/blocks";
 import { DemoShowcase } from "@/components/marketing/demo-showcase";
-import { CONTACT_EMAIL, SITE_URL } from "@/components/marketing/site";
+import { HeroWorkspace } from "@/components/marketing/hero-workspace";
+import {
+  CITIES_LABEL,
+  CONTACT_EMAIL,
+  EVENT_PROOF_LABEL,
+  GET_STARTED_HREF,
+  SITE_URL,
+  VIDEO_URLS,
+} from "@/components/marketing/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "SphereX — Private AI for your business, on your own hardware | DysoSphere" },
+  title: { absolute: "DysoSphere — Full-Stack Private AI for Your Business" },
   alternates: { canonical: "/" },
 };
 
-const OUTCOMES = [
+const CORE_VALUES = [
   {
-    Icon: Search,
-    title: "Find any document in seconds",
-    body: "Search by meaning, not filenames. “The electrician's invoice from March” just works — across PDFs, sheets and scans.",
+    Icon: WifiOff,
+    title: "Works completely offline",
+    body: "AI inference, document search and agents run inside your office network. Unplug the internet and it keeps working.",
   },
   {
-    Icon: Sparkles,
-    title: "Get answers with sources",
-    body: "Ask questions in plain English and get answers drawn from your own files, with the exact page cited.",
+    Icon: CloudOff,
+    title: "0 bytes to the cloud",
+    body: "Files, prompts and conversations stay on your premises. Never sent to external model providers or used for training.",
   },
   {
-    Icon: Workflow,
-    title: "Automate the busywork 24×7",
-    body: "AI agents handle briefings, reports, triage and web research on a schedule — no engineers required.",
+    Icon: IndianRupee,
+    title: "₹0 per-token bills",
+    body: "Run 24×7 autonomous agents and unlimited team queries without compounding per-seat or per-token cloud bills.",
   },
   {
-    Icon: MessageCircle,
-    title: "An AI receptionist on WhatsApp",
-    body: "Answer customer questions, confirm bookings and send reminders on WhatsApp and Telegram, around the clock.",
-  },
-  {
-    Icon: ImageIcon,
-    title: "Search photos by describing them",
-    body: "On-device vision AI recognises scenes, objects and faces, so “safety violation on site” finds the right photos.",
-  },
-  {
-    Icon: RefreshCw,
-    title: "Replace cloud storage",
-    body: "Back up every laptop and phone automatically, share files securely, and access them from anywhere.",
+    Icon: Wrench,
+    title: "We set it up and run it",
+    body: "Custom workflows, staff onboarding, model upgrades and local support included — no AI engineers to hire.",
   },
 ];
 
-const INDUSTRY_TILES = [
-  { id: "healthcare", Icon: Stethoscope, title: "Healthcare & clinics", body: "Keep patient records on-site and run a WhatsApp AI receptionist for bookings." },
-  { id: "legal", Icon: Scale, title: "Legal & law firms", body: "Search case files and review contracts with AI — without risking privilege." },
-  { id: "corporate", Icon: Briefcase, title: "Corporate & HR", body: "A private knowledge base employees can ask about policies, SOPs and benefits." },
-  { id: "retail", Icon: Store, title: "Retail & shops", body: "Track inventory, get restock reminders and spot sales patterns automatically." },
-  { id: "education", Icon: GraduationCap, title: "Education", body: "Give staff and students AI tools while student data stays on campus." },
-  { id: "manufacturing", Icon: Factory, title: "Manufacturing", body: "Index manuals and inspection photos, fully offline on the factory floor." },
+const USE_CASES = [
+  {
+    Icon: FileSearch,
+    title: "Ask your documents, get cited answers",
+    body: "Search thousands of PDFs, scans, spreadsheets and notes in plain English or Hinglish — with the exact page cited.",
+    example: "e.g. law & CA firms reviewing contracts and filings, or HR teams querying internal policies",
+  },
+  {
+    Icon: MessageCircle,
+    title: "24×7 customer replies on WhatsApp",
+    body: "Answer enquiries in seconds, share fees or availability, book slots and send reminders automatically around the clock.",
+    example: "e.g. multi-doctor clinics capturing after-hours bookings, or service & retail businesses",
+  },
+  {
+    Icon: CalendarClock,
+    title: "Scheduled briefings & reports",
+    body: "AI agents read updated files overnight, flag overdue items and send crisp morning summaries to leadership.",
+    example: "e.g. operations managers, clinic directors and managing partners",
+  },
+  {
+    Icon: Sparkles,
+    title: "Private ChatGPT for your whole team",
+    body: "Give every employee fast AI for drafting, summarising and analysis — without confidential data leaving your network.",
+    example: "e.g. finance, consulting, legal and product teams",
+  },
+  {
+    Icon: Globe,
+    title: "Autonomous web research",
+    body: "Browser agents visit vendor sites, circulars or market listings and save structured comparisons straight to your folders.",
+    example: "e.g. procurement, sales and compliance teams",
+  },
+  {
+    Icon: FolderLock,
+    title: "Encrypted vault & photo search",
+    body: "Automatic laptop and phone backup with vision AI that finds manuals, invoices or site photos just by describing them.",
+    example: "e.g. manufacturing floors, construction sites and field teams",
+  },
+];
+
+const STACK_LAYERS = [
+  {
+    num: "04",
+    Icon: Wrench,
+    title: "Managed service & support",
+    body: "Workflow setup, staff training, custom agents, model upgrades and local SLA.",
+    scope: "Included in both",
+  },
+  {
+    num: "03",
+    Icon: Bot,
+    title: "AI agents & workflows",
+    body: "Cited document Q&A, WhatsApp receptionist, scheduled briefings and browser research.",
+    scope: "Included in both",
+  },
+  {
+    num: "02",
+    Icon: Layers,
+    title: "SphereX OS & agent harness",
+    body: "Open models (Gemma, Llama, Qwen, Mistral), encrypted vault, per-user permissions and tool runtime.",
+    scope: "Included in both",
+  },
+  {
+    num: "01",
+    Icon: Cpu,
+    title: "Private on-premise hardware",
+    body: "Dedicated AI compute and redundant storage installed inside your office — owned or leased.",
+    scope: "Full stack only",
+    fullOnly: true,
+  },
+];
+
+const HOW_STEPS = [
+  {
+    num: "01",
+    title: "Share your requirement",
+    body: "Tell us what you want AI to handle, your team size, and whether you need software + harness or the full stack. We reply within one business day.",
+  },
+  {
+    num: "02",
+    title: "We design your stack",
+    body: "On a 15–30 minute call, we map your workflows, check hardware sizing, and demo SphereX live with the internet cable unplugged.",
+  },
+  {
+    num: "03",
+    title: "30-day pilot in your office",
+    body: "We deploy on your server or our demo unit, wire your first workflow, train staff, and agree 3 measurable pass/fail goals upfront.",
+  },
+  {
+    num: "04",
+    title: "Go live, on your terms",
+    body: "Continue on Software + Harness, Lease-to-Own, or outright ownership — and add new AI agents as your business grows.",
+  },
 ];
 
 const FAQ: FaqItem[] = [
   {
-    q: "What exactly is SphereX?",
-    a: "SphereX is a physical device that sits in your office. It combines a private AI server (it runs large language models locally) with secure, expandable storage for your company's files. Your team uses it through simple web and mobile apps — like ChatGPT and Google Drive, but running on AI you own.",
+    q: "What's the catch with the 30-day pilot?",
+    a: "No catch. We charge from ₹50,000 (+ GST) because we dedicate engineering time — and hardware if needed — to wire a real workflow in your office. Before starting, we agree 3 measurable pass/fail goals in writing. If it hits them and you continue, 100% of the pilot fee is credited. If it misses, we remove the setup, give you a signed data-wipe certificate, and refund every rupee within 7 days.",
   },
   {
-    q: "How is it different from a regular NAS or file server?",
-    a: "A normal NAS only stores files. SphereX understands them: it indexes every document and photo so you can search by meaning, ask questions and get cited answers, and run AI agents that automate work — all on the device, with no cloud AI service involved.",
-  },
-  {
-    q: "Does SphereX need an internet connection?",
-    a: "No. All AI processing, search and storage happen on the device, so SphereX keeps working fully offline and can run air-gapped. An internet connection is only needed for optional features you choose to use, such as remote access, web research or WhatsApp messaging.",
-  },
-  {
-    q: "How much does it cost?",
+    q: "Can we buy just the software and agent harness for our own hardware?",
     a: (
       <>
-        Pricing depends on your team size, storage capacity and the AI workloads you need, so we quote each configuration.
-        It&apos;s a one-time hardware purchase with no per-token or per-seat AI fees.{" "}
-        <Link href="/contact#quote" className="mk-link">
-          Request a quote <ArrowRight size={14} />
+        Yes. If you already have an RTX workstation, Mac Studio, or Linux server, we install SphereX OS, our agent
+        harness and your workflows directly on your machine — no need to buy hardware from us.{" "}
+        <Link href={`${GET_STARTED_HREF}?path=software`} className="mk-link">
+          Request software + harness <ArrowRight size={14} />
         </Link>
       </>
     ),
   },
   {
-    q: "Is SphereX HIPAA-ready?",
-    a: "Yes. Patient data never leaves your premises — not even for AI processing — and it's protected with AES-256 encryption at rest and in transit, per-user access controls and immutable snapshots. Full HIPAA compliance also depends on your organisation's own policies, and we'll help you configure SphereX to support them.",
+    q: "Why not just use ChatGPT Team or cloud AI?",
+    a: "Three practical differences: (1) Under India's DPDP Act (full enforcement 13 May 2027), your organisation stays accountable as a Data Fiduciary under Section 8(1) for how third-party vendors handle personal data; keeping AI in-house avoids sending sensitive client files to external cloud models. (2) Cloud chat tools don't continuously index tens of thousands of local office scans or run 24×7 WhatsApp reception and scheduled internal workflows. (3) SphereX has ₹0 per-token or per-seat AI usage bills.",
   },
   {
-    q: "Which AI models does it run?",
-    a: "SphereX runs leading open models such as Gemma, Llama, Qwen and Mistral, accelerated by dedicated AI hardware. Because it's an open stack, you're never locked into one vendor's model.",
+    q: "How does DysoSphere help with India's DPDP Act?",
+    a: (
+      <>
+        Personal data and documents stay physically inside your office in India, even during AI inference — no external
+        cloud AI transfer, full erasure on request, and per-user access control. Overall compliance also depends on your
+        organisation&apos;s own notice, consent and retention policies, which we help configure SphereX to support.{" "}
+        <Link href="/security" className="mk-link">
+          Read security &amp; DPDP details <ArrowRight size={14} />
+        </Link>
+      </>
+    ),
   },
   {
-    q: "Do we need an IT team to set it up?",
-    a: "No. SphereX is designed to be plugged in and used. Ready-made AI assistants (for example a clinic receptionist or office manager) install in one step, and we help you get started.",
+    q: "What if the hardware fails — or what if DysoSphere shuts down?",
+    a: "Under our SLA and lease plans we cover hardware replacement, redundant storage and immutable snapshots. Just as importantly, SphereX runs on open standards — Linux, PostgreSQL, standard folders and open-weight models (Gemma, Llama, Qwen, Mistral) — with zero cloud tether. Your setup keeps working offline and you always own your files.",
   },
   {
-    q: "How many people can use one SphereX?",
-    a: "SphereX is multi-user: each person or department gets their own account, data scope and AI workflows, while sharing a common company knowledge base. We size the hardware to your team when we prepare your quote.",
+    q: "Do we need an IT or AI team to set it up?",
+    a: "No. We handle installation, workflow integration, staff onboarding and ongoing updates. Your team uses familiar web apps, shared folders and WhatsApp.",
+  },
+  {
+    q: "Where does our data go?",
+    a: "Nowhere. Files, prompts, conversations and indexes stay on your own network. SphereX sends zero telemetry to DysoSphere. Internet is only used for optional features you deliberately turn on — like WhatsApp messaging, web research or encrypted remote access.",
   },
 ];
 
@@ -137,15 +237,17 @@ const jsonLd = {
       url: SITE_URL,
       logo: `${SITE_URL}/images/DS.svg`,
       email: CONTACT_EMAIL,
+      areaServed: "IN",
+      description:
+        "Full-stack private AI solutions for businesses — software, agent harness, custom AI workflows and optional on-premise hardware.",
     },
     {
-      "@type": "Product",
-      name: "SphereX",
-      brand: { "@type": "Brand", name: "DysoSphere" },
-      image: `${SITE_URL}/images/spherex-device.png`,
+      "@type": "SoftwareApplication",
+      name: "SphereX by DysoSphere",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Linux",
       description:
-        "An on-premise private AI server and secure storage appliance for small and medium businesses. HIPAA-ready, petabyte-scale storage, no token fees.",
-      category: "On-premise AI server",
+        "Full-stack private AI platform and agent harness for cited document search, 24×7 WhatsApp automation and scheduled business agents — deployed on your hardware or turnkey on-premise infrastructure.",
     },
   ],
 };
@@ -160,195 +262,66 @@ export default function HomePage() {
         <div className="mk-container mk-hero-grid">
           <div className="mk-hero-copy">
             <span className="mk-pill">
-              <span className="mk-pill-dot" aria-hidden="true" /> Now shipping · HIPAA-ready
+              <span className="mk-pill-dot" aria-hidden="true" /> Full-stack private AI · {CITIES_LABEL}
             </span>
             <h1 className="mk-h1" id="hero-title">
-              Private AI for your business, <span className="mk-grad">running in your office.</span>
+              Your own AI team, <span className="mk-grad">working inside your office.</span>
             </h1>
             <p className="mk-lead">
-              SphereX is an AI server and secure storage in one device. Ask questions about your files, automate
-              routine work with AI agents, and keep every byte on your own network — no cloud, no token bills.
+              We build, install and run private AI agents for your business — on your existing hardware or ours.
+              Your data never leaves your office. Zero token bills.
             </p>
             <div className="mk-actions">
-              <QuoteButton id="hero-quote" />
-              <a href="#demo" className="mk-btn mk-btn-secondary mk-btn-lg" id="hero-demo">
-                See it in action
-              </a>
+              <GetStartedButton label="Get started" href={GET_STARTED_HREF} id="hero-get-started" />
+              <BookDemoButton label="Book a demo" variant="secondary" id="hero-book-demo" />
             </div>
             <div className="mk-hero-micro">
               <span>
-                <Check size={15} /> One-time purchase
-              </span>
-              <span>
-                <Check size={15} /> No per-token fees
+                <Check size={15} /> Software-only or full stack
               </span>
               <span>
                 <Check size={15} /> Works fully offline
               </span>
+              <span>
+                <Check size={15} /> 30-day refundable pilot
+              </span>
             </div>
           </div>
 
-          <div className="mk-hero-visual">
-            <div className="mk-hero-device">
-              <Image
-                src="/images/spherex-device.png"
-                alt="The SphereX device — a compact white AI server with a glowing blue ring"
-                width={1024}
-                height={1024}
-                sizes="(max-width: 900px) 90vw, 560px"
-                preload
-              />
-            </div>
-            <div className="mk-hero-badge" aria-hidden="true">
-              <ShieldCheck size={20} />
-              <div>
-                <strong>0 bytes sent to the cloud</strong>
-                <span>All AI runs on-device</span>
-              </div>
-            </div>
-            <div className="mk-hero-chat" aria-hidden="true">
-              <div className="mk-hero-chat-q">Summarise the key changes in the new vendor contract</div>
-              <div className="mk-hero-chat-a">
-                <strong>3 key changes:</strong> payment terms move to 45 days, liability cap rises to 25%, and a new
-                data-residency clause is added.
-              </div>
-              <div className="mk-hero-chat-src">
-                <FileLock2 size={12} /> Vendor-Agreement-v3.pdf · pages 4–9
-              </div>
-            </div>
-          </div>
+          <HeroWorkspace />
         </div>
       </section>
 
       {/* ── 2. Proof strip ──────────────────────────────────────────────── */}
-      <section className="mk-proof" aria-label="Built on proven technology">
+      <section className="mk-proof" aria-label="Technology and credentials">
         <div className="mk-container mk-proof-inner">
-          <p className="mk-proof-label">Runs leading open AI models, secured to enterprise standards</p>
+          <p className="mk-proof-label">{EVENT_PROOF_LABEL} · Open-model stack</p>
           <div className="mk-proof-items">
             <span>Gemma</span>
             <span>Llama</span>
             <span>Qwen</span>
             <span>Mistral</span>
             <span>
-              <Lock size={16} /> AES-256
+              <Lock size={15} /> AES-256
             </span>
             <span>
-              <BadgeCheck size={16} /> HIPAA-ready
+              <BadgeCheck size={15} /> DPDP Ready
             </span>
           </div>
         </div>
       </section>
 
-      {/* ── 3. Problem ──────────────────────────────────────────────────── */}
-      <section className="mk-section" aria-labelledby="problem-title">
+      {/* ── 3. Four terse value cards (RouterPlus-style) ────────────────── */}
+      <section className="mk-section" aria-labelledby="values-title">
         <div className="mk-container">
           <SectionHead
-            eyebrow="The problem"
-            title={<span id="problem-title">Your team wants AI. Your data can&apos;t go to the cloud.</span>}
-            lead={
-              <>
-                Small and medium businesses avoid cloud AI because of <span className="mk-hl">data privacy</span> risks,
-                recurring <span className="mk-hl">token costs</span>, and the <span className="mk-hl">engineering
-                effort</span> it takes to make AI actually useful.
-              </>
-            }
+            eyebrow="Built for real work"
+            title={<span id="values-title">Private AI, without the trade-offs.</span>}
+            lead="Keep your files inside your office, stop paying compounding cloud AI bills, and skip hiring an AI team."
           />
-          <div className="mk-grid-3">
-            <article className="mk-problem-card mk-blue mk-reveal">
-              <div className="mk-problem-num">01.</div>
-              <h3>The cost spiral</h3>
-              <p>A single autonomous AI workflow can burn 100k+ tokens. That&apos;s $150–$500 a month in recurring overhead — forever.</p>
-            </article>
-            <article className="mk-problem-card mk-reveal">
-              <div className="mk-problem-num">02.</div>
-              <h3>Data privacy</h3>
-              <p>Confidential files leave your premises, and your private information can end up training someone else&apos;s model.</p>
-            </article>
-            <article className="mk-problem-card mk-light mk-reveal">
-              <div className="mk-problem-num">03.</div>
-              <h3>The integration gap</h3>
-              <p>Turning raw AI into real productivity takes developers and integrations most small teams don&apos;t have.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 4. Solution in numbers ──────────────────────────────────────── */}
-      <section className="mk-section mk-section-alt" aria-labelledby="solution-title">
-        <div className="mk-container">
-          <SectionHead
-            eyebrow="The solution"
-            title={<span id="solution-title">One device. Your own private AI.</span>}
-            lead="SphereX brings the AI, the storage and ready-made automations into a single machine that lives on your network and answers only to you."
-            center
-          />
-          <div className="mk-stats mk-reveal">
-            <div className="mk-stat">
-              <div className="mk-stat-value">$0</div>
-              <div className="mk-stat-label">Token &amp; rental costs</div>
-              <div className="mk-stat-sub">AI runs on your hardware, so there&apos;s nothing to meter.</div>
-            </div>
-            <div className="mk-stat">
-              <div className="mk-stat-value">0 bytes</div>
-              <div className="mk-stat-label">Leave your network</div>
-              <div className="mk-stat-sub">Files and AI processing stay on your premises.</div>
-            </div>
-            <div className="mk-stat">
-              <div className="mk-stat-value">0 engineers</div>
-              <div className="mk-stat-label">Needed to deploy</div>
-              <div className="mk-stat-sub">Ready-made AI assistants, set up in one step.</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 5. How it works ─────────────────────────────────────────────── */}
-      <section className="mk-section" id="how-it-works" aria-labelledby="how-title">
-        <div className="mk-container">
-          <SectionHead
-            eyebrow="How it works"
-            title={<span id="how-title">Up and running in three steps</span>}
-            lead="No cloud accounts, no API keys, no developers."
-          />
-          <ol className="mk-steps">
-            <li className="mk-step mk-reveal">
-              <span className="mk-step-num">1</span>
-              <span className="mk-icon">
-                <Plug size={20} />
-              </span>
-              <h3 className="mk-h3">Plug it in</h3>
-              <p>Connect SphereX to power and your office network. It&apos;s ready to use from any browser or phone.</p>
-            </li>
-            <li className="mk-step mk-reveal">
-              <span className="mk-step-num">2</span>
-              <span className="mk-icon">
-                <FolderUp size={20} />
-              </span>
-              <h3 className="mk-h3">Add your files</h3>
-              <p>Drag in documents or sync laptops and phones automatically. SphereX indexes everything on-device.</p>
-            </li>
-            <li className="mk-step mk-reveal">
-              <span className="mk-step-num">3</span>
-              <span className="mk-icon">
-                <Bot size={20} />
-              </span>
-              <h3 className="mk-h3">Ask and automate</h3>
-              <p>Chat with your files, search photos by description, and put AI agents to work on a schedule.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      {/* ── 6. Outcomes ─────────────────────────────────────────────────── */}
-      <section className="mk-section mk-section-alt" aria-labelledby="outcomes-title">
-        <div className="mk-container">
-          <SectionHead
-            eyebrow="What your team can do"
-            title={<span id="outcomes-title">Less searching. Less busywork. More done.</span>}
-          />
-          <div className="mk-grid-3">
-            {OUTCOMES.map(({ Icon, title, body }) => (
-              <article key={title} className="mk-card mk-card-hover mk-reveal">
+          <div className="mk-grid-4">
+            {CORE_VALUES.map(({ Icon, title, body }) => (
+              <article key={title} className="mk-card mk-reveal">
                 <span className="mk-icon">
                   <Icon size={20} />
                 </span>
@@ -360,122 +333,296 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 7. Live demo ────────────────────────────────────────────────── */}
-      <section className="mk-section" id="demo" aria-labelledby="demo-title" style={{ scrollMarginTop: 72 }}>
+      {/* ── 4. Generic use cases + interactive preview ──────────────────── */}
+      <section className="mk-section mk-section-alt" id="use-cases" aria-labelledby="use-cases-title" style={{ scrollMarginTop: 72 }}>
         <div className="mk-container">
           <SectionHead
-            eyebrow="See it in action"
-            title={<span id="demo-title">Like ChatGPT — but it knows your business, and it&apos;s yours.</span>}
+            eyebrow="Use cases"
+            title={<span id="use-cases-title">Practical AI agents across your daily work.</span>}
+            lead="We tailor SphereX to your documents, messaging channels and routines — built for any business where privacy matters."
           />
-          <DemoShowcase />
+          <div className="mk-grid-3">
+            {USE_CASES.map(({ Icon, title, body, example }) => (
+              <article key={title} className="mk-card mk-card-hover mk-usecase-card mk-reveal">
+                <span className="mk-icon">
+                  <Icon size={20} />
+                </span>
+                <h3 className="mk-h3">{title}</h3>
+                <p>{body}</p>
+                <p className="mk-usecase-ex">{example}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mk-demo-block" id="demo" style={{ scrollMarginTop: 88 }}>
+            <DemoShowcase />
+          </div>
+
+          <VideoSlot url={VIDEO_URLS.overview} title="DysoSphere offline AI demo" />
         </div>
       </section>
 
-      {/* ── 8. Platform ─────────────────────────────────────────────────── */}
-      <section className="mk-section mk-section-alt" aria-labelledby="platform-title">
+      {/* ── 5. Full stack vs Software + Harness ─────────────────────────── */}
+      <section className="mk-section" id="platform" aria-labelledby="platform-title" style={{ scrollMarginTop: 72 }}>
         <div className="mk-container">
           <SectionHead
-            eyebrow="The SphereX platform"
-            title={<span id="platform-title">Purpose-built hardware. Secure software.</span>}
-            lead="A secure, on-premise private AI and storage device — designed as one system, so there's nothing to integrate."
-            center
+            eyebrow="Full-stack AI solution"
+            title={<span id="platform-title">Full stack, or just the part you need.</span>}
+            lead="DysoSphere owns every layer of the stack — from the agent harness and OS to optional private hardware and ongoing support. Start with software on your existing server, or let us deliver everything turnkey."
           />
-          <div className="mk-platform">
-            <div className="mk-platform-col mk-reveal">
-              <h3>
-                <span className="mk-icon">
-                  <Cpu size={20} />
-                </span>
-                Powerful hardware
+
+          <div className="mk-stack-grid">
+            <div className="mk-stack-layers mk-reveal" aria-label="The four layers of the DysoSphere AI stack">
+              {STACK_LAYERS.map(({ num, Icon, title, body, scope, fullOnly }) => (
+                <div key={num} className={`mk-stack-layer${fullOnly ? " mk-stack-layer-hw" : ""}`}>
+                  <span className="mk-stack-num mk-mono">{num}</span>
+                  <span className="mk-icon">
+                    <Icon size={18} />
+                  </span>
+                  <div className="mk-stack-body">
+                    <div className="mk-stack-head">
+                      <h3 className="mk-h3">{title}</h3>
+                      <span className={`mk-tag mk-mono${fullOnly ? " mk-tag-dim" : ""}`}>{scope}</span>
+                    </div>
+                    <p>{body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mk-stack-paths">
+              <article className="mk-card mk-path-card mk-reveal">
+                <span className="mk-tag mk-mono">Layers 02 – 04</span>
+                <h3 className="mk-h3">Software + Harness</h3>
+                <p>
+                  Already have a Mac Studio, RTX workstation or Linux server? We install SphereX OS, our agent harness
+                  and your custom workflows directly on your hardware — with ongoing model updates and support.
+                </p>
+                <Link href={`${GET_STARTED_HREF}?path=software`} className="mk-link" id="platform-software">
+                  Request software + harness <ArrowRight size={15} />
+                </Link>
+              </article>
+
+              <article className="mk-card mk-path-card mk-path-card-accent mk-reveal">
+                <span className="mk-tag mk-mono">Layers 01 – 04 · Turnkey</span>
+                <h3 className="mk-h3">Full Stack</h3>
+                <p>
+                  Want zero hardware headaches? We supply dedicated private hardware, install it inside your office,
+                  wire your AI agents, train your team and manage the whole stack end-to-end.
+                </p>
+                <Link href={`${GET_STARTED_HREF}?path=full-stack`} className="mk-link" id="platform-fullstack">
+                  Request full stack <ArrowRight size={15} />
+                </Link>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6. How it works (01–04) ─────────────────────────────────────── */}
+      <section className="mk-section mk-section-alt" id="how-it-works" aria-labelledby="how-title" style={{ scrollMarginTop: 72 }}>
+        <div className="mk-container">
+          <SectionHead
+            eyebrow="How it works"
+            title={<span id="how-title">Proven on your workflows before you commit.</span>}
+            lead="No long sales cycles, no black-box promises. See it work offline on your own kind of files first."
+          />
+          <ol className="mk-steps-4">
+            {HOW_STEPS.map((step) => (
+              <li key={step.num} className="mk-step mk-reveal">
+                <span className="mk-step-mono mk-mono">{step.num}</span>
+                <h3 className="mk-h3">{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ── 7. Pricing (Hybrid: transparent entry + monthly anchors) ────── */}
+      <section className="mk-section" id="pricing" aria-labelledby="pricing-title" style={{ scrollMarginTop: 72 }}>
+        <div className="mk-container">
+          <SectionHead
+            eyebrow="Pricing"
+            title={<span id="pricing-title">Start with a 30-day pilot. Scale on your terms.</span>}
+            lead="Transparent starting points with zero per-token AI bills. Custom sizing available for larger teams. All prices exclude GST."
+          />
+
+          {/* Featured Pilot Banner */}
+          <div className="mk-pilot-banner mk-reveal">
+            <div className="mk-pilot-copy">
+              <span className="mk-pill">
+                <span className="mk-pill-dot" aria-hidden="true" /> Start here · Zero risk
+              </span>
+              <h3 className="mk-h2" style={{ fontSize: "clamp(1.55rem, 2.8vw, 2.1rem)", marginTop: 14 }}>
+                30-Day Office Pilot — <span className="mk-grad">from ₹50,000</span>
               </h3>
-              <ul>
+              <p className="mk-muted" style={{ marginTop: 10, maxWidth: 620 }}>
+                We install a working setup inside your office (on our demo box or your hardware), wire one core
+                workflow, train your staff, and sign 3 measurable pass/fail goals upfront.
+              </p>
+              <div className="mk-hero-micro" style={{ marginTop: 18 }}>
+                <span>
+                  <Check size={15} /> 100% credited if you continue
+                </span>
+                <span>
+                  <Check size={15} /> 100% refunded in 7 days if goals miss
+                </span>
+                <span>
+                  <Check size={15} /> Signed data-wipe certificate
+                </span>
+              </div>
+            </div>
+            <div className="mk-pilot-action">
+              <GetStartedButton label="Start a pilot" href={`${GET_STARTED_HREF}?plan=pilot`} id="pricing-pilot" />
+              <span className="mk-dim" style={{ fontSize: "0.82rem" }}>
+                + GST · Bengaluru &amp; Mumbai on-site
+              </span>
+            </div>
+          </div>
+
+          {/* Three Deployment Tiers */}
+          <div className="mk-pricing-grid">
+            <article className="mk-card mk-price-card mk-reveal">
+              <div className="mk-price-top">
+                <span className="mk-icon">
+                  <Layers size={20} />
+                </span>
+                <h3 className="mk-h3">Software + Harness</h3>
+                <p className="mk-dim">Run on your existing server or workstation.</p>
+              </div>
+              <div className="mk-price-fig">
+                <span className="mk-price-from">From</span>
+                <strong>₹25,000</strong>
+                <span className="mk-price-unit">/ month</span>
+              </div>
+              <p className="mk-price-sub">+ one-time setup &amp; GST</p>
+              <ul className="mk-checks">
                 <li>
-                  <strong>Enterprise-grade compute</strong>
-                  <span>Built to run AI and storage around the clock</span>
+                  <Check size={16} /> SphereX OS, agent harness &amp; encrypted vault
                 </li>
                 <li>
-                  <strong>Dedicated AI accelerator</strong>
-                  <span>Fast local inference for language and vision models</span>
+                  <Check size={16} /> Installed on your Mac Studio, RTX or Linux server
                 </li>
                 <li>
-                  <strong>Petabyte-scale storage</strong>
-                  <span>Start with terabytes, expand as you grow</span>
+                  <Check size={16} /> Custom workflows &amp; model upgrades
                 </li>
                 <li>
-                  <strong>Multi-gigabit networking</strong>
-                  <span>No bottleneck between your team and your data</span>
+                  <Check size={16} /> Ongoing local support &amp; SLA
                 </li>
               </ul>
-            </div>
-            <div className="mk-platform-device">
-              <Image
-                src="/images/spherex-device.png"
-                alt="SphereX device"
-                width={1024}
-                height={1024}
-                sizes="(max-width: 1024px) 400px, 420px"
-              />
-            </div>
-            <div className="mk-platform-col mk-reveal">
-              <h3>
+              <div className="mk-price-cta">
+                <GetStartedButton
+                  label="Get a quote"
+                  href={`${GET_STARTED_HREF}?path=software`}
+                  variant="secondary"
+                  size="md"
+                  id="pricing-software"
+                />
+              </div>
+            </article>
+
+            <article className="mk-card mk-price-card mk-price-card-featured mk-reveal">
+              <div className="mk-price-top">
+                <div className="mk-stack-head">
+                  <span className="mk-icon">
+                    <Server size={20} />
+                  </span>
+                  <span className="mk-tag mk-mono">Most popular</span>
+                </div>
+                <h3 className="mk-h3">Full Stack</h3>
+                <p className="mk-dim">Turnkey hardware, OS, agents &amp; managed support.</p>
+              </div>
+              <div className="mk-price-fig">
+                <span className="mk-price-from">From</span>
+                <strong>₹45,000</strong>
+                <span className="mk-price-unit">/ month</span>
+              </div>
+              <p className="mk-price-sub">Lease-to-own, or own outright · + GST</p>
+              <ul className="mk-checks">
+                <li>
+                  <Check size={16} /> Dedicated private hardware in your office
+                </li>
+                <li>
+                  <Check size={16} /> SphereX OS, vault &amp; 24×7 AI agents
+                </li>
+                <li>
+                  <Check size={16} /> On-site install &amp; staff onboarding
+                </li>
+                <li>
+                  <Check size={16} /> Managed SLA, updates &amp; hardware warranty
+                </li>
+              </ul>
+              <div className="mk-price-cta">
+                <GetStartedButton
+                  label="Get a quote"
+                  href={`${GET_STARTED_HREF}?path=full-stack`}
+                  variant="primary"
+                  size="md"
+                  id="pricing-fullstack"
+                />
+              </div>
+            </article>
+
+            <article className="mk-card mk-price-card mk-reveal">
+              <div className="mk-price-top">
                 <span className="mk-icon">
                   <ShieldCheck size={20} />
                 </span>
-                Secure software
-              </h3>
-              <ul>
+                <h3 className="mk-h3">Custom &amp; Multi-Site</h3>
+                <p className="mk-dim">Larger teams, multi-branch or air-gapped networks.</p>
+              </div>
+              <div className="mk-price-fig">
+                <strong>Custom</strong>
+              </div>
+              <p className="mk-price-sub">Scoped to your team size &amp; workflows</p>
+              <ul className="mk-checks">
                 <li>
-                  <strong>Autonomous AI agents</strong>
-                  <span>Scheduled tasks, research and messaging</span>
+                  <Check size={16} /> Sized for 50–500+ users &amp; large file vaults
                 </li>
                 <li>
-                  <strong>Private data vault</strong>
-                  <span>AES-256 encryption and per-user access</span>
+                  <Check size={16} /> Custom ERP, CRM &amp; internal tool integrations
                 </li>
                 <li>
-                  <strong>Unified web &amp; mobile apps</strong>
-                  <span>Consumer-simple — no training needed</span>
+                  <Check size={16} /> Dedicated security &amp; DPDP review
                 </li>
                 <li>
-                  <strong>Open model support</strong>
-                  <span>Gemma, Llama, Qwen, Mistral and more</span>
+                  <Check size={16} /> Priority engineering support
                 </li>
               </ul>
-            </div>
+              <div className="mk-price-cta">
+                <GetStartedButton
+                  label="Talk to us"
+                  href={`${GET_STARTED_HREF}?path=full-stack&plan=custom`}
+                  variant="secondary"
+                  size="md"
+                  id="pricing-custom"
+                />
+              </div>
+            </article>
           </div>
-          <p className="mk-caption">Representative product image.</p>
-        </div>
-      </section>
 
-      {/* ── 9. Cost comparison ──────────────────────────────────────────── */}
-      <section className="mk-section" aria-labelledby="compare-title">
-        <div className="mk-container">
-          <SectionHead
-            eyebrow="Own it, don't rent it"
-            title={<span id="compare-title">Stop paying rent on your own intelligence</span>}
-            lead="Cloud AI charges you every month, for every seat and every token. SphereX is a one-time purchase."
-          />
-          <div className="mk-compare mk-reveal">
+          {/* Concise Cloud AI vs DysoSphere comparison in ₹ */}
+          <div className="mk-compare mk-reveal" style={{ marginTop: 48 }}>
             <table>
               <thead>
                 <tr>
                   <th scope="col">
-                    <span className="sr-only">Feature</span>
+                    <span className="sr-only">Dimension</span>
                   </th>
-                  <th scope="col">Cloud AI + cloud storage</th>
+                  <th scope="col">Cloud AI subscriptions</th>
                   <th scope="col" className="mk-us">
-                    SphereX
+                    DysoSphere (SphereX)
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  ["AI usage costs", "$150–$500/month per automated workflow", "$0 — no token fees"],
-                  ["Pricing model", "Monthly subscriptions that grow with every hire", "One-time purchase"],
-                  ["Where your data lives", "Vendor data centres", "Your office, on your network"],
-                  ["Works without internet", "No", "Yes — fully offline capable"],
-                  ["Setup effort", "Developers, APIs and integrations", "Plug in and use ready-made assistants"],
-                  ["Who owns it", "Rented — stop paying and lose access", "You do, outright"],
+                  ["AI usage & token costs", "₹15,000–₹45,000+/month per automated workflow, plus per-seat fees", "₹0 — unlimited local runs, no token fees"],
+                  ["Where your data lives", "External third-party cloud servers", "Inside your office, on your own network"],
+                  ["Works without internet", "No", "Yes — fully offline & air-gap capable"],
+                  ["Setup & maintenance", "Hire engineers to stitch APIs & integrations", "Done for you — wired to your workflows"],
+                  ["India DPDP Act (May 2027)", "External data processor oversight required", "Zero external cloud AI transfers; full local erasure"],
                 ].map(([label, them, us]) => (
                   <tr key={label}>
                     <td>{label}</td>
@@ -494,82 +641,24 @@ export default function HomePage() {
               </tbody>
             </table>
           </div>
-          <p className="mk-footnote">Cloud cost range reflects typical token usage of autonomous AI workflows (100k+ tokens per run).</p>
+          <p className="mk-footnote">
+            Need help estimating what fits?{" "}
+            <Link href="/security" className="mk-link" style={{ fontSize: "0.84rem" }}>
+              See how we protect your data <ArrowRight size={13} />
+            </Link>
+          </p>
         </div>
       </section>
 
-      {/* ── 10. Industries ──────────────────────────────────────────────── */}
-      <section className="mk-section mk-section-alt" aria-labelledby="industries-title">
-        <div className="mk-container">
-          <SectionHead
-            eyebrow="Built for your industry"
-            title={<span id="industries-title">For teams where privacy isn&apos;t optional</span>}
-          />
-          <div className="mk-grid-3">
-            {INDUSTRY_TILES.map(({ id, Icon, title, body }) => (
-              <Link key={id} href={`/solutions#${id}`} className="mk-card mk-card-hover mk-industry mk-reveal" id={`industry-${id}`}>
-                <span className="mk-icon">
-                  <Icon size={20} />
-                </span>
-                <h3 className="mk-h3">{title}</h3>
-                <p>{body}</p>
-                <span className="mk-link">
-                  Learn more <ArrowRight size={15} />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 11. Security ────────────────────────────────────────────────── */}
-      <section className="mk-section" aria-labelledby="security-title">
-        <div className="mk-container mk-security">
-          <div className="mk-reveal">
-            <p className="mk-eyebrow">Security &amp; privacy</p>
-            <h2 className="mk-h2" id="security-title">
-              Your data physically stays with you.
-            </h2>
-            <p className="mk-lead">
-              SphereX was designed for organisations where data leaving the building isn&apos;t an option. No cloud
-              relay, no third-party AI, no telemetry.
-            </p>
-            <div className="mk-actions">
-              <Link href="/security" className="mk-btn mk-btn-secondary" id="home-security">
-                How we protect your data <ArrowRight size={16} className="mk-arrow" />
-              </Link>
-            </div>
-          </div>
-          <div className="mk-security-list">
-            {[
-              { Icon: CloudOff, title: "No cloud dependency", body: "AI, search and storage run on-device — even fully air-gapped." },
-              { Icon: Lock, title: "AES-256 encryption", body: "Hardware-accelerated encryption at rest and in transit." },
-              { Icon: EyeOff, title: "Zero telemetry", body: "SphereX never phones home. We can't see your data." },
-              { Icon: BadgeCheck, title: "HIPAA-ready", body: "Patient data never leaves your premises, even for AI." },
-            ].map(({ Icon, title, body }) => (
-              <div key={title} className="mk-security-item mk-reveal">
-                <span className="mk-icon">
-                  <Icon size={18} />
-                </span>
-                <h3 className="mk-h3" style={{ fontSize: "1.02rem" }}>
-                  {title}
-                </h3>
-                <p>{body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 12. FAQ ─────────────────────────────────────────────────────── */}
-      <section className="mk-section mk-section-alt" aria-label="Frequently asked questions">
+      {/* ── 8. FAQ ──────────────────────────────────────────────────────── */}
+      <section className="mk-section mk-section-alt" id="faq" aria-label="Frequently asked questions">
         <div className="mk-container">
           <Faq items={FAQ} />
         </div>
       </section>
 
-      {/* ── 13. Final CTA ───────────────────────────────────────────────── */}
-      <CtaBand title="Get a SphereX quote for your team" />
+      {/* ── 9. Final CTA ────────────────────────────────────────────────── */}
+      <CtaBand />
     </>
   );
 }

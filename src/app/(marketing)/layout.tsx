@@ -1,6 +1,6 @@
 // ============================================================================
-// (marketing) layout — public website (/, /product, /solutions, /security,
-// /about, /contact, legal). The SphereX web app lives in other route groups.
+// (marketing) layout — public website (/, /get-started, /security, /about,
+// /privacy, /terms). The SphereX web app lives in other route groups.
 // ============================================================================
 
 import type { Metadata, Viewport } from "next";
@@ -20,26 +20,28 @@ const display = Inter_Tight({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "SphereX — Private AI for your business, on your own hardware | DysoSphere",
-    template: "%s | DysoSphere SphereX",
+    default: "DysoSphere — Full-Stack Private AI for Your Business",
+    template: "%s | DysoSphere",
   },
   description:
-    "SphereX is an AI server and secure storage in one device. Chat with your files, automate work with AI agents and keep every byte on your own network. HIPAA-ready, no token fees.",
-  applicationName: "DysoSphere SphereX",
+    "Your own AI team, working inside your office. Full-stack private AI — software + agent harness on your hardware, or turnkey hardware + agents managed for you. Zero data to cloud, zero token bills.",
+  applicationName: "DysoSphere",
   keywords: [
-    "private AI",
-    "on-premise AI",
-    "local LLM server",
-    "AI NAS",
-    "HIPAA-ready AI",
-    "AI for small business",
-    "secure document AI",
+    "full-stack private AI",
+    "on-premise AI India",
+    "private AI agents",
+    "AI agent harness",
+    "DPDP compliant AI",
+    "offline document AI",
+    "WhatsApp AI receptionist",
+    "private ChatGPT for business",
+    "Bengaluru",
+    "Mumbai",
   ],
   openGraph: {
     type: "website",
     siteName: "DysoSphere",
     url: SITE_URL,
-    images: [{ url: "/images/spherex-device.png", width: 1024, height: 1024, alt: "SphereX private AI device" }],
   },
   twitter: { card: "summary_large_image" },
 };

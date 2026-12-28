@@ -3,8 +3,8 @@
 // ============================================================================
 
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
-import { CONTACT_EMAIL, QUOTE_HREF } from "./site";
+import { ArrowRight, Calendar, ChevronDown } from "lucide-react";
+import { BOOK_DEMO_URL, CITIES_LABEL, CONTACT_EMAIL, GET_STARTED_HREF } from "./site";
 
 export function SectionHead({
   eyebrow,
@@ -28,21 +28,52 @@ export function SectionHead({
   );
 }
 
-export function QuoteButton({
-  label = "Request a quote",
+export function GetStartedButton({
+  label = "Get started",
   size = "lg",
-  href = QUOTE_HREF,
+  href = GET_STARTED_HREF,
+  variant = "primary",
   id,
 }: {
   label?: string;
-  size?: "lg" | "md";
+  size?: "lg" | "md" | "sm";
   href?: string;
+  variant?: "primary" | "secondary";
   id?: string;
 }) {
+  const sizeClass = size === "lg" ? " mk-btn-lg" : size === "sm" ? " mk-btn-sm" : "";
   return (
-    <Link href={href} className={`mk-btn mk-btn-primary${size === "lg" ? " mk-btn-lg" : ""}`} id={id}>
-      {label} <ArrowRight size={18} className="mk-arrow" />
+    <Link href={href} className={`mk-btn mk-btn-${variant}${sizeClass}`} id={id}>
+      {label} <ArrowRight size={size === "sm" ? 15 : 17} className="mk-arrow" />
     </Link>
+  );
+}
+
+export function BookDemoButton({
+  label = "Book a demo",
+  size = "lg",
+  variant = "secondary",
+  showIcon = false,
+  id,
+}: {
+  label?: string;
+  size?: "lg" | "md" | "sm";
+  variant?: "primary" | "secondary";
+  showIcon?: boolean;
+  id?: string;
+}) {
+  const sizeClass = size === "lg" ? " mk-btn-lg" : size === "sm" ? " mk-btn-sm" : "";
+  return (
+    <a
+      href={BOOK_DEMO_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`mk-btn mk-btn-${variant}${sizeClass}`}
+      id={id}
+    >
+      {showIcon && <Calendar size={16} aria-hidden="true" />}
+      {label}
+    </a>
   );
 }
 
@@ -51,12 +82,14 @@ export type FaqItem = { q: string; a: React.ReactNode };
 /** Accessible FAQ using native <details> — works without JavaScript. */
 export function Faq({
   items,
-  title = "Questions, answered",
+  title = "Questions teams ask first.",
   lead,
+  showBookCall = true,
 }: {
   items: FaqItem[];
   title?: string;
   lead?: React.ReactNode;
+  showBookCall?: boolean;
 }) {
   return (
     <div className="mk-faq">
@@ -64,14 +97,18 @@ export function Faq({
         <p className="mk-eyebrow">FAQ</p>
         <h2 className="mk-h2">{title}</h2>
         <p className="mk-lead">
-          {lead ?? (
-            <>
-              Can&apos;t find your answer? Email{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="mk-link">
-                {CONTACT_EMAIL}
-              </a>
-            </>
-          )}
+          {lead ?? "Still have questions? Talk it through with the DysoSphere team — 30 minutes, tailored to your workload."}
+        </p>
+        {showBookCall && (
+          <div className="mk-actions" style={{ marginTop: 24 }}>
+            <BookDemoButton label="Book a demo" size="md" variant="secondary" showIcon id="faq-book-demo" />
+          </div>
+        )}
+        <p className="mk-footnote" style={{ marginTop: 18 }}>
+          Or email{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="mk-link" style={{ fontSize: "0.86rem" }}>
+            {CONTACT_EMAIL}
+          </a>
         </p>
       </div>
       <div className="mk-faq-list">
@@ -90,15 +127,15 @@ export function Faq({
 }
 
 export function CtaBand({
-  title = "See what SphereX can do for your team",
-  lead = "Tell us about your team and data. We'll recommend the right configuration and send you a quote — no commitment.",
-  label = "Request a quote",
-  href = QUOTE_HREF,
+  title = "Talk to us about your AI needs.",
+  lead = "Tell us what you want AI to handle — software + harness on your hardware, or a turnkey full-stack setup. We reply within one business day.",
+  primaryLabel = "Get started",
+  primaryHref = GET_STARTED_HREF,
 }: {
   title?: React.ReactNode;
   lead?: React.ReactNode;
-  label?: string;
-  href?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
 }) {
   return (
     <section className="mk-section-tight" aria-labelledby="cta-title">
@@ -109,13 +146,30 @@ export function CtaBand({
           </h2>
           <p className="mk-lead">{lead}</p>
           <div className="mk-actions">
-            <QuoteButton label={label} href={href} id="cta-quote" />
+            <GetStartedButton label={primaryLabel} href={primaryHref} id="cta-get-started" />
+            <BookDemoButton label="Book a demo" variant="secondary" id="cta-book-demo" />
           </div>
           <p className="mk-cta-note">
-            Prefer email? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> — a founder will reply personally.
+            {CITIES_LABEL} · Prefer email? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> — a founder
+            replies personally.
           </p>
         </div>
       </div>
     </section>
+  );
+}
+
+/** Future video embed slot — stays completely hidden until a URL is added in site.ts. */
+export function VideoSlot({ url, title }: { url: string; title: string }) {
+  if (!url) return null;
+  return (
+    <div className="mk-video-wrap">
+      <iframe
+        src={url}
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+      />
+    </div>
   );
 }
