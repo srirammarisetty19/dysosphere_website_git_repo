@@ -20,51 +20,28 @@ import {
   WifiOff,
 } from "lucide-react";
 import { CtaBand, Faq, SectionHead, type FaqItem } from "@/components/marketing/blocks";
+import { DpdpCheckTrigger } from "@/components/marketing/dpdp-check-modal";
 
 export const metadata: Metadata = {
-  title: "Security & privacy — your data never leaves your office",
+  title: "Security & privacy | Your data never leaves your office",
   description:
-    "How DysoSphere protects your data: on-premise AI inference (on your hardware or ours), India DPDP Act readiness, AES-256 encryption, zero telemetry, per-user access control and air-gap support.",
+    "How DysoSphere protects your data: on-premise AI inference on your hardware or ours, India DPDP Act readiness, AES-256 encryption, no telemetry, per-user access control and air-gap support.",
   alternates: { canonical: "/security" },
 };
 
 const PILLARS = [
-  {
-    Icon: CloudOff,
-    title: "On-premise by design",
-    body: "Your files, open models and AI processing run inside your own office network — on your existing hardware or turnkey SphereX hardware. No external cloud AI provider sees your data.",
-  },
-  {
-    Icon: Lock,
-    title: "AES-256 encryption",
-    body: "Hardware-accelerated encryption at rest and encrypted connections in transit, including optional remote access.",
-  },
-  {
-    Icon: EyeOff,
-    title: "Zero telemetry",
-    body: "SphereX never phones home. No analytics, no usage logs sent to us, no content scanning. We can't see your data — by design.",
-  },
-  {
-    Icon: Users,
-    title: "Per-user access control",
-    body: "Every person and department gets their own account and data scope. AI answers respect the exact same permissions.",
-  },
-  {
-    Icon: Archive,
-    title: "Ransomware protection",
-    body: "Immutable snapshots and version history let you roll files back to a clean point in time.",
-  },
-  {
-    Icon: WifiOff,
-    title: "Air-gap capable",
-    body: "AI inference, document search and file storage keep working with zero internet access for high-security offices.",
-  },
+  { Icon: CloudOff, title: "On-premise by design", body: "Files, open models and inference stay inside your office, on your server or ours." },
+  { Icon: Lock, title: "AES-256 encryption", body: "Encrypted storage at rest and encrypted connections in transit." },
+  { Icon: EyeOff, title: "No telemetry", body: "SphereX never phones home. No analytics and no content scanning." },
+  { Icon: Users, title: "Per-user access control", body: "Every department has isolated permissions enforced inside every AI answer." },
+  { Icon: Archive, title: "Ransomware snapshots", body: "Immutable snapshots and version history roll files back cleanly." },
+  { Icon: WifiOff, title: "Air-gap capable", body: "Document search, vault and local AI keep working with internet unplugged." },
 ];
 
 const FAQ: FaqItem[] = [
   {
     q: "How does DysoSphere help with India's DPDP Act (May 2027)?",
-    a: "Under India's Digital Personal Data Protection (DPDP) Act (full enforcement 13 May 2027), your organisation stays accountable as a Data Fiduciary under Section 8(1) for how third-party vendors handle personal data. Because SphereX processes documents and AI queries inside your own office in India — with zero data sent to external cloud AI models — there is no external AI data transfer, data can be fully erased on request, and access is scoped per user. Compliance also depends on your organisation's own notice, consent and retention policies, and we help configure SphereX to support them.",
+    a: "Under India's Digital Personal Data Protection (DPDP) Act (full enforcement 13 May 2027), your organisation stays accountable as a Data Fiduciary under Section 8(1) for how third-party vendors handle personal data. Because SphereX processes documents and AI queries inside your own office in India, nothing is sent to external cloud AI models, data can be erased on request, and access is scoped per user. Compliance also depends on your organisation's own notice, consent and retention policies, which we help configure SphereX to support.",
   },
   {
     q: "Does any of our data go to DysoSphere?",
@@ -76,11 +53,11 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "What happens to our data at the end of a 30-day pilot if we don't continue?",
-    a: "If you choose not to continue after a pilot, we securely wipe all customer data from the demo hardware and hand you a signed Data-Wipe Certificate before removing the unit — or uninstall cleanly if running on your own server.",
+    a: "If you choose not to continue after a pilot, we securely wipe all customer data from the demo hardware and hand you a signed Data-Wipe Certificate before removing the unit (or uninstall cleanly if running on your own server).",
   },
   {
     q: "What does “HIPAA-ready” mean?",
-    a: "SphereX provides the technical safeguards HIPAA expects — on-premise data storage and AI processing, encryption at rest and in transit, per-user access control and backups. Full compliance also depends on your organisation's own policies and procedures, and we help configure SphereX to support them.",
+    a: "SphereX provides the technical safeguards HIPAA expects: on-premise data storage and AI processing, encryption at rest and in transit, per-user access control and backups. Full compliance also depends on your organisation's own policies and procedures, and we help configure SphereX to support them.",
   },
   {
     q: "How does remote access stay secure?",
@@ -99,8 +76,7 @@ export default function SecurityPage() {
               Your data never leaves your office.
             </h1>
             <p className="mk-lead">
-              Cloud AI asks you to send sensitive client files to someone else&apos;s servers. DysoSphere brings the AI
-              to your data — inside your own network, whether on your existing hardware or ours.
+              The AI comes to your data inside your office network, on your hardware or ours.
             </p>
             <div className="mk-hero-micro" style={{ marginTop: 28 }}>
               <span>
@@ -110,8 +86,11 @@ export default function SecurityPage() {
                 <BadgeCheck size={15} /> AES-256 encryption
               </span>
               <span>
-                <BadgeCheck size={15} /> Zero telemetry
+                <BadgeCheck size={15} /> No telemetry
               </span>
+            </div>
+            <div className="mk-actions" style={{ marginTop: 24 }}>
+              <DpdpCheckTrigger variant="primary" id="security-dpdp-check" />
             </div>
           </div>
 
@@ -179,11 +158,11 @@ export default function SecurityPage() {
 
       <section className="mk-section" aria-labelledby="compliance-title">
         <div className="mk-container">
-          <SectionHead
-            eyebrow="Compliance"
-            title={<span id="compliance-title">Built for regulated teams.</span>}
-            lead="When files and AI processing never leave your premises, meeting data-protection and confidentiality obligations becomes far simpler."
-          />
+            <SectionHead
+              eyebrow="Compliance"
+              title={<span id="compliance-title">Designed for regulated teams.</span>}
+              lead="When files and AI processing stay on your premises, meeting data-protection and confidentiality rules is far simpler."
+            />
           <div className="mk-grid-3">
             <article className="mk-card mk-reveal">
               <span className="mk-icon">
@@ -191,7 +170,7 @@ export default function SecurityPage() {
               </span>
               <h3 className="mk-h3">India DPDP Act ready</h3>
               <p>
-                Ahead of 13 May 2027 enforcement, keep personal data in India on your own servers — simplifying Section
+                Ahead of 13 May 2027 enforcement, keep personal data in India on your own servers to simplify Section
                 8(1) fiduciary accountability, access control and full erasure on request.
               </p>
             </article>
@@ -211,7 +190,7 @@ export default function SecurityPage() {
               </span>
               <h3 className="mk-h3">HIPAA-ready</h3>
               <p>
-                Patient records are stored and processed on-site — including AI inference — with AES-256 encryption,
+                Patient records are stored and processed on-site, including AI inference, with AES-256 encryption,
                 per-user access controls and local backups.
               </p>
             </article>
@@ -227,7 +206,7 @@ export default function SecurityPage() {
 
       <CtaBand
         title="Have a security review to pass?"
-        lead="We're happy to walk your IT, legal or compliance team through how SphereX handles data — and run a live demo with the internet unplugged."
+        lead="We're happy to walk your IT, legal or compliance team through how SphereX handles data and run a live demo with the internet unplugged."
       />
     </>
   );

@@ -81,7 +81,7 @@ export function SiteNav() {
           <div className="mk-container mk-banner-inner">
             <span className="mk-banner-tag">Pilot</span>
             <p className="mk-banner-text">
-              30-day office pilots from <strong>₹50,000</strong> — 100% refundable if we miss the agreed goals.
+              30-day office pilots from <strong>₹50,000</strong>. Full refund if we miss the agreed goals.
             </p>
             <Link href={`${GET_STARTED_HREF}?plan=pilot`} className="mk-banner-link" id="banner-pilot">
               Get started <ArrowRight size={13} />
@@ -100,7 +100,7 @@ export function SiteNav() {
 
       <header className="mk-nav" data-scrolled={scrolled} data-open={open}>
         <div className="mk-container mk-nav-inner">
-          <Link href="/" className="mk-logo" aria-label="DysoSphere — home" id="nav-logo">
+          <Link href="/" className="mk-logo" aria-label="DysoSphere home" id="nav-logo">
             <DSLogo size={20} className="mk-logo-mark" />
             <span>DysoSphere</span>
           </Link>

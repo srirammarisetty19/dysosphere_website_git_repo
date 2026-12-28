@@ -4,61 +4,29 @@
 // ============================================================================
 
 import type { Metadata } from "next";
-import { Ban, Boxes, EyeOff, Globe, HandCoins, Lock, Mail, MapPin, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { Award, Ban, Boxes, EyeOff, Globe, HandCoins, Lock, Mail, MapPin, ShieldCheck, Users } from "lucide-react";
 import { CtaBand, SectionHead } from "@/components/marketing/blocks";
 import { CITIES_LABEL, CONTACT_EMAIL, EVENT_PROOF_LABEL, FOUNDERS } from "@/components/marketing/site";
 
 export const metadata: Metadata = {
-  title: "About DysoSphere — full-stack private AI for businesses",
+  title: "About DysoSphere | Full-stack private AI for businesses",
   description:
-    "DysoSphere builds full-stack private AI — software, agent harness, workflows and optional on-premise hardware — so businesses can run AI without sending their data to the cloud.",
+    "DysoSphere builds full-stack private AI: software, agent harness, workflows and optional on-premise hardware so businesses can run AI without sending data to the cloud.",
   alternates: { canonical: "/about" },
 };
 
 const PROBLEMS = [
-  {
-    Icon: EyeOff,
-    title: "Privacy erosion",
-    body: "Sensitive client files pasted into external tools create confidentiality and compliance exposure you can't easily undo.",
-  },
-  {
-    Icon: HandCoins,
-    title: "Compounding bills",
-    body: "Per-seat subscriptions, cloud storage and per-token API charges grow every month as your team adopts more workflows.",
-  },
-  {
-    Icon: Lock,
-    title: "Vendor lock-in",
-    body: "Documents in one cloud, chat history in another, automations in a third — switching becomes painful by design.",
-  },
-  {
-    Icon: Globe,
-    title: "Engineering gap",
-    body: "Raw LLM APIs aren't a product. Turning models into reliable daily workflows takes infrastructure and harness engineering.",
-  },
+  { Icon: EyeOff, title: "Privacy exposure", body: "Confidential files pasted into cloud AI leave firm control." },
+  { Icon: HandCoins, title: "Rising monthly bills", body: "Per-seat subscriptions and token fees climb every month." },
+  { Icon: Lock, title: "Vendor lock-in", body: "Files, chat history and tools trapped in separate clouds." },
+  { Icon: Globe, title: "Engineering gap", body: "Raw APIs don't turn into reliable workflows on their own." },
 ];
 
 const VALUES = [
-  {
-    Icon: ShieldCheck,
-    title: "Privacy first",
-    body: "Zero telemetry, zero cloud AI relay. Your files and prompts stay inside your office network.",
-  },
-  {
-    Icon: Boxes,
-    title: "Open architecture",
-    body: "Open models (Gemma, Llama, Qwen, Mistral) and open standards — deploy on your own hardware or ours.",
-  },
-  {
-    Icon: Ban,
-    title: "No token rent",
-    body: "Unlimited local inference with ₹0 per-token fees, backed by clear, risk-reversed 30-day pilots.",
-  },
-  {
-    Icon: Users,
-    title: "Built with customers",
-    body: "We work directly with every team — wiring workflows, training staff and supporting you locally.",
-  },
+  { Icon: ShieldCheck, title: "Privacy first", body: "No telemetry. Your files and prompts stay in your office." },
+  { Icon: Boxes, title: "Open stack", body: "Gemma, Llama, Qwen and Mistral on your hardware or ours." },
+  { Icon: Ban, title: "No token rent", body: "Unlimited local inference with refundable 30-day pilots." },
+  { Icon: Users, title: "Direct support", body: "Local workflow setup, staff training and direct founder support." },
 ];
 
 export default function AboutPage() {
@@ -71,21 +39,15 @@ export default function AboutPage() {
             We believe your intelligence should belong to you.
           </h1>
           <p className="mk-lead">
-            AI shouldn&apos;t force businesses to hand over their most sensitive documents or pay per-token rent forever.
-            DysoSphere is a full-stack private AI company built on a simple principle: your AI should run inside your
-            office, work on your real workflows, and answer only to you.
-          </p>
-          <p className="mk-lead">
-            Through our SphereX platform — spanning the OS, agent harness, custom workflows and optional on-premise
-            hardware — you can take just the software on servers you already own, or let us deliver and run the entire
-            stack end-to-end.
+            DysoSphere is a full-stack private AI company. Take our SphereX software + agent harness on hardware you
+            already own, or let us deliver and manage the complete stack inside your office.
           </p>
           <div className="mk-hero-micro" style={{ marginTop: 28 }}>
             <span>
               <MapPin size={15} /> {CITIES_LABEL}
             </span>
             <span>
-              <Sparkles size={15} /> {EVENT_PROOF_LABEL}
+              <Award size={15} /> {EVENT_PROOF_LABEL}
             </span>
           </div>
         </div>
@@ -157,7 +119,7 @@ export default function AboutPage() {
 
       <CtaBand
         title="Let's build your private AI team."
-        lead="Whether you need software + harness on your own server or a turnkey full-stack deployment, we reply within one business day."
+        lead="Whether you need software + harness on your own server or hardware installed in your office, we reply within one business day."
       />
     </>
   );

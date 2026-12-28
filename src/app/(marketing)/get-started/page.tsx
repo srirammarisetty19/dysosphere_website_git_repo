@@ -10,56 +10,24 @@ import { RequirementForm, type PathChoice } from "@/components/marketing/require
 import { BOOK_DEMO_URL, CITIES_LABEL, CONTACT_EMAIL, FOUNDERS, REPLY_PROMISE } from "@/components/marketing/site";
 
 export const metadata: Metadata = {
-  title: "Get started — share your private AI requirement",
+  title: "Get started | Share your private AI requirement",
   description:
-    "Tell us what you want AI to do for your team — software + harness on your existing hardware, or a turnkey full-stack setup inside your office. We reply within one business day.",
+    "Tell us what you want AI to do for your team: software + harness on your server, or a full-stack setup installed in your office. We reply within one business day.",
   alternates: { canonical: "/get-started" },
 };
 
 const HOW_IT_WORKS = [
-  {
-    num: "01",
-    title: "Send your requirement",
-    body: "Share your name, work email and the workflows you want AI to handle. Tell us whether you want software + harness on your own server or a full-stack setup.",
-  },
-  {
-    num: "02",
-    title: "We scope your stack",
-    body: "A founder reviews your requirement and replies within one business day with recommended models, workflow design and hardware sizing (or compatibility on your existing server).",
-  },
-  {
-    num: "03",
-    title: "30-day pilot in your office",
-    body: "Start with a 30-day office pilot (from ₹50,000 + GST) backed by 3 written pass/fail goals — 100% credited if you continue, 100% refunded + data-wipe certificate if we miss.",
-  },
-  {
-    num: "04",
-    title: "Go live, on your terms",
-    body: "Run software + harness on your own server, lease-to-own, or own the hardware outright — with ongoing model updates, new agents and local support.",
-  },
+  { num: "01", title: "Send requirement", body: "Name, work email, core workflow & software vs full stack." },
+  { num: "02", title: "Stack sizing (1 day)", body: "A founder replies within one business day with recommended setup & offline demo." },
+  { num: "03", title: "30-day office pilot", body: "From ₹50,000 (+ GST), 3 written KPIs. 100% credited or refunded with data wipe." },
+  { num: "04", title: "Go live", body: "Software + harness, lease-to-own, or outright ownership with local SLA." },
 ];
 
 const REQUEST_GUIDE = [
-  {
-    label: "Use cases",
-    body: "Document search with citations, 24×7 WhatsApp customer replies, scheduled daily briefings, private team chat, web research or custom workflows.",
-  },
-  {
-    label: "Software or full stack",
-    body: "Already have a Mac Studio, RTX workstation or Linux server? Pick Software + Harness. Want turnkey hardware installed in your office? Pick Full Stack.",
-  },
-  {
-    label: "Team size & data",
-    body: "Roughly how many people will use it and how many files or terabytes you have — enough for us to size local compute and storage accurately.",
-  },
-  {
-    label: "Pilot & timeline",
-    body: "Let us know if you'd like to start with a 30-day office pilot and when you're aiming to go live.",
-  },
-  {
-    label: "Privacy & compliance",
-    body: "India DPDP Act requirements, fully air-gapped operation, department-level permissions or HIPAA safeguards.",
-  },
+  { label: "Use cases", body: "Cited doc search, 24×7 WhatsApp replies, daily briefings, private team chat or custom agents." },
+  { label: "Software or full stack", body: "Existing Mac Studio / RTX / Linux server, or hardware installed inside your office." },
+  { label: "Team & data", body: "Rough user count and data volume so we size compute accurately." },
+  { label: "Pilot & compliance", body: "Target go-live timeline plus India DPDP, HIPAA or air-gap needs." },
 ];
 
 function parsePath(raw?: string): PathChoice | undefined {
@@ -70,11 +38,12 @@ function parsePath(raw?: string): PathChoice | undefined {
 export default async function GetStartedPage({
   searchParams,
 }: {
-  searchParams: Promise<{ path?: string; plan?: string }>;
+  searchParams: Promise<{ path?: string; plan?: string; industry?: string }>;
 }) {
   const sp = await searchParams;
   const initialPath = parsePath(sp.path);
   const initialPlan = typeof sp.plan === "string" ? sp.plan : undefined;
+  const initialIndustry = typeof sp.industry === "string" ? sp.industry : undefined;
 
   return (
     <>
@@ -82,11 +51,10 @@ export default async function GetStartedPage({
         <div className="mk-container mk-cap-narrow">
           <p className="mk-eyebrow">Get started</p>
           <h1 className="mk-h1" id="gs-title">
-            Your private AI stack, <span className="mk-grad">built for your team.</span>
+            Your private AI stack, <span className="mk-grad">sized to your team.</span>
           </h1>
           <p className="mk-lead">
-            Software + agent harness on your own hardware, or a turnkey full-stack deployment inside your office.{" "}
-            {REPLY_PROMISE} Or,{" "}
+            Software + harness on your hardware, or hardware installed in your office. {REPLY_PROMISE} Or,{" "}
             <a href={BOOK_DEMO_URL} target="_blank" rel="noopener noreferrer" className="mk-inline-link">
               book a demo directly
             </a>
@@ -94,7 +62,11 @@ export default async function GetStartedPage({
           </p>
 
           <div style={{ marginTop: 36 }}>
-            <RequirementForm initialPath={initialPath} initialPlan={initialPlan} />
+            <RequirementForm
+              initialPath={initialPath}
+              initialPlan={initialPlan}
+              initialIndustry={initialIndustry}
+            />
           </div>
         </div>
       </section>
@@ -152,9 +124,9 @@ export default async function GetStartedPage({
             <div>
               <h3 className="mk-h3">We don&apos;t need your data</h3>
               <p>
-                To scope your setup or size a pilot, we only need file types, approximate volumes and workflow goals —
-                never your actual documents, contracts or customer records. Estimates are non-binding until a written
-                agreement is signed.
+                To scope your setup or size a pilot, we only need file types, approximate volumes and workflow goals. We
+                never ask for your actual documents, contracts or customer records. Estimates are non-binding until a
+                written agreement is signed.
               </p>
             </div>
           </div>

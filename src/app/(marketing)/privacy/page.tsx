@@ -26,17 +26,17 @@ export default function PrivacyPage() {
           <p>
             Privacy is the reason DysoSphere exists, so we keep this simple. This policy explains what information we
             collect through this website (dysosphere.ai) and how we use it. It does not cover data stored on your
-            SphereX deployment — that data stays on your own network and is never sent to us.
+            SphereX deployment; that data stays on your own network and is never sent to us.
           </p>
 
           <h2>What we collect</h2>
           <ul>
             <li>
-              <strong>Information you send us</strong> — when you submit a requirement, request a quote or email us, we
+              <strong>Information you send us:</strong> when you submit a requirement, request a quote or email us, we
               receive the details you provide, such as your name, work email, company, phone number and workflow notes.
             </li>
             <li>
-              <strong>Basic technical logs</strong> — our servers may keep standard request logs (such as IP address and
+              <strong>Basic technical logs:</strong> our servers may keep standard request logs (such as IP address and
               browser type) for security and troubleshooting.
             </li>
           </ul>
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
           <h2>Sharing</h2>
           <p>
             We only share information with service providers that help us operate (for example, our email provider), and
-            only as needed to deliver that service — or when required by law.
+            only as needed to deliver that service or when required by law.
           </p>
 
           <h2>Retention</h2>

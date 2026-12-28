@@ -31,7 +31,7 @@ export default function TermsPage() {
           <h2>Using this website</h2>
           <p>
             You may browse this website and use its content for information about DysoSphere and SphereX. Please don&apos;t
-            misuse the site — for example, by attempting to disrupt it or gain unauthorised access.
+            misuse the site, for example by attempting to disrupt it or gain unauthorised access.
           </p>
 
           <h2>Information on this site</h2>

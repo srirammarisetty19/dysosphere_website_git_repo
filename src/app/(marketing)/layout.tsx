@@ -7,6 +7,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter_Tight } from "next/font/google";
 import { SiteNav } from "@/components/marketing/site-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
+import { AskAssistant } from "@/components/marketing/ask-assistant";
 import { SITE_URL } from "@/components/marketing/site";
 import "./marketing.css";
 
@@ -20,11 +21,11 @@ const display = Inter_Tight({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "DysoSphere — Full-Stack Private AI for Your Business",
+    default: "DysoSphere | Full-Stack Private AI for Your Business",
     template: "%s | DysoSphere",
   },
   description:
-    "Your own AI team, working inside your office. Full-stack private AI — software + agent harness on your hardware, or turnkey hardware + agents managed for you. Zero data to cloud, zero token bills.",
+    "Your own AI team, working inside your office. Software + agent harness on your hardware, or a complete setup installed in your office. No cloud leaks, no token bills.",
   applicationName: "DysoSphere",
   keywords: [
     "full-stack private AI",
@@ -59,6 +60,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       <SiteNav />
       <main id="main">{children}</main>
       <SiteFooter />
+      <AskAssistant />
     </div>
   );
 }

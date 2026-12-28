@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "DysoSphere — Your own AI team, working inside your office.";
+export const alt = "DysoSphere | Your own AI team, working inside your office.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -39,8 +39,8 @@ export default function OpenGraphImage() {
             Your own AI team, working inside your office.
           </div>
           <div style={{ fontSize: 28, color: "#a9b1bf", lineHeight: 1.45 }}>
-            Software + agent harness on your hardware, or turnkey full stack managed for you. Zero cloud data. Zero
-            token bills.
+            Software + agent harness on your server, or hardware installed in your office. Your files stay private, with
+            no token bills.
           </div>
         </div>
 

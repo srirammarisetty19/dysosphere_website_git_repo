@@ -4,6 +4,7 @@
 
 import Link from "next/link";
 import { ArrowRight, Calendar, ChevronDown } from "lucide-react";
+import { AsciiCtaCanvas } from "./ascii-cta-canvas";
 import { BOOK_DEMO_URL, CITIES_LABEL, CONTACT_EMAIL, GET_STARTED_HREF } from "./site";
 
 export function SectionHead({
@@ -97,7 +98,7 @@ export function Faq({
         <p className="mk-eyebrow">FAQ</p>
         <h2 className="mk-h2">{title}</h2>
         <p className="mk-lead">
-          {lead ?? "Still have questions? Talk it through with the DysoSphere team — 30 minutes, tailored to your workload."}
+          {lead ?? "Still have questions? Talk it through with the DysoSphere team in a 30-minute call for your workload."}
         </p>
         {showBookCall && (
           <div className="mk-actions" style={{ marginTop: 24 }}>
@@ -128,7 +129,7 @@ export function Faq({
 
 export function CtaBand({
   title = "Talk to us about your AI needs.",
-  lead = "Tell us what you want AI to handle — software + harness on your hardware, or a turnkey full-stack setup. We reply within one business day.",
+  lead = "Tell us what you want AI to handle: software + harness on your hardware, or hardware installed in your office. We reply within one business day.",
   primaryLabel = "Get started",
   primaryHref = GET_STARTED_HREF,
 }: {
@@ -141,18 +142,21 @@ export function CtaBand({
     <section className="mk-section-tight" aria-labelledby="cta-title">
       <div className="mk-container">
         <div className="mk-cta mk-reveal">
-          <h2 className="mk-h2" id="cta-title">
-            {title}
-          </h2>
-          <p className="mk-lead">{lead}</p>
-          <div className="mk-actions">
-            <GetStartedButton label={primaryLabel} href={primaryHref} id="cta-get-started" />
-            <BookDemoButton label="Book a demo" variant="secondary" id="cta-book-demo" />
+          <AsciiCtaCanvas />
+          <div className="mk-cta-content">
+            <h2 className="mk-h2" id="cta-title">
+              {title}
+            </h2>
+            <p className="mk-lead">{lead}</p>
+            <div className="mk-actions">
+              <GetStartedButton label={primaryLabel} href={primaryHref} id="cta-get-started" />
+              <BookDemoButton label="Book a demo" variant="secondary" id="cta-book-demo" />
+            </div>
+            <p className="mk-cta-note">
+              {CITIES_LABEL} · Prefer email? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and a
+              founder will reply personally.
+            </p>
           </div>
-          <p className="mk-cta-note">
-            {CITIES_LABEL} · Prefer email? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> — a founder
-            replies personally.
-          </p>
         </div>
       </div>
     </section>

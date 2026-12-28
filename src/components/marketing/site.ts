@@ -23,7 +23,7 @@ export const FOUNDERS = [
 
 export const NAV_LINKS = [
   { href: "/#use-cases", label: "Use cases" },
-  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#industries", label: "Industries" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/security", label: "Security" },
   { href: "/about", label: "About" },

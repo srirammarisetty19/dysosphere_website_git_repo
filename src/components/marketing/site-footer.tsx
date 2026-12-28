@@ -53,8 +53,8 @@ export function SiteFooter() {
               <span>DysoSphere</span>
             </Link>
             <p>
-              Full-stack private AI — software, agent harness, workflows and optional on-premise hardware — built for
-              businesses that keep their data in-house.
+              Full-stack private AI: software, agent harness, workflows and optional on-premise hardware for businesses
+              that keep their data in-house.
             </p>
             <div className="mk-footer-meta">
               <span>

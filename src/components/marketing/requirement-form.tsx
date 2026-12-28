@@ -39,18 +39,29 @@ function makeRequestId() {
 export function RequirementForm({
   initialPath,
   initialPlan,
+  initialIndustry,
 }: {
   initialPath?: PathChoice;
   initialPlan?: string;
+  initialIndustry?: string;
 }) {
   const [path, setPath] = useState<PathChoice | null>(initialPath ?? null);
   const [stage, setStage] = useState<Stage>(initialPath ? "form" : "select");
   const [requestId] = useState<string>(() => makeRequestId());
 
+  const defaultUseCases =
+    initialIndustry === "clinic"
+      ? ["24×7 WhatsApp / customer replies"]
+      : initialIndustry === "law-firm"
+        ? ["Document search & cited Q&A"]
+        : initialIndustry === "hospital"
+          ? ["Document search & cited Q&A", "24×7 WhatsApp / customer replies"]
+          : [];
+
   // Step 1 fields
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [selectedUseCases, setSelectedUseCases] = useState<string[]>([]);
+  const [selectedUseCases, setSelectedUseCases] = useState<string[]>(defaultUseCases);
   const [goalNote, setGoalNote] = useState("");
   const [honeypot, setHoneypot] = useState("");
 
@@ -104,6 +115,7 @@ export function RequirementForm({
       requestId,
       path: path ? PATH_LABEL[path] : PATH_LABEL.unsure,
       plan: initialPlan || "",
+      industry: initialIndustry || "",
       name: name.trim(),
       email: email.trim(),
       useCases: selectedUseCases.join(", "),
@@ -149,6 +161,7 @@ export function RequirementForm({
       requestId,
       path: path ? PATH_LABEL[path] : PATH_LABEL.unsure,
       plan: initialPlan || "",
+      industry: initialIndustry || "",
       name: name.trim(),
       email: email.trim(),
       useCases: selectedUseCases.join(", "),
@@ -373,7 +386,7 @@ export function RequirementForm({
         <p className="mk-muted" style={{ marginTop: 6 }}>
           {usedMailto ? (
             <>
-              Your email app should open with your requirement pre-filled — just press send. If it didn&apos;t open,
+              Your email app should open with your requirement pre-filled. Just press send. If it didn&apos;t open,
               write to{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="mk-inline-link">
                 {CONTACT_EMAIL}
@@ -405,7 +418,7 @@ export function RequirementForm({
           <div>
             <strong>Details added.</strong>
             <br />
-            Thanks — we&apos;ll use them to prepare a closer first recommendation. {REPLY_PROMISE}
+            Thanks. We&apos;ll use these details to prepare a closer first estimate. {REPLY_PROMISE}
           </div>
         </div>
       ) : (
@@ -478,8 +491,8 @@ export function RequirementForm({
                 <option value="">Select</option>
                 <option>30-day pilot (from ₹50,000)</option>
                 <option>Software + Harness (from ₹25,000/mo)</option>
-                <option>Full Stack — lease-to-own (from ₹45,000/mo)</option>
-                <option>Full Stack — own outright</option>
+                <option>Full Stack (lease-to-own, from ₹45,000/mo)</option>
+                <option>Full Stack (own outright)</option>
                 <option>Custom / multi-site</option>
                 <option>Not sure yet</option>
               </select>
@@ -580,7 +593,7 @@ function openMailto(data: Record<string, string>) {
     data.existingHardware && `Existing hardware: ${data.existingHardware}`,
     data.message && `\n${data.message}`,
   ].filter(Boolean);
-  const subject = `DysoSphere requirement — ${data.company || data.name || "website"}`;
+  const subject = `DysoSphere requirement: ${data.company || data.name || "website"}`;
   window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 }
 
