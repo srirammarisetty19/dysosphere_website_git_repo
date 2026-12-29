@@ -209,10 +209,11 @@ export function AskAssistant() {
         type="button"
         className="mk-ask-fab"
         aria-expanded={open}
+        aria-label={open ? "Close Ask DysoSphere" : "Ask DysoSphere"}
         onClick={() => setOpen((v) => !v)}
         id="ask-dysosphere-fab"
       >
-        <MessageSquare size={15} aria-hidden="true" />
+        {open ? <X size={18} aria-hidden="true" /> : <MessageSquare size={17} aria-hidden="true" />}
         <span>Ask DysoSphere</span>
       </button>
     </div>

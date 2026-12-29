@@ -67,8 +67,10 @@ export function BuiltStage() {
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true);
   const activeRef = useRef(active);
+  const redrawRef = useRef<(() => void) | null>(null);
   useEffect(() => {
     activeRef.current = active;
+    redrawRef.current?.();
   }, [active]);
 
   const stageRef = useRef<HTMLDivElement>(null);
@@ -99,17 +101,30 @@ export function BuiltStage() {
     let pointer = { x: -999, y: -999 };
 
     const resize = () => {
-      const r = canvas.getBoundingClientRect();
-      w = Math.max(280, r.width);
-      h = Math.max(240, r.height);
+      const host = canvas.parentElement ?? canvas;
+      const r = host.getBoundingClientRect();
+      if (r.width < 10 || r.height < 10) return;
+      w = Math.max(200, Math.round(r.width));
+      h = Math.max(240, Math.round(r.height));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
     };
     resize();
 
-    const ro = new ResizeObserver(resize);
+    const ro = new ResizeObserver(() => {
+      resize();
+      draw(performance.now());
+    });
     ro.observe(canvas);
+    if (canvas.parentElement) ro.observe(canvas.parentElement);
+
+    const onWinResize = () => {
+      resize();
+      draw(performance.now());
+    };
+    window.addEventListener("resize", onWinResize);
+    window.addEventListener("orientationchange", onWinResize);
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -143,9 +158,9 @@ export function BuiltStage() {
     const drawDocs = (t: number) => {
       const cols = w < 460 ? 3 : 6;
       const rows = 3;
-      const gap = 10;
-      const padX = w < 460 ? 14 : 24;
-      const padY = 24;
+      const gap = w < 380 ? 8 : 10;
+      const padX = w < 460 ? 12 : 24;
+      const padY = 20;
       const cellW = (w - padX * 2 - gap * (cols - 1)) / cols;
       const cellH = (h - padY * 2 - gap * (rows - 1)) / rows;
       const hits = new Set([2, cols + 1, Math.min(cols * rows - 1, cols + 4)]);
@@ -206,7 +221,7 @@ export function BuiltStage() {
           ctx.rect(x + 6, y + 4, Math.max(10, cellW - 12), cellH - 8);
           ctx.clip();
 
-          ctx.font = '500 9.5px "JetBrains Mono", monospace';
+          ctx.font = `500 ${cellW < 96 ? 8.5 : 9.5}px "JetBrains Mono", monospace`;
           ctx.fillStyle = isHit ? "#e0f7ff" : "#8b95a7";
           ctx.textAlign = "left";
           ctx.textBaseline = "top";
@@ -229,6 +244,67 @@ export function BuiltStage() {
     };
 
     const drawWhatsapp = (t: number) => {
+      if (w < 440) {
+        // Vertical 3-step stacked flow for phones
+        const cx = w / 2;
+        const bw = Math.min(w - 32, 236);
+        const bh = 54;
+        const stages = [
+          { y: 46, title: "9:42 PM", sub: "Customer WhatsApp", color: "#94a3b8" },
+          { y: h / 2, title: "SphereX Local", sub: "Hinglish + Slot Lookup", color: "#5c93ff" },
+          { y: h - 46, title: "11s Reply", sub: "Booked + Local CRM", color: "#3ddc84" },
+        ];
+
+        ctx.beginPath();
+        ctx.moveTo(cx, stages[0].y);
+        ctx.lineTo(cx, stages[2].y);
+        ctx.strokeStyle = "rgba(92, 147, 255, 0.3)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        for (let k = 0; k < 3; k++) {
+          const p = (t * 0.45 + k * 0.33) % 1;
+          const py = stages[0].y + (stages[2].y - stages[0].y) * p;
+          ctx.beginPath();
+          ctx.arc(cx, py, 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = p < 0.5 ? "#62e6f4" : "#3ddc84";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(cx, py, 9, 0, Math.PI * 2);
+          ctx.fillStyle = p < 0.5 ? "rgba(98, 230, 244, 0.16)" : "rgba(61, 220, 132, 0.16)";
+          ctx.fill();
+        }
+
+        for (let r = 1; r <= 3; r++) {
+          const rad = 26 + ((t * 24 + r * 22) % 62);
+          const alpha = Math.max(0, 1 - (rad - 26) / 62) * 0.24;
+          ctx.beginPath();
+          ctx.arc(cx, stages[1].y, rad, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(52, 118, 252, ${alpha})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        stages.forEach((s, idx) => {
+          rr(cx - bw / 2, s.y - bh / 2, bw, bh, 12);
+          ctx.fillStyle = idx === 1 ? "rgba(22, 34, 62, 0.96)" : "#10141e";
+          ctx.fill();
+          ctx.strokeStyle = idx === 1 ? "rgba(92, 147, 255, 0.65)" : "rgba(255, 255, 255, 0.14)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = '600 12px Inter, system-ui, sans-serif';
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillText(s.title, cx, s.y - 9);
+          ctx.font = '500 9.5px "JetBrains Mono", monospace';
+          ctx.fillStyle = s.color;
+          ctx.fillText(s.sub, cx, s.y + 10);
+        });
+        return;
+      }
+
       const cy = h / 2;
       const stages = [
         { x: w * 0.15, title: "9:42 PM", sub: "Customer WA", color: "#94a3b8" },
@@ -270,7 +346,7 @@ export function BuiltStage() {
       }
 
       stages.forEach((s, idx) => {
-        const bw = w < 440 ? 96 : 126;
+        const bw = 126;
         const bh = 62;
         rr(s.x - bw / 2, cy - bh / 2, bw, bh, 12);
         ctx.fillStyle = idx === 1 ? "rgba(22, 34, 62, 0.96)" : "#10141e";
@@ -294,7 +370,7 @@ export function BuiltStage() {
       const cx = w / 2;
       const cy = h / 2;
       const compact = w < 460;
-      const rad = compact ? Math.min(w * 0.24, h * 0.31) : Math.min(w, h) * 0.34;
+      const rad = compact ? Math.min(w * 0.27, h * 0.27) : Math.min(w, h) * 0.34;
 
       // Concentric radar rings
       [0.45, 0.72, 1].forEach((m) => {
@@ -318,10 +394,10 @@ export function BuiltStage() {
 
       const tasks = compact
         ? [
-            { a: -Math.PI * 0.78, label: "06:00 Index" },
-            { a: -Math.PI * 0.22, label: "07:30 Vendors" },
-            { a: Math.PI * 0.24, label: "08:00 Brief" },
-            { a: Math.PI * 0.76, label: "18:00 Follow-up" },
+            { a: -Math.PI * 0.75, label: "06:00 Index" },
+            { a: -Math.PI * 0.25, label: "07:30 Vendors" },
+            { a: Math.PI * 0.25, label: "08:00 Brief" },
+            { a: Math.PI * 0.75, label: "18:00 Follow-up" },
           ]
         : [
             { a: -Math.PI * 0.78, label: "06:00 Index PDFs" },
@@ -341,12 +417,24 @@ export function BuiltStage() {
         ctx.fillStyle = lit ? "#3ddc84" : "#5c93ff";
         ctx.fill();
 
-        const lx = tx + (Math.cos(tk.a) >= 0 ? 12 : -12);
-        ctx.textAlign = Math.cos(tk.a) >= 0 ? "left" : "right";
-        ctx.textBaseline = "middle";
-        ctx.font = '500 10.5px "JetBrains Mono", monospace';
-        ctx.fillStyle = lit ? "#ffffff" : "#94a3b8";
-        ctx.fillText(tk.label, lx, ty);
+        if (compact) {
+          // Place labels cleanly above top nodes and below bottom nodes inside safe margins
+          const isTop = Math.sin(tk.a) < 0;
+          const ly = isTop ? ty - 18 : ty + 18;
+          const lx = Math.max(64, Math.min(w - 64, tx));
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = '500 9.5px "JetBrains Mono", monospace';
+          ctx.fillStyle = lit ? "#ffffff" : "#94a3b8";
+          ctx.fillText(tk.label, lx, ly);
+        } else {
+          const lx = tx + (Math.cos(tk.a) >= 0 ? 12 : -12);
+          ctx.textAlign = Math.cos(tk.a) >= 0 ? "left" : "right";
+          ctx.textBaseline = "middle";
+          ctx.font = '500 10.5px "JetBrains Mono", monospace';
+          ctx.fillStyle = lit ? "#ffffff" : "#94a3b8";
+          ctx.fillText(tk.label, lx, ty);
+        }
       });
 
       // Center core
@@ -370,7 +458,7 @@ export function BuiltStage() {
       // RouterPlus built-h1 inspired concentric dotted orbit + perimeter shield
       const cx = w / 2 + (pointer.x > 0 ? ((pointer.x - w / 2) / w) * 14 : 0);
       const cy = h / 2 + (pointer.y > 0 ? ((pointer.y - h / 2) / h) * 10 : 0);
-      const maxR = Math.min(w, h) * 0.4;
+      const maxR = w < 440 ? Math.min(w * 0.34, h * 0.37) : Math.min(w, h) * 0.4;
 
       // Dotted radial field
       for (let ring = 1; ring <= 4; ring++) {
@@ -460,6 +548,8 @@ export function BuiltStage() {
       ctx.restore();
     };
 
+    redrawRef.current = () => draw(performance.now());
+
     const loop = (now: number) => {
       if (!visible) {
         rafId = 0;
@@ -470,12 +560,20 @@ export function BuiltStage() {
     };
 
     draw(performance.now());
+    const initRaf = requestAnimationFrame(() => {
+      resize();
+      draw(performance.now());
+    });
     if (!reducedMotion) rafId = requestAnimationFrame(loop);
 
     return () => {
+      redrawRef.current = null;
+      cancelAnimationFrame(initRaf);
       cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
+      window.removeEventListener("resize", onWinResize);
+      window.removeEventListener("orientationchange", onWinResize);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);
     };

@@ -25,12 +25,15 @@ const OUTPUT_NODES = [
 export function HeroFlowCanvas() {
   const [airGapped, setAirGapped] = useState(false);
   const airGappedRef = useRef(airGapped);
-  useEffect(() => {
-    airGappedRef.current = airGapped;
-  }, [airGapped]);
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const redrawRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    airGappedRef.current = airGapped;
+    redrawRef.current?.();
+  }, [airGapped]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -41,7 +44,7 @@ export function HeroFlowCanvas() {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = 560;
-    let height = 350;
+    let height = 336;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let visible = true;
     let rafId = 0;
@@ -49,17 +52,30 @@ export function HeroFlowCanvas() {
     let pointer = { x: -999, y: -999 };
 
     const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      width = Math.max(300, rect.width);
-      height = Math.max(290, rect.height);
+      const host = canvas.parentElement ?? canvas;
+      const rect = host.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      width = Math.max(220, Math.round(rect.width));
+      height = Math.max(260, Math.round(rect.height));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
     };
     resize();
 
-    const ro = new ResizeObserver(resize);
+    const ro = new ResizeObserver(() => {
+      resize();
+      draw(performance.now());
+    });
     ro.observe(canvas);
+    if (canvas.parentElement) ro.observe(canvas.parentElement);
+
+    const onWinResize = () => {
+      resize();
+      draw(performance.now());
+    };
+    window.addEventListener("resize", onWinResize);
+    window.addEventListener("orientationchange", onWinResize);
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -108,10 +124,300 @@ export function HeroFlowCanvas() {
       ];
     };
 
+    const drawVerticalMobile = (t: number, offline: boolean) => {
+      const padX = 12;
+      const innerW = width - padX * 2;
+      const cx = width / 2;
+
+      // Top Cloud Barrier Bar
+      const cloudY = 12;
+      const cloudH = 28;
+      const cloudW = Math.min(innerW, 252);
+      drawRoundedRect(cx - cloudW / 2, cloudY, cloudW, cloudH, 8);
+      ctx.fillStyle = offline ? "rgba(61, 220, 132, 0.06)" : "rgba(255, 93, 93, 0.06)";
+      ctx.fill();
+      ctx.strokeStyle = offline ? "rgba(61, 220, 132, 0.38)" : "rgba(255, 93, 93, 0.34)";
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.font = `600 ${innerW < 280 ? 8.8 : 9.5}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.fillStyle = offline ? "#3ddc84" : "#ff8585";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(offline ? "✕ INTERNET UNPLUGGED · 0 BYTES" : "✕ EXTERNAL CLOUD AI · BLOCKED", cx, cloudY + cloudH / 2);
+
+      // Cut shield badge between cloud bar and office flow
+      const cutTop = cloudY + cloudH;
+      const cutBot = 62;
+      const cutMid = (cutTop + cutBot) / 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cutTop + 2);
+      ctx.lineTo(cx, cutBot);
+      ctx.strokeStyle = offline ? "rgba(61, 220, 132, 0.35)" : "rgba(255, 93, 93, 0.35)";
+      ctx.setLineDash([3, 3]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.arc(cx, cutMid, 7.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#0b0e14";
+      ctx.fill();
+      ctx.strokeStyle = offline ? "#3ddc84" : "#ff5d5d";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.font = '700 8.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = offline ? "#3ddc84" : "#ff5d5d";
+      ctx.fillText("✕", cx, cutMid + 0.5);
+
+      // Tier 1: 2x2 Input Cards flowing downward to hub
+      const inGapX = 8;
+      const inGapY = 8;
+      const inCardW = (innerW - inGapX) / 2;
+      const inCardH = 38;
+      const inTopY = 66;
+      const perimY = 180;
+      const hubTopY = 194;
+      const hubH = 104;
+      const hubBotY = hubTopY + hubH;
+      const perimH = hubH + 24;
+
+      const mobileInputs = [
+        { label: "PDFs & Scans", sub: "Local LAN", local: true },
+        { label: "Team Chat", sub: "Local LAN", local: true },
+        { label: "Schedules", sub: "Local LAN", local: true },
+        { label: "WhatsApp", sub: "Opt-in bridge", local: false },
+      ] as const;
+
+      mobileInputs.forEach((node, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const bx = padX + col * (inCardW + inGapX);
+        const by = inTopY + row * (inCardH + inGapY);
+        const paused = offline && !node.local;
+
+        // Curve from input card down into top of SphereX Hub
+        const startX = row === 0 ? (col === 0 ? bx + 16 : bx + inCardW - 16) : bx + inCardW / 2;
+        const startY = by + inCardH;
+        const endX = cx + (idx - 1.5) * (innerW * 0.2);
+        const endY = hubTopY;
+        const p0: [number, number] = [startX, startY];
+        const p3: [number, number] = [endX, endY];
+        const midCy = startY + (endY - startY) * 0.55;
+        const p1: [number, number] = [startX, midCy];
+        const p2: [number, number] = [endX, midCy];
+
+        ctx.beginPath();
+        ctx.moveTo(p0[0], p0[1]);
+        ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
+        ctx.strokeStyle = paused
+          ? "rgba(148, 163, 184, 0.14)"
+          : offline
+            ? "rgba(61, 220, 132, 0.36)"
+            : "rgba(92, 147, 255, 0.34)";
+        ctx.lineWidth = 1.2;
+        if (paused) ctx.setLineDash([3, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (!paused) {
+          for (let k = 0; k < 2; k++) {
+            const prog = (t * 0.42 + idx * 0.23 + k * 0.5) % 1;
+            const [px, py] = cubicPoint(p0, p1, p2, p3, prog);
+            ctx.beginPath();
+            ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = offline ? "#3ddc84" : "#62e6f4";
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = offline ? "rgba(61, 220, 132, 0.18)" : "rgba(98, 230, 244, 0.16)";
+            ctx.fill();
+          }
+        }
+
+        // Card box
+        drawRoundedRect(bx, by, inCardW, inCardH, 9);
+        ctx.fillStyle = paused ? "rgba(15, 18, 24, 0.6)" : "#111622";
+        ctx.fill();
+        ctx.strokeStyle = paused
+          ? "rgba(255, 255, 255, 0.06)"
+          : offline
+            ? "rgba(61, 220, 132, 0.34)"
+            : "rgba(255, 255, 255, 0.12)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(bx + 6, by + 2, inCardW - 12, inCardH - 4);
+        ctx.clip();
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.font = '600 10.8px Inter, system-ui, sans-serif';
+        ctx.fillStyle = paused ? "#64748b" : "#f1f5f9";
+        ctx.fillText(node.label, bx + 10, by + 13);
+        ctx.font = '500 8.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = paused ? "#475569" : offline ? "#3ddc84" : "#7c8aa3";
+        ctx.fillText(paused ? "Queued offline" : node.sub, bx + 10, by + 27);
+        ctx.restore();
+      });
+
+      // Tier 3 Output Curves (draw behind hub & output boxes)
+      const outGapX = 7;
+      const outW = (innerW - outGapX * 2) / 3;
+      const outH = 56;
+      const outY = height - outH - 14;
+      const mobileOutputs = [
+        { line1: "Cited", line2: "Answers", sub: "1.8s · cited", local: true },
+        { line1: "8 AM", line2: "Briefings", sub: "Automated", local: true },
+        { line1: "11s", line2: "Replies", sub: "24×7 agent", local: false },
+      ] as const;
+
+      mobileOutputs.forEach((node, idx) => {
+        const bx = padX + idx * (outW + outGapX);
+        const paused = offline && !node.local;
+        const p0: [number, number] = [cx + (idx - 1) * (innerW * 0.25), hubBotY];
+        const p3: [number, number] = [bx + outW / 2, outY];
+        const midCy = hubBotY + (outY - hubBotY) * 0.52;
+        const p1: [number, number] = [p0[0], midCy];
+        const p2: [number, number] = [p3[0], midCy];
+
+        ctx.beginPath();
+        ctx.moveTo(p0[0], p0[1]);
+        ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
+        ctx.strokeStyle = paused
+          ? "rgba(148, 163, 184, 0.14)"
+          : offline
+            ? "rgba(61, 220, 132, 0.42)"
+            : "rgba(52, 118, 252, 0.42)";
+        ctx.lineWidth = 1.25;
+        if (paused) ctx.setLineDash([3, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (!paused) {
+          for (let k = 0; k < 2; k++) {
+            const prog = (t * 0.42 + 0.35 + idx * 0.27 + k * 0.5) % 1;
+            const [px, py] = cubicPoint(p0, p1, p2, p3, prog);
+            ctx.beginPath();
+            ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = offline ? "#3ddc84" : "#5c93ff";
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = offline ? "rgba(61, 220, 132, 0.18)" : "rgba(52, 118, 252, 0.22)";
+            ctx.fill();
+          }
+        }
+
+        drawRoundedRect(bx, outY, outW, outH, 9);
+        ctx.fillStyle = paused ? "rgba(15, 18, 24, 0.6)" : "#111622";
+        ctx.fill();
+        ctx.strokeStyle = paused
+          ? "rgba(255, 255, 255, 0.06)"
+          : offline
+            ? "rgba(61, 220, 132, 0.36)"
+            : "rgba(92, 147, 255, 0.3)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(bx + 4, outY + 3, outW - 8, outH - 6);
+        ctx.clip();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `600 ${outW < 92 ? 9.8 : 10.5}px Inter, system-ui, sans-serif`;
+        ctx.fillStyle = paused ? "#64748b" : "#f1f5f9";
+        ctx.fillText(node.line1, bx + outW / 2, outY + 14);
+        ctx.fillText(node.line2, bx + outW / 2, outY + 27);
+        ctx.font = `500 ${outW < 92 ? 7.8 : 8.4}px "JetBrains Mono", monospace`;
+        ctx.fillStyle = paused ? "#475569" : offline ? "#3ddc84" : "#7aa7ff";
+        ctx.fillText(paused ? "Needs WA" : node.sub, bx + outW / 2, outY + 43);
+        ctx.restore();
+      });
+
+      // Tier 2: Sealed Office Perimeter + Spacious SphereX Hub Card
+      drawRoundedRect(padX, perimY, innerW, perimH, 16);
+      ctx.fillStyle = "rgba(11, 14, 20, 0.85)";
+      ctx.fill();
+      ctx.strokeStyle = offline ? "rgba(61, 220, 132, 0.52)" : "rgba(92, 147, 255, 0.34)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([5, 5]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Perimeter top badge (clean backdrop so dashed line never overlaps text)
+      const tagW = 132;
+      drawRoundedRect(cx - tagW / 2, perimY - 8, tagW, 16, 4);
+      ctx.fillStyle = "#0b0e14";
+      ctx.fill();
+      ctx.font = '600 8.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = offline ? "#3ddc84" : "#7aa7ff";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("YOUR OFFICE NETWORK", cx, perimY);
+
+      const hubX = padX + 10;
+      const hubW = innerW - 20;
+      const grad = ctx.createLinearGradient(hubX, hubTopY, hubX + hubW, hubTopY + hubH);
+      grad.addColorStop(0, offline ? "rgba(20, 48, 36, 0.94)" : "rgba(22, 34, 62, 0.95)");
+      grad.addColorStop(1, "rgba(12, 15, 22, 0.98)");
+      drawRoundedRect(hubX, hubTopY, hubW, hubH, 12);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = offline ? "rgba(61, 220, 132, 0.65)" : "rgba(92, 147, 255, 0.55)";
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      // Breathing green status dot + Title
+      const pulse = 0.5 + 0.5 * Math.sin(t * 2.6);
+      const titleY = hubTopY + 26;
+      const dotX = cx - 64;
+      ctx.beginPath();
+      ctx.arc(dotX, titleY, 4, 0, Math.PI * 2);
+      ctx.fillStyle = "#3ddc84";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(dotX, titleY, 6.5 + pulse * 3.5, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(61, 220, 132, ${0.35 - pulse * 0.25})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = '700 14px Inter, system-ui, sans-serif';
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText("SphereX Stack", cx + 6, titleY);
+
+      ctx.font = '500 10px Inter, system-ui, sans-serif';
+      ctx.fillStyle = "#a9b1bf";
+      ctx.fillText("OS + Agent Harness", cx, hubTopY + 46);
+
+      // 3 crisp side-by-side mini-pills inside Hub
+      const pills = ["Gemma · Qwen", "AES-256", "₹0 Tokens"];
+      const pillGap = 6;
+      const pillPadX = 10;
+      const pillW = (hubW - pillPadX * 2 - pillGap * 2) / 3;
+      const pillY = hubTopY + 66;
+      const pillH = 22;
+      pills.forEach((p, idx) => {
+        const px = hubX + pillPadX + idx * (pillW + pillGap);
+        drawRoundedRect(px, pillY, pillW, pillH, 6);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.055)";
+        ctx.fill();
+        ctx.font = `500 ${pillW < 78 ? 7.6 : 8.5}px "JetBrains Mono", monospace`;
+        ctx.fillStyle = idx === 2 ? "#3ddc84" : "#cbd5e1";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(p, px + pillW / 2, pillY + pillH / 2 + 0.5);
+      });
+    };
+
     const draw = (now: number) => {
       const t = reducedMotion ? 2.4 : (now - startTime) / 1000;
       const offline = airGappedRef.current;
-      const compact = width < 430;
 
       ctx.save();
       ctx.scale(dpr, dpr);
@@ -130,7 +436,14 @@ export function HeroFlowCanvas() {
         }
       }
 
-      // Coordinates
+      if (width < 480) {
+        drawVerticalMobile(t, offline);
+        ctx.restore();
+        return;
+      }
+
+      // Horizontal 3-column layout (tablet & desktop >= 480px)
+      const compact = width < 540;
       const padX = compact ? 10 : 18;
       const leftBoxW = compact ? 92 : 118;
       const rightBoxW = compact ? 92 : 122;
@@ -386,6 +699,8 @@ export function HeroFlowCanvas() {
       ctx.restore();
     };
 
+    redrawRef.current = () => draw(performance.now());
+
     const loop = (now: number) => {
       if (!visible) {
         rafId = 0;
@@ -398,14 +713,22 @@ export function HeroFlowCanvas() {
     };
 
     draw(performance.now());
+    const initRaf = requestAnimationFrame(() => {
+      resize();
+      draw(performance.now());
+    });
     if (!reducedMotion) {
       rafId = requestAnimationFrame(loop);
     }
 
     return () => {
+      redrawRef.current = null;
+      cancelAnimationFrame(initRaf);
       cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
+      window.removeEventListener("resize", onWinResize);
+      window.removeEventListener("orientationchange", onWinResize);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);
     };
@@ -417,7 +740,7 @@ export function HeroFlowCanvas() {
         <div className="mk-flow-topbar">
           <span className="mk-flow-status mk-mono" role="status" aria-live="polite">
             <span className="mk-pill-dot" aria-hidden="true" />
-            {airGapped ? "AIR-GAPPED · 0 BYTES TO CLOUD" : "LOCAL INFERENCE · 0 BYTES TO CLOUD"}
+            {airGapped ? "AIR-GAPPED · 0 BYTES TO CLOUD" : "LOCAL · 0 BYTES TO CLOUD"}
           </span>
 
           <button

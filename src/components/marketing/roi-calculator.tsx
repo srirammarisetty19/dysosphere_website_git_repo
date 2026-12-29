@@ -72,6 +72,13 @@ function formatInr(amount: number): string {
   return `₹${groupIn(amount)}`;
 }
 
+function formatInrCompact(amount: number): string {
+  if (amount >= 1e7) return `₹${(amount / 1e7).toFixed(1).replace(/\.0$/, "")}Cr`;
+  if (amount >= 1e5) return `₹${(amount / 1e5).toFixed(1).replace(/\.0$/, "")}L`;
+  if (amount >= 1e3) return `₹${Math.round(amount / 1e3)}K`;
+  return `₹${Math.round(amount)}`;
+}
+
 export function RoiCalculator() {
   const [teamSize, setTeamSize] = useState(20);
   const [intensity, setIntensity] = useState<IntensityKey>("daily");
@@ -97,13 +104,16 @@ export function RoiCalculator() {
   }, [teamSize, intensity]);
 
   const seriesRef = useRef(calc.series);
+  const redrawRef = useRef<(() => void) | null>(null);
   useEffect(() => {
     seriesRef.current = calc.series;
+    redrawRef.current?.();
   }, [calc.series]);
 
   const hoverRef = useRef<number | null>(hoverMonth);
   useEffect(() => {
     hoverRef.current = hoverMonth;
+    redrawRef.current?.();
   }, [hoverMonth]);
 
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -126,16 +136,27 @@ export function RoiCalculator() {
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
-      w = Math.max(280, r.width);
-      h = Math.max(210, r.height);
+      if (r.width < 10 || r.height < 10) return;
+      w = Math.max(180, Math.round(r.width));
+      h = Math.max(190, Math.round(r.height));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
     };
     resize();
 
-    const ro = new ResizeObserver(resize);
+    const ro = new ResizeObserver(() => {
+      resize();
+      draw(performance.now());
+    });
     ro.observe(canvas);
+
+    const onWinResize = () => {
+      resize();
+      draw(performance.now());
+    };
+    window.addEventListener("resize", onWinResize);
+    window.addEventListener("orientationchange", onWinResize);
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -146,28 +167,36 @@ export function RoiCalculator() {
     );
     io.observe(wrap);
 
-    const padL = 72;
-    const padR = 20;
-    const padT = 22;
-    const padB = 34;
+    const getPads = () => ({
+      padL: w < 420 ? 50 : 72,
+      padR: w < 420 ? 12 : 20,
+      padT: 20,
+      padB: 32,
+    });
 
-    const onMove = (e: PointerEvent) => {
+    const scrubFromClientX = (clientX: number) => {
       const r = canvas.getBoundingClientRect();
-      const x = e.clientX - r.left;
-      const plotW = w - padL - padR;
+      const { padL, padR } = getPads();
+      const x = clientX - r.left;
+      const plotW = Math.max(40, w - padL - padR);
       const frac = Math.max(0, Math.min(1, (x - padL) / plotW));
       setHoverMonth(Math.round(frac * MONTHS));
     };
+    const onMove = (e: PointerEvent) => scrubFromClientX(e.clientX);
+    const onDown = (e: PointerEvent) => scrubFromClientX(e.clientX);
     const onLeave = () => setHoverMonth(null);
     canvas.addEventListener("pointermove", onMove);
+    canvas.addEventListener("pointerdown", onDown);
     canvas.addEventListener("pointerleave", onLeave);
 
     const draw = (now: number) => {
       const t = reducedMotion ? 2.5 : (now - start) / 1000;
       const series = seriesRef.current;
+      const { padL, padR, padT, padB } = getPads();
+      const compactY = w < 420;
       const maxVal = Math.max(100000, series[MONTHS] * 1.12);
-      const plotW = w - padL - padR;
-      const plotH = h - padT - padB;
+      const plotW = Math.max(40, w - padL - padR);
+      const plotH = Math.max(40, h - padT - padB);
       const toX = (m: number) => padL + (m / MONTHS) * plotW;
       const toY = (v: number) => padT + plotH - (v / maxVal) * plotH;
 
@@ -186,11 +215,11 @@ export function RoiCalculator() {
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        ctx.font = '500 9.5px "JetBrains Mono", monospace';
+        ctx.font = `500 ${compactY ? 9 : 9.5}px "JetBrains Mono", monospace`;
         ctx.fillStyle = "#6d7586";
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
-        ctx.fillText(g === 0 ? "₹0" : formatInr(val), padL - 8, y);
+        ctx.fillText(g === 0 ? "₹0" : compactY ? formatInrCompact(val) : formatInr(val), padL - 7, y);
       }
 
       // RouterPlus-inspired subtle animated dither tide under Cloud AI curve
@@ -287,6 +316,8 @@ export function RoiCalculator() {
       ctx.restore();
     };
 
+    redrawRef.current = () => draw(performance.now());
+
     const loop = (now: number) => {
       if (!visible) {
         rafId = 0;
@@ -297,13 +328,22 @@ export function RoiCalculator() {
     };
 
     draw(performance.now());
+    const initRaf = requestAnimationFrame(() => {
+      resize();
+      draw(performance.now());
+    });
     if (!reducedMotion) rafId = requestAnimationFrame(loop);
 
     return () => {
+      redrawRef.current = null;
+      cancelAnimationFrame(initRaf);
       cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
+      window.removeEventListener("resize", onWinResize);
+      window.removeEventListener("orientationchange", onWinResize);
       canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointerleave", onLeave);
     };
   }, []);

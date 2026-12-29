@@ -59,6 +59,18 @@ export function SiteNav() {
   }
 
   useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  useEffect(() => {
     if (!signInOpen) return;
     const onDown = (e: MouseEvent) => {
       if (!signInRef.current?.contains(e.target as Node)) setSignInOpen(false);
@@ -198,10 +210,20 @@ export function SiteNav() {
               {l.label}
             </Link>
           ))}
+          <div className="mk-mobile-signin" aria-label="Sign in options">
+            {SIGN_IN_OPTIONS.map(({ service, title, Icon }) => (
+              <a
+                key={service}
+                href={`/login?service=${service}`}
+                onClick={() => rememberService(service)}
+                id={`mobile-signin-${service}`}
+              >
+                <Icon size={16} aria-hidden="true" />
+                <span>{title}</span>
+              </a>
+            ))}
+          </div>
           <div className="mk-actions">
-            <a href="/login?service=ai" className="mk-btn mk-btn-ghost" onClick={() => rememberService("ai")}>
-              Login
-            </a>
             <a
               href={BOOK_DEMO_URL}
               target="_blank"
