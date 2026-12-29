@@ -3,17 +3,17 @@
 // ============================================================================
 
 import Link from "next/link";
-import { Mail, MapPin } from "lucide-react";
+import { Award, Mail, MapPin } from "lucide-react";
 import { DSLogo } from "@/components/ui/ds-logo";
-import { BOOK_DEMO_URL, CITIES_LABEL, CONTACT_EMAIL, GET_STARTED_HREF, SOCIAL_LINKS } from "./site";
+import { BOOK_DEMO_URL, CITIES_LABEL, CONTACT_EMAIL, EVENT_PROOF_LABEL, GET_STARTED_HREF, SOCIAL_LINKS } from "./site";
 
 const COLUMNS: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
   {
     title: "Platform",
     links: [
       { href: "/#use-cases", label: "Use cases" },
+      { href: "/#custom-ai", label: "Custom AI models" },
       { href: "/#platform", label: "Full stack & software" },
-      { href: "/#how-it-works", label: "How it works" },
       { href: "/#pricing", label: "Pricing" },
       { href: "/security", label: "Security" },
     ],
@@ -59,6 +59,9 @@ export function SiteFooter() {
             <div className="mk-footer-meta">
               <span>
                 <MapPin size={14} aria-hidden="true" /> {CITIES_LABEL}
+              </span>
+              <span>
+                <Award size={14} aria-hidden="true" /> {EVENT_PROOF_LABEL}
               </span>
             </div>
             <a href={`mailto:${CONTACT_EMAIL}`} className="mk-team-email" id="footer-email">

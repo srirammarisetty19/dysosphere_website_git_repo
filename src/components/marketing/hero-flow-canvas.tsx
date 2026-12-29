@@ -792,7 +792,7 @@ export function HeroFlowCanvas() {
       </div>
 
       <p className="mk-console-caption mk-mono">
-        Runs on your servers or our office hardware · Gemma · Llama · Qwen · Mistral
+        Runs on your office server or hardware we install · Works air-gapped
       </p>
     </div>
   );

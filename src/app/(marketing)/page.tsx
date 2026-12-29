@@ -1,25 +1,19 @@
 // ============================================================================
 // Homepage — infographic-first, low-verbosity dark Linear/Vercel/RouterPlus
-// layout (guided by NN/g's 28% scanning rule & visible Bento industry cards):
+// narrative flow (guided by B2B buyer scanning & conversion order):
 //
 // 1. Hero + Live Unplug-Internet Data-Flow Canvas
-// 2. Trust Strip (Bharat AI 2026 · Bengaluru & Mumbai · Open Models · DPDP)
-// 3. Built for Real Work (#use-cases) — 4-Tab Interactive Canvas Stage
-// 4. Industry Blueprints (#industries) — Visible 2×2 Infographic Grid
-//    (Clinics · Law & CA Firms · Hospitals · Your Industry)
+// 2. What SphereX Runs (#use-cases) — 6-Tab Interactive Canvas Stage
+// 3. Custom AI Models · ML (#custom-ai) — Dedicated Differentiator Section
+// 4. Industry Examples (#industries) — Visible 2×2 Infographic Grid
 // 5. Full Stack vs Software + Harness (#platform) + Connected 01→04 Timeline
-// 6. Live ₹ ROI Calculator + 3-Step Pilot Strip + Hybrid Pricing (#pricing)
-// 7. DPDP 60-Second Self-Check + 5 Concise FAQs (#faq) + ASCII CTA Band
+// 6. Pricing & ROI (#pricing) — Pilot + Monthly/CapEx Plans + Cost Anchor + ROI
+// 7. DPDP 60-Second Self-Check + 6 Concise FAQs (#faq) + ASCII CTA Band
 // ============================================================================
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BadgeCheck,
-  Check,
-  Lock,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import {
   BookDemoButton,
   CtaBand,
@@ -40,7 +34,6 @@ import { StackSwitcher } from "@/components/marketing/stack-switcher";
 import {
   CITIES_LABEL,
   CONTACT_EMAIL,
-  EVENT_PROOF_LABEL,
   GET_STARTED_HREF,
   SITE_URL,
   VIDEO_URLS,
@@ -165,28 +158,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 2. Trust Strip ──────────────────────────────────────────────── */}
-      <section className="mk-proof" aria-label="Technology and credentials">
-        <div className="mk-container mk-proof-inner">
-          <p className="mk-proof-label">{EVENT_PROOF_LABEL} · Open-model stack</p>
-          <div className="mk-proof-items">
-            <span>Gemma</span>
-            <span>Llama</span>
-            <span>Qwen</span>
-            <span>Mistral</span>
-            <span>
-              <Lock size={15} /> AES-256
-            </span>
-            <span>
-              <BadgeCheck size={15} /> India DPDP Ready
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 3. Interactive Product Visual Stage ─────────────────────────── */}
+      {/* ── 2. Interactive Product Visual Stage ─────────────────────────── */}
       <section
-        className="mk-section"
+        className="mk-section mk-section-top-line"
         id="use-cases"
         aria-labelledby="use-cases-title"
         style={{ scrollMarginTop: 72 }}
@@ -202,9 +176,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 4. Visible 2×2 Industry Infographic Grid ────────────────────── */}
+      {/* ── 3. Dedicated Custom AI Models (ML) Differentiator ───────────── */}
       <section
         className="mk-section mk-section-alt"
+        id="custom-ai"
+        aria-labelledby="custom-ai-title"
+        style={{ scrollMarginTop: 72 }}
+      >
+        <div className="mk-container">
+          <CustomAiBand />
+        </div>
+      </section>
+
+      {/* ── 4. Visible 2×2 Industry Infographic Grid ────────────────────── */}
+      <section
+        className="mk-section"
         id="industries"
         aria-labelledby="industries-title"
         style={{ scrollMarginTop: 72 }}
@@ -220,7 +206,12 @@ export default function HomePage() {
       </section>
 
       {/* ── 5. Interactive Stack Switcher + Connected 01→04 Timeline ────── */}
-      <section className="mk-section" id="platform" aria-labelledby="platform-title" style={{ scrollMarginTop: 72 }}>
+      <section
+        className="mk-section mk-section-alt"
+        id="platform"
+        aria-labelledby="platform-title"
+        style={{ scrollMarginTop: 72 }}
+      >
         <div className="mk-container">
           <SectionHead
             eyebrow="Full-stack AI solution"
@@ -229,8 +220,6 @@ export default function HomePage() {
           />
 
           <StackSwitcher />
-
-          <CustomAiBand />
 
           {/* Connected 01 → 04 horizontal timeline infographic */}
           <div className="mk-how-inline" id="how-it-works" style={{ scrollMarginTop: 88 }}>
@@ -264,9 +253,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 6. Live ₹ ROI Calculator + 3-Step Pilot + Hybrid Pricing ────── */}
+      {/* ── 6. Pricing First + Live ₹ ROI Calculator ────────────────────── */}
       <section
-        className="mk-section mk-section-alt"
+        className="mk-section"
         id="pricing"
         aria-labelledby="pricing-title"
         style={{ scrollMarginTop: 72 }}
@@ -278,14 +267,16 @@ export default function HomePage() {
             lead="Unlimited office users. No per-token AI bills. 18% GST extra (100% ITC invoice)."
           />
 
-          <RoiCalculator />
-
           <PricingSection />
+
+          <div className="mk-roi-wrap">
+            <RoiCalculator />
+          </div>
         </div>
       </section>
 
-      {/* ── 7. DPDP 60-Second Check + 5 Sharp FAQs ──────────────────────── */}
-      <section className="mk-section" id="faq" aria-label="Privacy check and FAQ">
+      {/* ── 7. DPDP 60-Second Check + 6 Sharp FAQs ──────────────────────── */}
+      <section className="mk-section mk-section-alt" id="faq" aria-label="Privacy check and FAQ">
         <div className="mk-container">
           <div className="mk-dpdp-strip">
             <div>

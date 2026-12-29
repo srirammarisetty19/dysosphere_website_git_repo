@@ -71,51 +71,7 @@ export function PricingSection() {
         </div>
       </div>
 
-      {/* ── 2. 3-Bar Visual Cost Anchor Infographic (Zero Paragraphs) ───── */}
-      <div className="mk-cost-anchor" aria-label="Monthly cost comparison in India">
-        <div className="mk-cost-anchor-head">
-          <span className="mk-mono mk-dim">INDIA MONTHLY COST COMPARISON · WHOLE OFFICE</span>
-          <span className="mk-mono" style={{ color: "var(--mk-green)" }}>
-            Unlimited users · ₹0 token bills
-          </span>
-        </div>
-
-        <div className="mk-anchor-bars">
-          <div className="mk-anchor-row">
-            <div className="mk-anchor-meta">
-              <strong>20 Cloud AI Seats (ChatGPT / Copilot)</strong>
-              <span className="mk-mono mk-dim">~₹42,000+ / mo forever · Data leaves office</span>
-            </div>
-            <div className="mk-anchor-track">
-              <span className="mk-anchor-fill mk-anchor-fill-bad" style={{ width: "86%" }} />
-            </div>
-          </div>
-
-          <div className="mk-anchor-row">
-            <div className="mk-anchor-meta">
-              <strong>1 Junior Analyst / Ops Hire (BLR / MUM)</strong>
-              <span className="mk-mono mk-dim">₹35,000 – ₹55,000 / mo · 9-to-6 only</span>
-            </div>
-            <div className="mk-anchor-track">
-              <span className="mk-anchor-fill mk-anchor-fill-warn" style={{ width: "92%" }} />
-            </div>
-          </div>
-
-          <div className="mk-anchor-row mk-anchor-row-win">
-            <div className="mk-anchor-meta">
-              <strong>DysoSphere (Whole Office, 24×7 Local AI)</strong>
-              <span className="mk-mono" style={{ color: "var(--mk-green)" }}>
-                From ₹19.5K / mo (software) · ₹39K / mo (full stack)
-              </span>
-            </div>
-            <div className="mk-anchor-track">
-              <span className="mk-anchor-fill mk-anchor-fill-good" style={{ width: "44%" }} />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ── 3. Monthly / EMI ⇄ Own Outright (CapEx) Toggle ──────────────── */}
+      {/* ── 2. Monthly / EMI ⇄ Own Outright (CapEx) Toggle ──────────────── */}
       <div className="mk-pricing-toggle-wrap">
         <div className="mk-mode-bar" role="tablist" aria-label="Payment model">
           <button
@@ -145,7 +101,7 @@ export function PricingSection() {
         </div>
       </div>
 
-      {/* ── 4. Three Clear Pricing Tiers ────────────────────────────────── */}
+      {/* ── 3. Three Clear Pricing Tiers ────────────────────────────────── */}
       <div className="mk-pricing-grid" aria-live="polite">
         <article className="mk-card mk-price-card mk-spotlight">
           <div className="mk-price-top">
@@ -263,7 +219,7 @@ export function PricingSection() {
         </article>
       </div>
 
-      {/* ── 5. India Buyer Trust Strip ──────────────────────────────────── */}
+      {/* ── 4. India Buyer Trust Strip ──────────────────────────────────── */}
       <div className="mk-india-trust mk-mono">
         <span>
           <BadgeCheck size={13} aria-hidden="true" /> Unlimited office users
@@ -277,6 +233,50 @@ export function PricingSection() {
         <span>
           <BadgeCheck size={13} aria-hidden="true" /> NEFT · UPI · Bank EMI
         </span>
+      </div>
+
+      {/* ── 5. 3-Bar Visual Cost Anchor Infographic (Zero Paragraphs) ───── */}
+      <div className="mk-cost-anchor" aria-label="Monthly cost comparison in India">
+        <div className="mk-cost-anchor-head">
+          <span className="mk-mono mk-dim">INDIA MONTHLY COST COMPARISON · WHOLE OFFICE</span>
+          <span className="mk-mono" style={{ color: "var(--mk-green)" }}>
+            Unlimited users · ₹0 token bills
+          </span>
+        </div>
+
+        <div className="mk-anchor-bars">
+          <div className="mk-anchor-row">
+            <div className="mk-anchor-meta">
+              <strong>20 Cloud AI Seats (ChatGPT / Copilot)</strong>
+              <span className="mk-mono mk-dim">~₹42,000+ / mo forever · Data leaves office</span>
+            </div>
+            <div className="mk-anchor-track">
+              <span className="mk-anchor-fill mk-anchor-fill-bad" style={{ width: "86%" }} />
+            </div>
+          </div>
+
+          <div className="mk-anchor-row">
+            <div className="mk-anchor-meta">
+              <strong>1 Junior Analyst / Ops Hire (BLR / MUM)</strong>
+              <span className="mk-mono mk-dim">₹35,000 – ₹55,000 / mo · 9-to-6 only</span>
+            </div>
+            <div className="mk-anchor-track">
+              <span className="mk-anchor-fill mk-anchor-fill-warn" style={{ width: "92%" }} />
+            </div>
+          </div>
+
+          <div className="mk-anchor-row mk-anchor-row-win">
+            <div className="mk-anchor-meta">
+              <strong>DysoSphere (Whole Office, 24×7 Local AI)</strong>
+              <span className="mk-mono" style={{ color: "var(--mk-green)" }}>
+                From ₹19.5K / mo (software) · ₹39K / mo (full stack)
+              </span>
+            </div>
+            <div className="mk-anchor-track">
+              <span className="mk-anchor-fill mk-anchor-fill-good" style={{ width: "44%" }} />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
