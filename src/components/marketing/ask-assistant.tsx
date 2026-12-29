@@ -18,23 +18,45 @@ type Message = {
 
 const STARTERS = [
   "Software-only vs Full Stack?",
+  "Custom AI models on our data?",
   "How does the 30-day pilot work?",
   "Does it really work offline?",
   "Pricing & lease options?",
-  "India DPDP Act 2027?",
 ] as const;
 
 const KB: { keys: string[]; answer: string; cta?: { label: string; href: string; external?: boolean } }[] = [
   {
+    keys: [
+      "custom",
+      "ml",
+      "train",
+      "fine-tune",
+      "finetune",
+      "accuracy",
+      "hallucinat",
+      "invoice",
+      "tally",
+      "erp",
+      "approval",
+      "triage",
+      "complex",
+      "workflow",
+      "neural",
+    ],
+    answer:
+      "Beyond basic chat, SphereX runs multi-step workflows (3-way invoice/PO/GST matching, contract redlines, WhatsApp triage, overnight briefings and approval-gated ERP/email actions). When a workflow needs higher precision than prompting alone, we also train lightweight custom AI (ML) models on your past office records and plug them straight into your local agents. Training stays private and you own the model weights.",
+    cta: { label: "Scope custom AI & workflows", href: `${GET_STARTED_HREF}?usecase=custom-ml` },
+  },
+  {
     keys: ["software", "harness", "hardware", "mac studio", "rtx", "server", "existing", "own hardware", "full stack"],
     answer:
-      "You don't need to buy hardware from us. If you already have a Mac Studio, RTX workstation or Linux server, we install SphereX OS, our agent harness and your workflows on your machine (from ₹25,000/mo + setup & GST). If you want hardware included and installed in your office, pick Full Stack (from ₹45,000/mo lease-to-own, or own outright).",
+      "You don't need to buy hardware from us. If you already have a Mac Studio, RTX workstation or Linux server, we install SphereX OS, our agent harness and your workflows on your machine (from ₹19,500/mo or ₹1.95L/yr annual + setup & GST, unlimited users). If you want hardware included and installed in your office, pick Full Stack (from ₹39,000/mo EMI/lease, or own outright from ₹4.95L + ₹15,000/mo AMC).",
     cta: { label: "Compare & get started", href: `${GET_STARTED_HREF}?path=software` },
   },
   {
-    keys: ["pilot", "trial", "refund", "catch", "30 day", "30-day", "kpi", "guarantee", "50k", "50,000"],
+    keys: ["pilot", "trial", "refund", "catch", "30 day", "30-day", "kpi", "guarantee", "50k", "50,000", "25k", "25,000"],
     answer:
-      "Our 30-day office pilot starts at ₹50,000 (+ GST). We deploy on our demo box or your server, wire one real workflow, train your staff, and sign 3 measurable pass/fail goals upfront. Hit them and 100% is credited toward your plan. Miss them and we wipe your data with a signed certificate and refund 100% within 7 days.",
+      "Our 30-day office pilot starts at ₹25,000 on your own server or ₹50,000 with our office hardware delivered (+ GST). We wire one real workflow, train your staff, and sign 3 measurable pass/fail goals upfront. Hit them and 100% is credited toward your plan. Miss them and we wipe your data with a signed certificate and refund 100% within 7 days.",
     cta: { label: "Start a 30-day pilot", href: `${GET_STARTED_HREF}?plan=pilot` },
   },
   {
@@ -44,9 +66,9 @@ const KB: { keys: string[]; answer: string; cta?: { label: string; href: string;
     cta: { label: "Book an offline demo", href: BOOK_DEMO_URL, external: true },
   },
   {
-    keys: ["price", "pricing", "cost", "lease", "buy", "own", "gst", "quote", "money", "rupee", "budget"],
+    keys: ["price", "pricing", "cost", "lease", "buy", "own", "capex", "emi", "amc", "gst", "quote", "money", "rupee", "budget"],
     answer:
-      "30-day office pilot: from ₹50,000 (100% credited or refunded). Software + Harness on your hardware: from ₹25,000/mo (+ one-time setup). Full Stack (hardware + software + managed SLA): from ₹45,000/mo lease-to-own, or own outright. Custom multi-site setups are quoted per team. None of these plans charge per-token AI fees; all prices exclude GST.",
+      "30-day refundable pilot: ₹25,000 on your server or ₹50,000 with our office hardware (100% credited or refunded). Software + Harness: from ₹19,500/mo or ₹1.95L/yr annual (+ setup). Full Stack (hardware + software + swap warranty + SLA): from ₹39,000/mo EMI/lease, or own outright from ₹4.95L + ₹15,000/mo AMC. All plans include unlimited office users, ₹0 token bills, and an 18% GST invoice (100% ITC eligible).",
     cta: { label: "Send your requirement", href: GET_STARTED_HREF },
   },
   {
@@ -88,7 +110,7 @@ function matchAnswer(query: string): { answer: string; cta?: { label: string; hr
   if (best.item) return { answer: best.item.answer, cta: best.item.cta };
   return {
     answer:
-      "DysoSphere provides private AI either as Software + Agent Harness on your hardware (from ₹25,000/mo) or as a Full Stack setup with hardware installed in your office (from ₹45,000/mo, starting with a refundable ₹50,000 30-day pilot). Share your workflow and a founder will reply within one business day.",
+      "DysoSphere provides private AI either as Software + Agent Harness on your hardware (from ₹19,500/mo) or as a Full Stack setup with hardware installed in your office (from ₹39,000/mo EMI/lease or ₹4.95L outright + AMC, starting with a refundable ₹25K/₹50K 30-day pilot). Share your workflow and a founder will reply within one business day.",
     cta: { label: "Share your requirement", href: GET_STARTED_HREF },
   };
 }

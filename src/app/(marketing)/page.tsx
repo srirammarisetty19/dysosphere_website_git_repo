@@ -18,10 +18,7 @@ import {
   ArrowRight,
   BadgeCheck,
   Check,
-  Layers,
   Lock,
-  Server,
-  ShieldCheck,
 } from "lucide-react";
 import {
   BookDemoButton,
@@ -33,9 +30,11 @@ import {
   type FaqItem,
 } from "@/components/marketing/blocks";
 import { BuiltStage } from "@/components/marketing/built-stage";
+import { CustomAiBand } from "@/components/marketing/custom-ml-band";
 import { DpdpCheckTrigger } from "@/components/marketing/dpdp-check-modal";
 import { HeroFlowCanvas } from "@/components/marketing/hero-flow-canvas";
 import { IndustryGrid } from "@/components/marketing/industry-grid";
+import { PricingSection } from "@/components/marketing/pricing-section";
 import { RoiCalculator } from "@/components/marketing/roi-calculator";
 import { StackSwitcher } from "@/components/marketing/stack-switcher";
 import {
@@ -62,14 +61,14 @@ const TIMELINE = [
 const FAQ: FaqItem[] = [
   {
     q: "What's the catch with the 30-day pilot?",
-    a: "None. We sign 3 measurable pass/fail KPIs upfront (from ₹50,000 + GST). Hit them and 100% is credited; miss them and we wipe your data with a signed certificate and refund 100% within 7 days.",
+    a: "None. We sign 3 measurable pass/fail KPIs upfront (₹25,000 on your server, or ₹50,000 with our office hardware delivered, + GST). Hit them and 100% is credited; miss them and we wipe your data with a signed certificate and refund 100% within 7 days.",
   },
   {
     q: "Can we buy just the software + harness for our own hardware?",
     a: (
       <>
         Yes. We deploy SphereX OS, our agent harness and custom workflows directly on your Mac Studio, RTX workstation
-        or Linux server (from ₹25,000/mo + setup).{" "}
+        or Linux server (from ₹19,500/mo + setup, or ₹1.95L/yr annual, unlimited users).{" "}
         <Link href={`${GET_STARTED_HREF}?path=software`} className="mk-link">
           Request software + harness <ArrowRight size={14} />
         </Link>
@@ -91,6 +90,10 @@ const FAQ: FaqItem[] = [
         </Link>
       </>
     ),
+  },
+  {
+    q: "How do custom AI (ML) models work with your agents? Do we need huge data?",
+    a: "You don't need custom training to start your 30-day pilot. Once a workflow is live, if you want higher accuracy on messy bills, triage, clause review or forecasting, we train lightweight specialist AI (ML) models on your past records (often a few hundred to a few thousand examples is enough) and plug them directly into your local agents. Training runs on your office hardware or dedicated private compute, and you own the model weights.",
   },
   {
     q: "What if the hardware fails, or what if DysoSphere shuts down?",
@@ -192,7 +195,7 @@ export default function HomePage() {
           <SectionHead
             eyebrow="What it runs"
             title={<span id="use-cases-title">What SphereX runs inside your office.</span>}
-            lead="Select any workflow below to inspect how it works on your network."
+            lead="Pick a workflow below to inspect multi-step local agents, approvals, and custom AI plugins."
           />
           <BuiltStage />
           <VideoSlot url={VIDEO_URLS.overview} title="DysoSphere offline AI demo" />
@@ -226,6 +229,8 @@ export default function HomePage() {
           />
 
           <StackSwitcher />
+
+          <CustomAiBand />
 
           {/* Connected 01 → 04 horizontal timeline infographic */}
           <div className="mk-how-inline" id="how-it-works" style={{ scrollMarginTop: 88 }}>
@@ -270,155 +275,12 @@ export default function HomePage() {
           <SectionHead
             eyebrow="Pricing & ROI"
             title={<span id="pricing-title">Start with a 30-day pilot. Scale when you&apos;re ready.</span>}
-            lead="No per-token AI bills. All prices exclude GST."
+            lead="Unlimited office users. No per-token AI bills. 18% GST extra (100% ITC invoice)."
           />
 
           <RoiCalculator />
 
-          {/* Visual 3-step Refundable Pilot Banner */}
-          <div className="mk-pilot-banner" style={{ marginTop: 28 }}>
-            <div className="mk-pilot-copy" style={{ flex: 1 }}>
-              <span className="mk-pill">
-                <span className="mk-pill-dot" aria-hidden="true" /> Start here · Refund guaranteed
-              </span>
-              <h3 className="mk-h2" style={{ fontSize: "clamp(1.5rem, 2.7vw, 2.05rem)", marginTop: 12 }}>
-                30-Day Office Pilot <span className="mk-grad">(from ₹50,000)</span>
-              </h3>
-
-              <div className="mk-pilot-flow" aria-label="3-step pilot guarantee">
-                <span className="mk-pilot-chip">
-                  <em className="mk-mono">1</em> Install &amp; wire 1 workflow
-                </span>
-                <ArrowRight size={14} className="mk-pilot-arr" aria-hidden="true" />
-                <span className="mk-pilot-chip">
-                  <em className="mk-mono">2</em> Measure 3 written KPIs
-                </span>
-                <ArrowRight size={14} className="mk-pilot-arr" aria-hidden="true" />
-                <span className="mk-pilot-chip mk-pilot-chip-ok">
-                  <em className="mk-mono">3</em> 100% credit · or 100% refund + wipe
-                </span>
-              </div>
-            </div>
-
-            <div className="mk-pilot-action">
-              <GetStartedButton label="Start a pilot" href={`${GET_STARTED_HREF}?plan=pilot`} id="pricing-pilot" />
-              <span className="mk-dim" style={{ fontSize: "0.8rem" }}>
-                + GST · Bengaluru &amp; Mumbai on-site
-              </span>
-            </div>
-          </div>
-
-          {/* Compact 3 Tier Cards */}
-          <div className="mk-pricing-grid">
-            <article className="mk-card mk-price-card mk-spotlight">
-              <div className="mk-price-top">
-                <span className="mk-icon">
-                  <Layers size={20} />
-                </span>
-                <h3 className="mk-h3">Software + Harness</h3>
-                <p className="mk-dim">On your existing hardware.</p>
-              </div>
-              <div className="mk-price-fig">
-                <span className="mk-price-from">From</span>
-                <strong>₹25,000</strong>
-                <span className="mk-price-unit">/ mo</span>
-              </div>
-              <p className="mk-price-sub">+ setup &amp; GST</p>
-              <ul className="mk-checks">
-                <li>
-                  <Check size={16} /> Mac Studio, RTX or Linux server
-                </li>
-                <li>
-                  <Check size={16} /> SphereX OS, vault &amp; agents
-                </li>
-                <li>
-                  <Check size={16} /> Model upgrades &amp; local SLA
-                </li>
-              </ul>
-              <div className="mk-price-cta">
-                <GetStartedButton
-                  label="Get a quote"
-                  href={`${GET_STARTED_HREF}?path=software`}
-                  variant="secondary"
-                  size="md"
-                  id="pricing-software"
-                />
-              </div>
-            </article>
-
-            <article className="mk-card mk-price-card mk-price-card-featured mk-spotlight">
-              <div className="mk-price-top">
-                <div className="mk-stack-head">
-                  <span className="mk-icon">
-                    <Server size={20} />
-                  </span>
-                  <span className="mk-tag mk-mono">Most popular</span>
-                </div>
-                <h3 className="mk-h3">Full Stack</h3>
-                <p className="mk-dim">Hardware + software + managed SLA.</p>
-              </div>
-              <div className="mk-price-fig">
-                <span className="mk-price-from">From</span>
-                <strong>₹45,000</strong>
-                <span className="mk-price-unit">/ mo</span>
-              </div>
-              <p className="mk-price-sub">Lease-to-own, or own outright · + GST</p>
-              <ul className="mk-checks">
-                <li>
-                  <Check size={16} /> Dedicated hardware in your office
-                </li>
-                <li>
-                  <Check size={16} /> On-site install &amp; staff training
-                </li>
-                <li>
-                  <Check size={16} /> 24×7 agents, SLA &amp; warranty
-                </li>
-              </ul>
-              <div className="mk-price-cta">
-                <GetStartedButton
-                  label="Get a quote"
-                  href={`${GET_STARTED_HREF}?path=full-stack`}
-                  variant="primary"
-                  size="md"
-                  id="pricing-fullstack"
-                />
-              </div>
-            </article>
-
-            <article className="mk-card mk-price-card mk-spotlight">
-              <div className="mk-price-top">
-                <span className="mk-icon">
-                  <ShieldCheck size={20} />
-                </span>
-                <h3 className="mk-h3">Custom &amp; Multi-Site</h3>
-                <p className="mk-dim">Hospitals, branches &amp; air-gapped teams.</p>
-              </div>
-              <div className="mk-price-fig">
-                <strong>Custom</strong>
-              </div>
-              <p className="mk-price-sub">Scoped to team size &amp; integrations</p>
-              <ul className="mk-checks">
-                <li>
-                  <Check size={16} /> 50–500+ users &amp; multi-TB vaults
-                </li>
-                <li>
-                  <Check size={16} /> ERP, EMR &amp; CRM integrations
-                </li>
-                <li>
-                  <Check size={16} /> Priority engineering &amp; DPDP review
-                </li>
-              </ul>
-              <div className="mk-price-cta">
-                <GetStartedButton
-                  label="Talk to us"
-                  href={`${GET_STARTED_HREF}?path=full-stack&plan=custom`}
-                  variant="secondary"
-                  size="md"
-                  id="pricing-custom"
-                />
-              </div>
-            </article>
-          </div>
+          <PricingSection />
         </div>
       </section>
 

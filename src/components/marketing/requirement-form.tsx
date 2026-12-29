@@ -40,23 +40,27 @@ export function RequirementForm({
   initialPath,
   initialPlan,
   initialIndustry,
+  initialUseCase,
 }: {
   initialPath?: PathChoice;
   initialPlan?: string;
   initialIndustry?: string;
+  initialUseCase?: string;
 }) {
   const [path, setPath] = useState<PathChoice | null>(initialPath ?? null);
-  const [stage, setStage] = useState<Stage>(initialPath ? "form" : "select");
+  const [stage, setStage] = useState<Stage>(initialPath || initialUseCase ? "form" : "select");
   const [requestId] = useState<string>(() => makeRequestId());
 
   const defaultUseCases =
-    initialIndustry === "clinic"
-      ? ["24×7 WhatsApp / customer replies"]
-      : initialIndustry === "law-firm"
-        ? ["Document search & cited Q&A"]
-        : initialIndustry === "hospital"
-          ? ["Document search & cited Q&A", "24×7 WhatsApp / customer replies"]
-          : [];
+    initialUseCase === "custom-ml"
+      ? ["Custom AI models (ML) for accuracy"]
+      : initialIndustry === "clinic"
+        ? ["24×7 WhatsApp / customer replies"]
+        : initialIndustry === "law-firm"
+          ? ["Document search & cited Q&A"]
+          : initialIndustry === "hospital"
+            ? ["Document search & cited Q&A", "24×7 WhatsApp / customer replies"]
+            : [];
 
   // Step 1 fields
   const [name, setName] = useState("");
@@ -72,9 +76,9 @@ export function RequirementForm({
   const [teamSize, setTeamSize] = useState("");
   const [startingOption, setStartingOption] = useState(
     initialPlan === "pilot"
-      ? "30-day pilot (from ₹50,000)"
+      ? "30-day pilot (₹25K software / ₹50K hardware)"
       : initialPlan === "custom"
-        ? "Custom / multi-site"
+        ? "Custom AI / multi-site"
         : "",
   );
   const [timeline, setTimeline] = useState("");
@@ -210,7 +214,7 @@ export function RequirementForm({
       <div className="mk-cap-select">
         {initialPlan === "pilot" && (
           <div className="mk-cap-note mk-mono">
-            30-day office pilot · from ₹50,000 (+ GST) · 100% credited or refunded if goals miss
+            30-day office pilot · ₹25K (your server) or ₹50K (with our hardware) + GST · 100% credited or refunded
           </div>
         )}
         <div className="mk-cap-choices">
@@ -489,11 +493,11 @@ export function RequirementForm({
                 onChange={(e) => setStartingOption(e.target.value)}
               >
                 <option value="">Select</option>
-                <option>30-day pilot (from ₹50,000)</option>
-                <option>Software + Harness (from ₹25,000/mo)</option>
-                <option>Full Stack (lease-to-own, from ₹45,000/mo)</option>
-                <option>Full Stack (own outright)</option>
-                <option>Custom / multi-site</option>
+                <option>30-day pilot (₹25K software / ₹50K hardware)</option>
+                <option>Software + Harness (from ₹19,500/mo or ₹1.95L/yr)</option>
+                <option>Full Stack Monthly / EMI (from ₹39,000/mo)</option>
+                <option>Full Stack Own Outright (from ₹4.95L + ₹15K/mo AMC)</option>
+                <option>Custom AI / multi-site</option>
                 <option>Not sure yet</option>
               </select>
             </div>

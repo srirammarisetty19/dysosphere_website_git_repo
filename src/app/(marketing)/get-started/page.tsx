@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const HOW_IT_WORKS = [
   { num: "01", title: "Send requirement", body: "Name, work email, core workflow & software vs full stack." },
   { num: "02", title: "Stack sizing (1 day)", body: "A founder replies within one business day with recommended setup & offline demo." },
-  { num: "03", title: "30-day office pilot", body: "From ₹50,000 (+ GST), 3 written KPIs. 100% credited or refunded with data wipe." },
+  { num: "03", title: "30-day office pilot", body: "₹25K on your server or ₹50K with our hardware (+ GST), 3 written KPIs. 100% credited or refunded with data wipe." },
   { num: "04", title: "Go live", body: "Software + harness, lease-to-own, or outright ownership with local SLA." },
 ];
 
@@ -38,12 +38,13 @@ function parsePath(raw?: string): PathChoice | undefined {
 export default async function GetStartedPage({
   searchParams,
 }: {
-  searchParams: Promise<{ path?: string; plan?: string; industry?: string }>;
+  searchParams: Promise<{ path?: string; plan?: string; industry?: string; usecase?: string }>;
 }) {
   const sp = await searchParams;
   const initialPath = parsePath(sp.path);
   const initialPlan = typeof sp.plan === "string" ? sp.plan : undefined;
   const initialIndustry = typeof sp.industry === "string" ? sp.industry : undefined;
+  const initialUseCase = typeof sp.usecase === "string" ? sp.usecase : undefined;
 
   return (
     <>
@@ -66,6 +67,7 @@ export default async function GetStartedPage({
               initialPath={initialPath}
               initialPlan={initialPlan}
               initialIndustry={initialIndustry}
+              initialUseCase={initialUseCase}
             />
           </div>
         </div>

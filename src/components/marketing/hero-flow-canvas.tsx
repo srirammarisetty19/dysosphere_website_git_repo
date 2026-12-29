@@ -443,18 +443,18 @@ export function HeroFlowCanvas() {
       }
 
       // Horizontal 3-column layout (tablet & desktop >= 480px)
-      const compact = width < 540;
-      const padX = compact ? 10 : 18;
-      const leftBoxW = compact ? 92 : 118;
-      const rightBoxW = compact ? 92 : 122;
-      const hubW = compact ? 114 : 148;
-      const hubH = compact ? 132 : 148;
+      const tight = width < 530;
+      const padX = tight ? 12 : 18;
+      const leftBoxW = tight ? 108 : 118;
+      const rightBoxW = tight ? 114 : 122;
+      const hubW = tight ? 132 : 148;
+      const hubH = 148;
       const cx = width / 2;
       const cy = height * 0.59;
 
       // Top Cloud Barrier Bar
       const cloudY = 14;
-      const cloudW = compact ? 186 : 226;
+      const cloudW = 226;
       const cloudX = cx - cloudW / 2;
       drawRoundedRect(cloudX, cloudY, cloudW, 30, 8);
       ctx.fillStyle = offline ? "rgba(61, 220, 132, 0.06)" : "rgba(255, 93, 93, 0.06)";
@@ -465,7 +465,7 @@ export function HeroFlowCanvas() {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.font = `600 ${compact ? 10 : 10.5}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.font = '600 10.2px "JetBrains Mono", ui-monospace, monospace';
       ctx.fillStyle = offline ? "#3ddc84" : "#ff8585";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -498,7 +498,7 @@ export function HeroFlowCanvas() {
       ctx.fillText("✕", cx, midY + 0.5);
 
       // Office sealed perimeter frame around hub
-      const perimPad = compact ? 10 : 14;
+      const perimPad = tight ? 11 : 14;
       drawRoundedRect(
         cx - hubW / 2 - perimPad,
         cy - hubH / 2 - perimPad,
@@ -576,11 +576,11 @@ export function HeroFlowCanvas() {
         ctx.stroke();
 
         ctx.textAlign = "left";
-        ctx.font = `600 ${compact ? 10.5 : 11.5}px Inter, system-ui, sans-serif`;
+        ctx.font = `600 ${tight ? 10.8 : 11.5}px Inter, system-ui, sans-serif`;
         ctx.fillStyle = paused ? "#64748b" : "#f1f5f9";
         ctx.fillText(node.label, padX + 9, ny - 5);
 
-        ctx.font = `500 ${compact ? 8.5 : 9.2}px "JetBrains Mono", monospace`;
+        ctx.font = `500 ${tight ? 8.8 : 9.2}px "JetBrains Mono", monospace`;
         ctx.fillStyle = paused ? "#475569" : offline ? "#3ddc84" : "#7c8aa3";
         ctx.fillText(paused ? "Queued offline" : node.sub, padX + 9, ny + 9);
       });
@@ -641,11 +641,11 @@ export function HeroFlowCanvas() {
         ctx.stroke();
 
         ctx.textAlign = "left";
-        ctx.font = `600 ${compact ? 10.5 : 11.5}px Inter, system-ui, sans-serif`;
+        ctx.font = `600 ${tight ? 10.8 : 11.5}px Inter, system-ui, sans-serif`;
         ctx.fillStyle = paused ? "#64748b" : "#f1f5f9";
         ctx.fillText(node.label, rightX + 9, ny - 6);
 
-        ctx.font = `500 ${compact ? 8.5 : 9.2}px "JetBrains Mono", monospace`;
+        ctx.font = `500 ${tight ? 8.8 : 9.2}px "JetBrains Mono", monospace`;
         ctx.fillStyle = paused ? "#475569" : offline ? "#3ddc84" : "#7aa7ff";
         ctx.fillText(paused ? "Needs WA bridge" : node.sub, rightX + 9, ny + 9);
       });
@@ -676,22 +676,22 @@ export function HeroFlowCanvas() {
       ctx.stroke();
 
       ctx.textAlign = "center";
-      ctx.font = `700 ${compact ? 13 : 15}px Inter, system-ui, sans-serif`;
+      ctx.font = `700 ${tight ? 13.5 : 15}px Inter, system-ui, sans-serif`;
       ctx.fillStyle = "#ffffff";
-      ctx.fillText("SphereX Stack", cx, hy + 52);
+      ctx.fillText("SphereX Stack", cx, hy + 50);
 
-      ctx.font = `500 ${compact ? 9.5 : 10.5}px Inter, system-ui, sans-serif`;
+      ctx.font = `500 ${tight ? 9.8 : 10.5}px Inter, system-ui, sans-serif`;
       ctx.fillStyle = "#a9b1bf";
-      ctx.fillText("OS + Agent Harness", cx, hy + 70);
+      ctx.fillText("OS + Agent Harness", cx, hy + 68);
 
       // Internal mini-pills
       const pills = ["Gemma · Qwen", "AES-256 Vault", "₹0 Token Bills"];
       pills.forEach((p, idx) => {
-        const py = hy + 90 + idx * 19;
-        drawRoundedRect(hx + 12, py - 7, hubW - 24, 15, 4);
+        const py = hy + 88 + idx * 19;
+        drawRoundedRect(hx + 10, py - 7, hubW - 20, 15, 4);
         ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
         ctx.fill();
-        ctx.font = `500 9px "JetBrains Mono", monospace`;
+        ctx.font = `500 ${tight ? 8.6 : 9}px "JetBrains Mono", monospace`;
         ctx.fillStyle = idx === 2 ? "#3ddc84" : "#cbd5e1";
         ctx.fillText(p, cx, py + 1);
       });
@@ -776,7 +776,7 @@ export function HeroFlowCanvas() {
             <div className="mk-flow-foot-row mk-flow-foot-ok">
               <WifiOff size={14} aria-hidden="true" />
               <span>
-                <strong>Internet unplugged.</strong> Document search, encrypted vault &amp; briefings keep running
+                <strong>Internet unplugged.</strong>{" "}Document search, encrypted vault &amp; briefings keep running
                 locally.
               </span>
             </div>

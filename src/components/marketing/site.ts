@@ -47,9 +47,10 @@ export const DEPLOYMENT_PATHS = [
 export const USE_CASE_CHIPS = [
   "Document search & cited Q&A",
   "24×7 WhatsApp / customer replies",
+  "Invoice, PO & Tally automation",
   "Automated reports & briefings",
+  "Custom AI models (ML) for accuracy",
   "Private ChatGPT for our team",
-  "Web research & monitoring",
   "Something else",
 ] as const;
 

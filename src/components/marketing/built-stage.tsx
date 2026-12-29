@@ -1,16 +1,28 @@
 "use client";
 
 // ============================================================================
-// Element 2 — RouterPlus rp-built-inspired 4-Tab Interactive Canvas Stage.
-// Replaces redundant static value/use-case cards + duplicate demo tabs with
-// one tactile visual stage showing all 4 core capabilities live at 60fps.
+// Element 2 — 6-Tab Complex Multi-Step Operational Workflows Canvas Stage.
+// Each tab renders a live 60fps multi-node pipeline (horizontal on desktop/
+// tablet >= 460px, vertical on phones < 460px) showing parallel agents,
+// custom AI (ML) plugins, branching logic, and human approval gates.
 // ============================================================================
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, CalendarClock, FileSearch, Lock, MessageCircle, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarClock,
+  Cpu,
+  FileSearch,
+  Lock,
+  MessageCircle,
+  ReceiptText,
+  ShieldCheck,
+} from "lucide-react";
+
+type TabId = "audit" | "finance" | "whatsapp" | "agents" | "custom-ml" | "approvals";
 
 type TabDef = {
-  id: "docs" | "whatsapp" | "agents" | "vault";
+  id: TabId;
   Icon: typeof FileSearch;
   title: string;
   tag: string;
@@ -22,52 +34,83 @@ type TabDef = {
 
 const TABS: TabDef[] = [
   {
-    id: "docs",
+    id: "audit",
     Icon: FileSearch,
-    title: "Cited document search",
-    tag: "1.8s · Exact page cited",
-    badge: "SEMANTIC INDEX · INTERNET OFF",
-    flowIn: "“Flag uncapped liability in 2025 contracts”",
-    flowOut: "Vendor-v3.pdf (p. 11) · Annual-MSA.pdf (p. 6)",
-    readoutMeta: "4,200 local PDFs · 0 bytes to cloud",
+    title: "Contract & doc review",
+    tag: "Multi-doc audit · Page cited",
+    badge: "MULTI-DOC AUDIT · INTERNET OFF",
+    flowIn: "“Check 2025 vendor contracts against our risk checklist”",
+    flowOut: "4 uncapped liability clauses flagged (p. 6, p. 11) + Word redline",
+    readoutMeta: "Works internet OFF · 0 bytes to cloud · Exact page cited",
+  },
+  {
+    id: "finance",
+    Icon: ReceiptText,
+    title: "Invoice & Tally matching",
+    tag: "3-way PO + GST check",
+    badge: "3-WAY RECONCILIATION · APPROVAL GATE",
+    flowIn: "184 vendor bills + POs + GST ledger dropped in folder",
+    flowOut: "179 matched automatically · 5 price/GST mismatches queued for sign-off",
+    readoutMeta: "3-way PO/Bill/GST check · Human sign-off before Tally entry",
   },
   {
     id: "whatsapp",
     Icon: MessageCircle,
-    title: "24×7 WhatsApp agents",
-    tag: "11s reply · Eng & Hinglish",
-    badge: "WHATSAPP AGENT · 24×7",
-    flowIn: "9:42 PM: “Kal subah slot hai? Fees?”",
-    flowOut: "“10:15 AM & 11 AM open (₹800). Reply 1 to book.”",
-    readoutMeta: "Instant booking · Patient records stay local",
+    title: "WhatsApp triage & booking",
+    tag: "Urgency check · 11s reply",
+    badge: "WHATSAPP TRIAGE & BOOKING · 24×7",
+    flowIn: "9:42 PM Hinglish message + uploaded lab slip",
+    flowOut: "Triaged normal · 10:15 AM booked · 8 AM brief + follow-up queued",
+    readoutMeta: "11s reply · Eng & Hinglish · Patient/client records stay local",
   },
   {
     id: "agents",
     Icon: CalendarClock,
-    title: "Scheduled autonomous agents",
-    tag: "8 AM briefings · ₹0 tokens",
-    badge: "CRON & BROWSER AGENTS · ₹0 TOKENS",
-    flowIn: "8:00 AM daily trigger",
-    flowOut: "3 overdue invoices (₹4.2L) · 3 vendor quotes saved",
-    readoutMeta: "Runs overnight on your office network",
+    title: "Overnight ops & briefings",
+    tag: "3 parallel agents · 8 AM",
+    badge: "MULTI-AGENT OPS · ₹0 TOKEN BILLS",
+    flowIn: "06:00 overnight run across ERP, inbox & vendor portals",
+    flowOut: "3 overdue bills (₹4.2L) + 3 vendor quotes + draft follow-ups ready",
+    readoutMeta: "3 parallel local agents · Approval before send · ₹0 tokens",
   },
   {
-    id: "vault",
+    id: "custom-ml",
+    Icon: Cpu,
+    title: "Custom AI model plugins",
+    tag: "Trained on your data · ML",
+    badge: "CUSTOM AI (ML) + LOCAL AGENT · PRIVATE WEIGHTS",
+    flowIn: "Agent calls your trained AI model instead of guessing",
+    flowOut: "Consistent routing, scoring & extraction · You own the trained model",
+    readoutMeta: "Trained on your past records · Runs in ms locally · Zero cloud",
+  },
+  {
+    id: "approvals",
     Icon: ShieldCheck,
-    title: "Sealed vault & open models",
-    tag: "AES-256 · Air-gap ready",
-    badge: "ZERO TELEMETRY · DPDP READY",
-    flowIn: "Per-department access rules",
-    flowOut: "Gemma · Llama · Qwen · Mistral on Linux",
-    readoutMeta: "Zero cloud lock-in · Immutable snapshots",
+    title: "Approval-gated actions",
+    tag: "ERP & mail · 1-click sign-off",
+    badge: "APPROVAL-GATED TOOLS · DEPT RBAC",
+    flowIn: "“Draft renewal quotes for 12 expiring accounts & queue emails”",
+    flowOut: "12 quotes built from price sheet · waiting 1-click manager approval",
+    readoutMeta: "Per-department RBAC · Immutable audit log · Zero unapproved sends",
   },
 ];
+
+type NodeTone = "neutral" | "ml" | "blue" | "green" | "amber";
+
+const TONE_STYLE: Record<NodeTone, { fill: string; stroke: string; sub: string }> = {
+  neutral: { fill: "#101521", stroke: "rgba(255, 255, 255, 0.14)", sub: "#8c96a8" },
+  ml: { fill: "rgba(18, 42, 54, 0.96)", stroke: "rgba(98, 230, 244, 0.62)", sub: "#62e6f4" },
+  blue: { fill: "rgba(20, 34, 64, 0.96)", stroke: "rgba(92, 147, 255, 0.65)", sub: "#7aa7ff" },
+  green: { fill: "rgba(14, 38, 28, 0.95)", stroke: "rgba(61, 220, 132, 0.52)", sub: "#3ddc84" },
+  amber: { fill: "rgba(44, 33, 14, 0.95)", stroke: "rgba(255, 194, 75, 0.52)", sub: "#ffc24b" },
+};
 
 export function BuiltStage() {
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true);
   const activeRef = useRef(active);
   const redrawRef = useRef<(() => void) | null>(null);
+
   useEffect(() => {
     activeRef.current = active;
     redrawRef.current?.();
@@ -80,7 +123,7 @@ export function BuiltStage() {
     if (!auto) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
-    const id = window.setInterval(() => setActive((i) => (i + 1) % TABS.length), 7500);
+    const id = window.setInterval(() => setActive((i) => (i + 1) % TABS.length), 8000);
     return () => window.clearInterval(id);
   }, [auto]);
 
@@ -93,19 +136,18 @@ export function BuiltStage() {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 640;
-    let h = 320;
+    let h = 340;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let visible = true;
     let rafId = 0;
     const start = performance.now();
-    let pointer = { x: -999, y: -999 };
 
     const resize = () => {
       const host = canvas.parentElement ?? canvas;
       const r = host.getBoundingClientRect();
       if (r.width < 10 || r.height < 10) return;
       w = Math.max(200, Math.round(r.width));
-      h = Math.max(240, Math.round(r.height));
+      h = Math.max(260, Math.round(r.height));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
@@ -135,16 +177,6 @@ export function BuiltStage() {
     );
     io.observe(stage);
 
-    const onMove = (e: PointerEvent) => {
-      const r = canvas.getBoundingClientRect();
-      pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
-    };
-    const onLeave = () => {
-      pointer = { x: -999, y: -999 };
-    };
-    canvas.addEventListener("pointermove", onMove);
-    canvas.addEventListener("pointerleave", onLeave);
-
     const rr = (x: number, y: number, bw: number, bh: number, rad: number) => {
       ctx.beginPath();
       ctx.moveTo(x + rad, y);
@@ -155,374 +187,420 @@ export function BuiltStage() {
       ctx.closePath();
     };
 
-    const drawDocs = (t: number) => {
-      const cols = w < 460 ? 3 : 6;
-      const rows = 3;
-      const gap = w < 380 ? 8 : 10;
-      const padX = w < 460 ? 12 : 24;
-      const padY = 20;
-      const cellW = (w - padX * 2 - gap * (cols - 1)) / cols;
-      const cellH = (h - padY * 2 - gap * (rows - 1)) / rows;
-      const hits = new Set([2, cols + 1, Math.min(cols * rows - 1, cols + 4)]);
-      const labels = [
-        "MSA-2025.pdf",
-        "GST-Q4.xlsx",
-        "Vendor-v3.pdf",
-        "HR-Leave.pdf",
-        "Call-14.wav",
-        "Invoice-89.pdf",
-        "Audit.pdf",
-        "Annual-MSA.pdf",
-        "SOP-Ops.pdf",
-        "Lease-BLR.pdf",
-        "Clause-11.pdf",
-        "Site-04.jpg",
-        "Payroll.xlsx",
-        "NDA-12.pdf",
-        "Quote-B.pdf",
-        "Tax-FY26.pdf",
-        "Policy.pdf",
-        "Brief.md",
+    const cubicPt = (
+      p0: [number, number],
+      p1: [number, number],
+      p2: [number, number],
+      p3: [number, number],
+      t: number,
+    ): [number, number] => {
+      const u = 1 - t;
+      return [
+        u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
+        u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1],
       ];
+    };
 
-      // Sweeping semantic scan line
-      const scanX = padX + ((t * 140) % (w - padX * 2));
-      const beam = ctx.createLinearGradient(scanX - 50, 0, scanX + 12, 0);
-      beam.addColorStop(0, "rgba(52, 118, 252, 0)");
-      beam.addColorStop(1, "rgba(98, 230, 244, 0.14)");
-      ctx.fillStyle = beam;
-      ctx.fillRect(scanX - 50, padY - 6, 62, h - padY * 2 + 12);
+    const drawPipe = (
+      p0: [number, number],
+      p3: [number, number],
+      vertical: boolean,
+      t: number,
+      offset: number,
+      dotColor = "#62e6f4",
+      lineColor = "rgba(92, 147, 255, 0.34)",
+      dashed = false,
+      dots = 2,
+    ) => {
+      const p1: [number, number] = vertical
+        ? [p0[0], p0[1] + (p3[1] - p0[1]) * 0.55]
+        : [p0[0] + (p3[0] - p0[0]) * 0.55, p0[1]];
+      const p2: [number, number] = vertical
+        ? [p3[0], p3[1] - (p3[1] - p0[1]) * 0.55]
+        : [p3[0] - (p3[0] - p0[0]) * 0.55, p3[1]];
 
-      let i = 0;
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const x = padX + c * (cellW + gap);
-          const y = padY + r * (cellH + gap);
-          const isHit = hits.has(i);
-          const hovered = pointer.x >= x && pointer.x <= x + cellW && pointer.y >= y && pointer.y <= y + cellH;
-          rr(x, y, cellW, cellH, 8);
-          ctx.fillStyle = isHit
-            ? "rgba(52, 118, 252, 0.16)"
-            : hovered
-              ? "rgba(255, 255, 255, 0.06)"
-              : "rgba(255, 255, 255, 0.025)";
-          ctx.fill();
-          ctx.strokeStyle = isHit
-            ? "rgba(98, 230, 244, 0.65)"
-            : hovered
-              ? "rgba(92, 147, 255, 0.45)"
-              : "rgba(255, 255, 255, 0.08)";
-          ctx.lineWidth = isHit ? 1.3 : 1;
-          ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(p0[0], p0[1]);
+      ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
+      ctx.strokeStyle = lineColor;
+      ctx.lineWidth = 1.3;
+      if (dashed) ctx.setLineDash([4, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
 
-          // Clip text cleanly inside each file card
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(x + 6, y + 4, Math.max(10, cellW - 12), cellH - 8);
-          ctx.clip();
-
-          ctx.font = `500 ${cellW < 96 ? 8.5 : 9.5}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = isHit ? "#e0f7ff" : "#8b95a7";
-          ctx.textAlign = "left";
-          ctx.textBaseline = "top";
-          ctx.fillText(labels[i % labels.length], x + 8, y + 10);
-
-          for (let line = 0; line < 2; line++) {
-            ctx.fillStyle = isHit ? "rgba(98, 230, 244, 0.45)" : "rgba(148, 163, 184, 0.18)";
-            ctx.fillRect(x + 8, y + 29 + line * 9, cellW * (line === 0 ? 0.65 : 0.45), 3);
-          }
-
-          if (isHit) {
-            ctx.font = '600 8.5px "JetBrains Mono", monospace';
-            ctx.fillStyle = "#3ddc84";
-            ctx.fillText(i === 2 ? "CITED · p.11" : "CITED · p.6", x + 8, y + cellH - 16);
-          }
-          ctx.restore();
-          i++;
-        }
+      for (let k = 0; k < dots; k++) {
+        const prog = (t * 0.44 + offset + k / dots) % 1;
+        const [px, py] = cubicPt(p0, p1, p2, p3, prog);
+        ctx.beginPath();
+        ctx.arc(px, py, 2.7, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(px, py, 6.2, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor === "#3ddc84"
+          ? "rgba(61, 220, 132, 0.18)"
+          : dotColor === "#ffc24b"
+            ? "rgba(255, 194, 75, 0.18)"
+            : "rgba(98, 230, 244, 0.18)";
+        ctx.fill();
       }
     };
 
-    const drawWhatsapp = (t: number) => {
-      if (w < 440) {
-        // Vertical 3-step stacked flow for phones
+    const drawNode = (
+      cx: number,
+      cy: number,
+      bw: number,
+      bh: number,
+      title: string,
+      sub: string,
+      tone: NodeTone = "neutral",
+      pill?: string,
+    ) => {
+      const x = cx - bw / 2;
+      const y = cy - bh / 2;
+      const st = TONE_STYLE[tone];
+      rr(x, y, bw, bh, 10);
+      ctx.fillStyle = st.fill;
+      ctx.fill();
+      ctx.strokeStyle = st.stroke;
+      ctx.lineWidth = tone === "neutral" ? 1 : 1.25;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x + 5, y + 3, Math.max(10, bw - 10), bh - 6);
+      ctx.clip();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      const tight = bw < 108;
+      if (pill && bh >= 56) {
+        ctx.font = '600 7.6px "JetBrains Mono", monospace';
+        ctx.fillStyle = st.sub;
+        ctx.fillText(pill, cx, y + 12);
+        ctx.font = `600 ${tight ? 10 : 11.2}px Inter, system-ui, sans-serif`;
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillText(title, cx, cy + 1);
+        ctx.font = `500 ${tight ? 8 : 8.8}px "JetBrains Mono", monospace`;
+        ctx.fillStyle = st.sub;
+        ctx.fillText(sub, cx, y + bh - 12);
+      } else {
+        ctx.font = `600 ${tight ? 10 : 11.2}px Inter, system-ui, sans-serif`;
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillText(title, cx, cy - 8);
+        ctx.font = `500 ${tight ? 8 : 8.8}px "JetBrains Mono", monospace`;
+        ctx.fillStyle = st.sub;
+        ctx.fillText(sub, cx, cy + 9);
+      }
+      ctx.restore();
+    };
+
+    // ── 1. Multi-Doc Audit & Redline ──────────────────────────────────────
+    const drawAudit = (t: number) => {
+      const mobile = w < 460;
+      if (mobile) {
+        const pad = 14;
+        const iw = w - pad * 2;
+        const half = (iw - 10) / 2;
+        const y1 = 44;
+        const y2 = 122;
+        const y3 = 200;
+        const y4 = h - 42;
         const cx = w / 2;
-        const bw = Math.min(w - 32, 236);
-        const bh = 54;
-        const stages = [
-          { y: 46, title: "9:42 PM", sub: "Customer WhatsApp", color: "#94a3b8" },
-          { y: h / 2, title: "SphereX Local", sub: "Hinglish + Slot Lookup", color: "#5c93ff" },
-          { y: h - 46, title: "11s Reply", sub: "Booked + Local CRM", color: "#3ddc84" },
-        ];
 
-        ctx.beginPath();
-        ctx.moveTo(cx, stages[0].y);
-        ctx.lineTo(cx, stages[2].y);
-        ctx.strokeStyle = "rgba(92, 147, 255, 0.3)";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+        drawPipe([pad + half / 2, y1 + 22], [cx - 24, y2 - 23], true, t, 0.0, "#62e6f4");
+        drawPipe([pad + half + 10 + half / 2, y1 + 22], [cx + 24, y2 - 23], true, t, 0.2, "#62e6f4");
+        drawPipe([cx, y2 + 23], [cx, y3 - 26], true, t, 0.4, "#62e6f4");
+        drawPipe([cx - 24, y3 + 26], [pad + half / 2, y4 - 22], true, t, 0.65, "#3ddc84", "rgba(61,220,132,0.34)");
+        drawPipe([cx + 24, y3 + 26], [pad + half + 10 + half / 2, y4 - 22], true, t, 0.8, "#3ddc84", "rgba(61,220,132,0.34)");
 
-        for (let k = 0; k < 3; k++) {
-          const p = (t * 0.45 + k * 0.33) % 1;
-          const py = stages[0].y + (stages[2].y - stages[0].y) * p;
-          ctx.beginPath();
-          ctx.arc(cx, py, 3.8, 0, Math.PI * 2);
-          ctx.fillStyle = p < 0.5 ? "#62e6f4" : "#3ddc84";
-          ctx.fill();
-          ctx.beginPath();
-          ctx.arc(cx, py, 9, 0, Math.PI * 2);
-          ctx.fillStyle = p < 0.5 ? "rgba(98, 230, 244, 0.16)" : "rgba(61, 220, 132, 0.16)";
-          ctx.fill();
-        }
-
-        for (let r = 1; r <= 3; r++) {
-          const rad = 26 + ((t * 24 + r * 22) % 62);
-          const alpha = Math.max(0, 1 - (rad - 26) / 62) * 0.24;
-          ctx.beginPath();
-          ctx.arc(cx, stages[1].y, rad, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(52, 118, 252, ${alpha})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-
-        stages.forEach((s, idx) => {
-          rr(cx - bw / 2, s.y - bh / 2, bw, bh, 12);
-          ctx.fillStyle = idx === 1 ? "rgba(22, 34, 62, 0.96)" : "#10141e";
-          ctx.fill();
-          ctx.strokeStyle = idx === 1 ? "rgba(92, 147, 255, 0.65)" : "rgba(255, 255, 255, 0.14)";
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.font = '600 12px Inter, system-ui, sans-serif';
-          ctx.fillStyle = "#f8fafc";
-          ctx.fillText(s.title, cx, s.y - 9);
-          ctx.font = '500 9.5px "JetBrains Mono", monospace';
-          ctx.fillStyle = s.color;
-          ctx.fillText(s.sub, cx, s.y + 10);
-        });
+        drawNode(pad + half / 2, y1, half, 44, "50K PDFs", "Local folder", "neutral");
+        drawNode(pad + half + 10 + half / 2, y1, half, 44, "2025 Rules", "Risk checklist", "neutral");
+        drawNode(cx, y2, Math.min(iw, 210), 46, "Local OCR + Index", "Works internet OFF", "blue");
+        drawNode(cx, y3, Math.min(iw, 224), 52, "Clause AI (ML)", "Trained risk scorer", "ml");
+        drawNode(pad + half / 2, y4, half, 44, "4 Cited Risks", "p. 6 · p. 11", "green");
+        drawNode(pad + half + 10 + half / 2, y4, half, 44, "Word Redline", "Draft ready", "green");
         return;
       }
 
+      const c1 = w * 0.14;
+      const c2 = w * 0.38;
+      const c3 = w * 0.62;
+      const c4 = w * 0.86;
+      const bw = Math.min(126, w * 0.2);
       const cy = h / 2;
-      const stages = [
-        { x: w * 0.15, title: "9:42 PM", sub: "Customer WA", color: "#94a3b8" },
-        { x: w * 0.5, title: "SphereX Local", sub: "Hinglish + Slots", color: "#5c93ff" },
-        { x: w * 0.85, title: "11s Reply", sub: "Booked + CRM", color: "#3ddc84" },
-      ];
 
-      // Connecting track
-      ctx.beginPath();
-      ctx.moveTo(stages[0].x, cy);
-      ctx.lineTo(stages[2].x, cy);
-      ctx.strokeStyle = "rgba(92, 147, 255, 0.28)";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+      drawPipe([c1 + bw / 2, cy - 48], [c2 - bw / 2, cy - 10], false, t, 0.0, "#62e6f4");
+      drawPipe([c1 + bw / 2, cy + 48], [c2 - bw / 2, cy + 10], false, t, 0.22, "#62e6f4");
+      drawPipe([c2 + bw / 2, cy], [c3 - bw / 2, cy], false, t, 0.42, "#62e6f4");
+      drawPipe([c3 + bw / 2, cy - 10], [c4 - bw / 2, cy - 48], false, t, 0.68, "#3ddc84", "rgba(61,220,132,0.34)");
+      drawPipe([c3 + bw / 2, cy + 10], [c4 - bw / 2, cy + 48], false, t, 0.84, "#3ddc84", "rgba(61,220,132,0.34)");
 
-      // Travelling signal pulses (forward & confirmation wave)
-      for (let k = 0; k < 3; k++) {
-        const p = (t * 0.45 + k * 0.33) % 1;
-        const px = stages[0].x + (stages[2].x - stages[0].x) * p;
-        ctx.beginPath();
-        ctx.arc(px, cy, 4, 0, Math.PI * 2);
-        ctx.fillStyle = p < 0.5 ? "#62e6f4" : "#3ddc84";
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(px, cy, 10, 0, Math.PI * 2);
-        ctx.fillStyle = p < 0.5 ? "rgba(98, 230, 244, 0.16)" : "rgba(61, 220, 132, 0.16)";
-        ctx.fill();
-      }
-
-      // Subtle animated wave arcs around center
-      for (let r = 1; r <= 3; r++) {
-        const rad = 28 + ((t * 28 + r * 24) % 72);
-        const alpha = Math.max(0, 1 - (rad - 28) / 72) * 0.25;
-        ctx.beginPath();
-        ctx.arc(stages[1].x, cy, rad, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(52, 118, 252, ${alpha})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-
-      stages.forEach((s, idx) => {
-        const bw = 126;
-        const bh = 62;
-        rr(s.x - bw / 2, cy - bh / 2, bw, bh, 12);
-        ctx.fillStyle = idx === 1 ? "rgba(22, 34, 62, 0.96)" : "#10141e";
-        ctx.fill();
-        ctx.strokeStyle = idx === 1 ? "rgba(92, 147, 255, 0.65)" : "rgba(255, 255, 255, 0.14)";
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.font = '600 12px Inter, system-ui, sans-serif';
-        ctx.fillStyle = "#f8fafc";
-        ctx.fillText(s.title, s.x, cy - 9);
-        ctx.font = '500 9.5px "JetBrains Mono", monospace';
-        ctx.fillStyle = s.color;
-        ctx.fillText(s.sub, s.x, cy + 11);
-      });
+      drawNode(c1, cy - 48, bw, 52, "50K PDFs", "Scans & contracts", "neutral");
+      drawNode(c1, cy + 48, bw, 52, "2025 Rules", "Risk checklist", "neutral");
+      drawNode(c2, cy, bw, 60, "OCR + Index", "Local vector DB", "blue");
+      drawNode(c3, cy, bw, 66, "Clause AI", "Custom ML scorer", "ml", "CUSTOM AI · ML");
+      drawNode(c4, cy - 48, bw, 52, "4 Risks Cited", "p. 6 · p. 11", "green");
+      drawNode(c4, cy + 48, bw, 52, "Word Redline", "Draft ready", "green");
     };
 
-    const drawAgents = (t: number) => {
-      const cx = w / 2;
-      const cy = h / 2;
-      const compact = w < 460;
-      const rad = compact ? Math.min(w * 0.27, h * 0.27) : Math.min(w, h) * 0.34;
+    // ── 2. Invoice, PO & Tally 3-Way Matching ─────────────────────────────
+    const drawFinance = (t: number) => {
+      const mobile = w < 460;
+      if (mobile) {
+        const pad = 12;
+        const iw = w - pad * 2;
+        const third = (iw - 14) / 3;
+        const half = (iw - 10) / 2;
+        const cx = w / 2;
+        const y1 = 42;
+        const y2 = 118;
+        const y3 = 196;
+        const y4 = h - 42;
 
-      // Concentric radar rings
-      [0.45, 0.72, 1].forEach((m) => {
-        ctx.beginPath();
-        ctx.arc(cx, cy, rad * m, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
-        ctx.setLineDash(m < 1 ? [3, 4] : []);
-        ctx.lineWidth = 1;
-        ctx.stroke();
+        [0, 1, 2].forEach((i) => {
+          const nx = pad + third / 2 + i * (third + 7);
+          drawPipe([nx, y1 + 21], [cx + (i - 1) * 28, y2 - 24], true, t, i * 0.14, "#62e6f4", undefined, false, 1);
+        });
+        drawPipe([cx, y2 + 24], [cx, y3 - 24], true, t, 0.4, "#5c93ff");
+        drawPipe([cx - 24, y3 + 24], [pad + half / 2, y4 - 22], true, t, 0.65, "#3ddc84", "rgba(61,220,132,0.36)");
+        drawPipe([cx + 24, y3 + 24], [pad + half + 10 + half / 2, y4 - 22], true, t, 0.8, "#ffc24b", "rgba(255,194,75,0.36)");
+
+        drawNode(pad + third / 2, y1, third, 42, "Bills", "184 PDFs", "neutral");
+        drawNode(pad + third + 7 + third / 2, y1, third, 42, "POs", "ERP list", "neutral");
+        drawNode(pad + (third + 7) * 2 + third / 2, y1, third, 42, "GST CSV", "Ledger", "neutral");
+        drawNode(cx, y2, Math.min(iw, 224), 48, "Bill Reader AI (ML)", "Extracts GST & line items", "ml");
+        drawNode(cx, y3, Math.min(iw, 224), 48, "3-Way Match Agent", "PO vs Bill vs GST", "blue");
+        drawNode(pad + half / 2, y4, half, 44, "179 Matched", "Draft Tally entry", "green");
+        drawNode(pad + half + 10 + half / 2, y4, half, 44, "5 Flagged", "Finance sign-off", "amber");
+        return;
+      }
+
+      const c1 = w * 0.13;
+      const c2 = w * 0.37;
+      const c3 = w * 0.62;
+      const c4 = w * 0.86;
+      const bw = Math.min(126, w * 0.2);
+      const cy = h / 2;
+
+      [-70, 0, 70].forEach((dy, idx) => {
+        drawPipe([c1 + bw / 2, cy + dy], [c2 - bw / 2, cy + dy * 0.25], false, t, idx * 0.15, "#62e6f4", undefined, false, 1);
       });
+      drawPipe([c2 + bw / 2, cy], [c3 - bw / 2, cy], false, t, 0.42, "#5c93ff");
+      drawPipe([c3 + bw / 2, cy - 12], [c4 - bw / 2, cy - 48], false, t, 0.68, "#3ddc84", "rgba(61,220,132,0.36)");
+      drawPipe([c3 + bw / 2, cy + 12], [c4 - bw / 2, cy + 48], false, t, 0.82, "#ffc24b", "rgba(255,194,75,0.36)");
+
+      drawNode(c1, cy - 70, bw, 46, "Vendor Bills", "184 PDFs", "neutral");
+      drawNode(c1, cy, bw, 46, "Purchase Orders", "Local ERP", "neutral");
+      drawNode(c1, cy + 70, bw, 46, "GST Ledger", "Monthly CSV", "neutral");
+      drawNode(c2, cy, bw, 66, "Bill Reader AI", "Clean JSON fields", "ml", "CUSTOM AI · ML");
+      drawNode(c3, cy, bw, 62, "3-Way Match", "PO · Bill · GST", "blue");
+      drawNode(c4, cy - 48, bw, 52, "179 Matched", "Draft Tally entry", "green");
+      drawNode(c4, cy + 48, bw, 52, "5 Mismatches", "Finance sign-off", "amber");
+    };
+
+    // ── 3. WhatsApp Intake, Urgency Triage & Escalation ───────────────────
+    const drawWhatsapp = (t: number) => {
+      const mobile = w < 460;
+      if (mobile) {
+        const pad = 14;
+        const iw = w - pad * 2;
+        const half = (iw - 10) / 2;
+        const cx = w / 2;
+        const y1 = 42;
+        const y2 = 118;
+        const y3 = 196;
+        const y4 = h - 42;
+
+        drawPipe([cx, y1 + 22], [cx, y2 - 24], true, t, 0.0, "#62e6f4");
+        drawPipe([cx, y2 + 24], [cx, y3 - 24], true, t, 0.3, "#5c93ff");
+        drawPipe([cx - 24, y3 + 24], [pad + half / 2, y4 - 22], true, t, 0.62, "#3ddc84", "rgba(61,220,132,0.36)");
+        drawPipe([cx + 24, y3 + 24], [pad + half + 10 + half / 2, y4 - 22], true, t, 0.78, "#ffc24b", "rgba(255,194,75,0.36)");
+
+        drawNode(cx, y1, Math.min(iw, 224), 44, "9:42 PM WhatsApp", "Hinglish + lab slip", "neutral");
+        drawNode(cx, y2, Math.min(iw, 224), 48, "Urgency AI (ML)", "Scores intent & priority", "ml");
+        drawNode(cx, y3, Math.min(iw, 224), 48, "SphereX Agent", "Slots + local records", "blue");
+        drawNode(pad + half / 2, y4, half, 44, "Normal: 11s Book", "Slot + CRM sync", "green");
+        drawNode(pad + half + 10 + half / 2, y4, half, 44, "Urgent: Escalate", "Alerts on-call", "amber");
+        return;
+      }
+
+      const c1 = w * 0.13;
+      const c2 = w * 0.37;
+      const c3 = w * 0.62;
+      const c4 = w * 0.86;
+      const bw = Math.min(126, w * 0.2);
+      const cy = h / 2;
+
+      drawPipe([c1 + bw / 2, cy], [c2 - bw / 2, cy], false, t, 0.0, "#62e6f4");
+      drawPipe([c2 + bw / 2, cy], [c3 - bw / 2, cy], false, t, 0.3, "#5c93ff");
+      drawPipe([c3 + bw / 2, cy - 12], [c4 - bw / 2, cy - 48], false, t, 0.62, "#3ddc84", "rgba(61,220,132,0.36)");
+      drawPipe([c3 + bw / 2, cy + 12], [c4 - bw / 2, cy + 48], false, t, 0.78, "#ffc24b", "rgba(255,194,75,0.36)");
+
+      drawNode(c1, cy, bw, 58, "9:42 PM WA", "Hinglish + slip", "neutral");
+      drawNode(c2, cy, bw, 66, "Urgency AI", "Triage + intent", "ml", "CUSTOM AI · ML");
+      drawNode(c3, cy, bw, 60, "SphereX Agent", "Slots + records", "blue");
+      drawNode(c4, cy - 48, bw, 52, "11s Booked", "CRM + 8 AM brief", "green");
+      drawNode(c4, cy + 48, bw, 52, "Urgent Alert", "On-call staff", "amber");
+    };
+
+    // ── 4. Multi-Agent Overnight Ops & Briefings ──────────────────────────
+    const drawAgents = (t: number) => {
+      const mobile = w < 460;
+      if (mobile) {
+        const pad = 12;
+        const iw = w - pad * 2;
+        const third = (iw - 14) / 3;
+        const cx = w / 2;
+        const y1 = 42;
+        const y2 = 120;
+        const y3 = 198;
+        const y4 = h - 42;
+
+        [0, 1, 2].forEach((i) => {
+          const nx = pad + third / 2 + i * (third + 7);
+          drawPipe([cx + (i - 1) * 26, y1 + 21], [nx, y2 - 23], true, t, i * 0.14, "#62e6f4", undefined, false, 1);
+          drawPipe([nx, y2 + 23], [cx + (i - 1) * 26, y3 - 23], true, t, 0.35 + i * 0.14, "#5c93ff", undefined, false, 1);
+        });
+        drawPipe([cx, y3 + 23], [cx, y4 - 22], true, t, 0.72, "#3ddc84", "rgba(61,220,132,0.36)");
+
+        drawNode(cx, y1, Math.min(iw, 210), 42, "6:00 AM Schedule", "Runs overnight · ₹0 tokens", "neutral");
+        drawNode(pad + third / 2, y2, third, 46, "Vendor Web", "3 quotes", "blue");
+        drawNode(pad + third + 7 + third / 2, y2, third, 46, "ERP Bills", "₹4.2L due", "blue");
+        drawNode(pad + (third + 7) * 2 + third / 2, y2, third, 46, "Inbox", "Digest", "blue");
+        drawNode(cx, y3, Math.min(iw, 224), 46, "Synthesis Agent", "Ranks risks + drafts replies", "ml");
+        drawNode(cx, y4, Math.min(iw, 236), 44, "8:00 AM Executive Brief", "Ready for 1-click send", "green");
+        return;
+      }
+
+      const c1 = w * 0.13;
+      const c2 = w * 0.38;
+      const c3 = w * 0.63;
+      const c4 = w * 0.87;
+      const bw = Math.min(126, w * 0.2);
+      const cy = h / 2;
+
+      [-72, 0, 72].forEach((dy, idx) => {
+        drawPipe([c1 + bw / 2, cy + dy * 0.22], [c2 - bw / 2, cy + dy], false, t, idx * 0.15, "#62e6f4", undefined, false, 1);
+        drawPipe([c2 + bw / 2, cy + dy], [c3 - bw / 2, cy + dy * 0.22], false, t, 0.38 + idx * 0.15, "#5c93ff", undefined, false, 1);
+      });
+      drawPipe([c3 + bw / 2, cy], [c4 - bw / 2, cy], false, t, 0.72, "#3ddc84", "rgba(61,220,132,0.36)");
+
+      drawNode(c1, cy, bw, 58, "6:00 AM Cron", "₹0 token cost", "neutral");
+      drawNode(c2, cy - 72, bw, 46, "Vendor Agent", "Live price check", "blue");
+      drawNode(c2, cy, bw, 46, "ERP Agent", "3 overdue (₹4.2L)", "blue");
+      drawNode(c2, cy + 72, bw, 46, "Inbox Agent", "Urgent threads", "blue");
+      drawNode(c3, cy, bw, 62, "Brief Agent", "Ranks + drafts", "ml");
+      drawNode(c4, cy, bw, 62, "8:00 AM Brief", "Summary + drafts", "green");
+    };
+
+    // ── 5. Custom AI (ML) Models Plugged Into Local Agents ────────────────
+    const drawCustomMl = (t: number) => {
+      const mobile = w < 460;
+      if (mobile) {
+        const pad = 14;
+        const iw = w - pad * 2;
+        const half = (iw - 10) / 2;
+        const cx = w / 2;
+        const y1 = 42;
+        const y2 = 122;
+        const y3 = 202;
+        const y4 = h - 42;
+
+        drawPipe([pad + half / 2, y1 + 22], [cx - 26, y2 - 26], true, t, 0.0, "#62e6f4", "rgba(98,230,244,0.36)");
+        drawPipe([pad + half + 10 + half / 2, y1 + 22], [cx + 28, y3 - 24], true, t, 0.25, "#5c93ff");
+        drawPipe([cx - 12, y2 + 26], [cx - 12, y3 - 24], true, t, 0.48, "#62e6f4", "rgba(98,230,244,0.42)", false, 1);
+        drawPipe([cx, y3 + 24], [cx, y4 - 22], true, t, 0.72, "#3ddc84", "rgba(61,220,132,0.38)");
+
+        drawNode(pad + half / 2, y1, half, 44, "Your Past Data", "Stays private", "neutral");
+        drawNode(pad + half + 10 + half / 2, y1, half, 44, "Live Task", "New file / query", "neutral");
+        drawNode(cx, y2, Math.min(iw, 232), 52, "Custom AI Model (ML)", "Trained on your work · 15ms", "ml");
+        drawNode(cx, y3, Math.min(iw, 232), 48, "SphereX Local Agent", "Calls model + cites proof", "blue");
+        drawNode(cx, y4, Math.min(iw, 236), 44, "Higher-Accuracy Action", "You own model weights", "green");
+        return;
+      }
+
+      // Desktop: Top private training track plugs directly into bottom live agent track
+      const c1 = w * 0.14;
+      const c2 = w * 0.44;
+      const c3 = w * 0.78;
+      const bw = Math.min(144, w * 0.23);
+      const topY = h * 0.27;
+      const botY = h * 0.73;
+
+      // Training track (top)
+      drawPipe([c1 + bw / 2, topY], [c2 - bw / 2, topY], false, t, 0.0, "#62e6f4", "rgba(98,230,244,0.36)");
+      // Plugin connection from Custom AI (ML) down into Local Agent
+      drawPipe([c2, topY + 34], [c2, botY - 32], true, t, 0.32, "#62e6f4", "rgba(98,230,244,0.48)", false, 2);
+      // Live task track (bottom)
+      drawPipe([c1 + bw / 2, botY], [c2 - bw / 2, botY], false, t, 0.15, "#5c93ff");
+      drawPipe([c2 + bw / 2, botY], [c3 - bw / 2, botY], false, t, 0.65, "#3ddc84", "rgba(61,220,132,0.38)");
+
+      // Subtle dashed perimeter around Custom AI + Agent
+      rr(c2 - bw / 2 - 14, topY - 42, bw + 28, botY - topY + 84, 16);
+      ctx.strokeStyle = "rgba(98, 230, 244, 0.22)";
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1;
+      ctx.stroke();
       ctx.setLineDash([]);
 
-      // Rotating radar sweep
-      const ang = (t * 0.65) % (Math.PI * 2);
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, rad, ang - 0.55, ang);
-      ctx.closePath();
-      ctx.fillStyle = "rgba(52, 118, 252, 0.12)";
-      ctx.fill();
-
-      const tasks = compact
-        ? [
-            { a: -Math.PI * 0.75, label: "06:00 Index" },
-            { a: -Math.PI * 0.25, label: "07:30 Vendors" },
-            { a: Math.PI * 0.25, label: "08:00 Brief" },
-            { a: Math.PI * 0.75, label: "18:00 Follow-up" },
-          ]
-        : [
-            { a: -Math.PI * 0.78, label: "06:00 Index PDFs" },
-            { a: -Math.PI * 0.22, label: "07:30 Vendor Check" },
-            { a: Math.PI * 0.24, label: "08:00 Briefing" },
-            { a: Math.PI * 0.76, label: "18:00 Follow-ups" },
-          ];
-
-      tasks.forEach((tk) => {
-        const tx = cx + Math.cos(tk.a) * rad;
-        const ty = cy + Math.sin(tk.a) * rad;
-        const diff = Math.abs(((ang - tk.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
-        const lit = diff > Math.PI - 0.7;
-
-        ctx.beginPath();
-        ctx.arc(tx, ty, lit ? 5.5 : 4, 0, Math.PI * 2);
-        ctx.fillStyle = lit ? "#3ddc84" : "#5c93ff";
-        ctx.fill();
-
-        if (compact) {
-          // Place labels cleanly above top nodes and below bottom nodes inside safe margins
-          const isTop = Math.sin(tk.a) < 0;
-          const ly = isTop ? ty - 18 : ty + 18;
-          const lx = Math.max(64, Math.min(w - 64, tx));
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.font = '500 9.5px "JetBrains Mono", monospace';
-          ctx.fillStyle = lit ? "#ffffff" : "#94a3b8";
-          ctx.fillText(tk.label, lx, ly);
-        } else {
-          const lx = tx + (Math.cos(tk.a) >= 0 ? 12 : -12);
-          ctx.textAlign = Math.cos(tk.a) >= 0 ? "left" : "right";
-          ctx.textBaseline = "middle";
-          ctx.font = '500 10.5px "JetBrains Mono", monospace';
-          ctx.fillStyle = lit ? "#ffffff" : "#94a3b8";
-          ctx.fillText(tk.label, lx, ty);
-        }
-      });
-
-      // Center core
-      ctx.beginPath();
-      ctx.arc(cx, cy, 28, 0, Math.PI * 2);
-      ctx.fillStyle = "#111829";
-      ctx.fill();
-      ctx.strokeStyle = "rgba(92, 147, 255, 0.55)";
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-      ctx.textAlign = "center";
-      ctx.font = '700 10.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = "#e2e8f0";
-      ctx.fillText("24×7", cx, cy - 4);
-      ctx.font = '500 9px "JetBrains Mono", monospace';
-      ctx.fillStyle = "#3ddc84";
-      ctx.fillText("₹0", cx, cy + 10);
+      drawNode(c1, topY, bw, 54, "Your Past Data", "Private training", "neutral");
+      drawNode(c2, topY, bw, 66, "Custom AI (ML)", "15ms tool · your weights", "ml", "PLUGGED IN");
+      drawNode(c1, botY, bw, 54, "Live Office Task", "PDF · WA · ERP", "neutral");
+      drawNode(c2, botY, bw, 62, "SphereX Agent", "Calls ML + reasons", "blue");
+      drawNode(c3, botY, bw, 62, "Accurate Action", "Structured + cited", "green");
+      drawNode(c3, topY, bw, 52, "You Own Weights", "Zero cloud lock-in", "green");
+      drawPipe([c2 + bw / 2, topY], [c3 - bw / 2, topY], false, t, 0.5, "#3ddc84", "rgba(61,220,132,0.28)", true, 1);
     };
 
-    const drawVault = (t: number) => {
-      // RouterPlus built-h1 inspired concentric dotted orbit + perimeter shield
-      const cx = w / 2 + (pointer.x > 0 ? ((pointer.x - w / 2) / w) * 14 : 0);
-      const cy = h / 2 + (pointer.y > 0 ? ((pointer.y - h / 2) / h) * 10 : 0);
-      const maxR = w < 440 ? Math.min(w * 0.34, h * 0.37) : Math.min(w, h) * 0.4;
+    // ── 6. Approval-Gated Multi-Tool Execution ────────────────────────────
+    const drawApprovals = (t: number) => {
+      const mobile = w < 460;
+      if (mobile) {
+        const pad = 12;
+        const iw = w - pad * 2;
+        const third = (iw - 14) / 3;
+        const cx = w / 2;
+        const y1 = 42;
+        const y2 = 120;
+        const y3 = 198;
+        const y4 = h - 42;
 
-      // Dotted radial field
-      for (let ring = 1; ring <= 4; ring++) {
-        const r = (maxR * ring) / 4;
-        const dots = ring * 14;
-        for (let d = 0; d < dots; d++) {
-          const a = (d / dots) * Math.PI * 2 + t * 0.08 * (ring % 2 === 0 ? 1 : -1);
-          const dx = cx + Math.cos(a) * r;
-          const dy = cy + Math.sin(a) * r;
-          ctx.fillStyle = ring === 4 ? "rgba(61, 220, 132, 0.35)" : "rgba(92, 147, 255, 0.25)";
-          ctx.fillRect(dx - 1, dy - 1, 2, 2);
-        }
+        [0, 1, 2].forEach((i) => {
+          const nx = pad + third / 2 + i * (third + 7);
+          drawPipe([cx + (i - 1) * 26, y1 + 21], [nx, y2 - 22], true, t, i * 0.14, "#5c93ff", undefined, false, 1);
+          drawPipe([nx, y2 + 22], [cx + (i - 1) * 26, y3 - 24], true, t, 0.38 + i * 0.14, "#ffc24b", "rgba(255,194,75,0.34)", false, 1);
+        });
+        drawPipe([cx, y3 + 24], [cx, y4 - 22], true, t, 0.75, "#3ddc84", "rgba(61,220,132,0.38)");
+
+        drawNode(cx, y1, Math.min(iw, 224), 42, "Staff Request", "Dept RBAC verified", "neutral");
+        drawNode(pad + third / 2, y2, third, 44, "Prices", "Sheet", "blue");
+        drawNode(pad + third + 7 + third / 2, y2, third, 44, "CRM", "12 accts", "blue");
+        drawNode(pad + (third + 7) * 2 + third / 2, y2, third, 44, "Mail", "Drafts", "blue");
+        drawNode(cx, y3, Math.min(iw, 228), 48, "1-Click Manager Gate", "Approve or edit before send", "amber");
+        drawNode(cx, y4, Math.min(iw, 236), 44, "Executed + Audit Log", "Zero unapproved sends", "green");
+        return;
       }
 
-      // Orbiting open-model & security nodes
-      const nodes = [
-        { label: "Gemma", r: maxR * 0.62, speed: 0.25, off: 0 },
-        { label: "Llama", r: maxR * 0.62, speed: 0.25, off: Math.PI * 0.5 },
-        { label: "Qwen", r: maxR * 0.62, speed: 0.25, off: Math.PI },
-        { label: "Mistral", r: maxR * 0.62, speed: 0.25, off: Math.PI * 1.5 },
-        { label: "AES-256", r: maxR * 0.96, speed: -0.14, off: 0.4 },
-        { label: "RBAC", r: maxR * 0.96, speed: -0.14, off: 2.5 },
-        { label: "DPDP", r: maxR * 0.96, speed: -0.14, off: 4.5 },
-      ];
+      const c1 = w * 0.13;
+      const c2 = w * 0.38;
+      const c3 = w * 0.63;
+      const c4 = w * 0.87;
+      const bw = Math.min(126, w * 0.2);
+      const cy = h / 2;
 
-      nodes.forEach((n) => {
-        const a = n.off + t * n.speed;
-        const nx = cx + Math.cos(a) * n.r;
-        const ny = cy + Math.sin(a) * n.r;
-
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(nx, ny);
-        ctx.strokeStyle = "rgba(92, 147, 255, 0.14)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        const pw = n.label.length * 6.5 + 16;
-        rr(nx - pw / 2, ny - 11, pw, 22, 6);
-        ctx.fillStyle = "#0e131e";
-        ctx.fill();
-        ctx.strokeStyle = n.r > maxR * 0.8 ? "rgba(61, 220, 132, 0.48)" : "rgba(92, 147, 255, 0.42)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.font = '600 9.5px "JetBrains Mono", monospace';
-        ctx.fillStyle = n.r > maxR * 0.8 ? "#3ddc84" : "#e2e8f0";
-        ctx.fillText(n.label, nx, ny + 0.5);
+      [-72, 0, 72].forEach((dy, idx) => {
+        drawPipe([c1 + bw / 2, cy + dy * 0.22], [c2 - bw / 2, cy + dy], false, t, idx * 0.14, "#5c93ff", undefined, false, 1);
+        drawPipe([c2 + bw / 2, cy + dy], [c3 - bw / 2, cy + dy * 0.22], false, t, 0.38 + idx * 0.14, "#ffc24b", "rgba(255,194,75,0.34)", false, 1);
       });
+      drawPipe([c3 + bw / 2, cy], [c4 - bw / 2, cy], false, t, 0.74, "#3ddc84", "rgba(61,220,132,0.38)");
 
-      // Center SphereX Hub
-      rr(cx - 42, cy - 20, 84, 40, 10);
-      ctx.fillStyle = "#142240";
-      ctx.fill();
-      ctx.strokeStyle = "#5c93ff";
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.font = '700 11px "JetBrains Mono", monospace';
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText("SphereX", cx, cy);
+      drawNode(c1, cy, bw, 58, "Staff Request", "Dept RBAC check", "neutral");
+      drawNode(c2, cy - 72, bw, 46, "Price Sheet", "Local rates", "blue");
+      drawNode(c2, cy, bw, 46, "Local CRM", "12 renewals", "blue");
+      drawNode(c2, cy + 72, bw, 46, "Mail Drafts", "12 quotes ready", "blue");
+      drawNode(c3, cy, bw, 66, "Manager Gate", "Approve / Edit", "amber", "1-CLICK SIGN-OFF");
+      drawNode(c4, cy, bw, 62, "Sent + Audit", "Immutable log", "green");
     };
 
     const draw = (now: number) => {
@@ -531,7 +609,7 @@ export function BuiltStage() {
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, w, h);
 
-      // Hairline dot backdrop
+      // Subtle hairline dot grid
       for (let gx = 16; gx < w; gx += 26) {
         for (let gy = 16; gy < h; gy += 26) {
           ctx.fillStyle = "rgba(148, 163, 184, 0.06)";
@@ -540,10 +618,12 @@ export function BuiltStage() {
       }
 
       const tab = TABS[activeRef.current].id;
-      if (tab === "docs") drawDocs(t);
+      if (tab === "audit") drawAudit(t);
+      else if (tab === "finance") drawFinance(t);
       else if (tab === "whatsapp") drawWhatsapp(t);
       else if (tab === "agents") drawAgents(t);
-      else drawVault(t);
+      else if (tab === "custom-ml") drawCustomMl(t);
+      else drawApprovals(t);
 
       ctx.restore();
     };
@@ -574,8 +654,6 @@ export function BuiltStage() {
       io.disconnect();
       window.removeEventListener("resize", onWinResize);
       window.removeEventListener("orientationchange", onWinResize);
-      canvas.removeEventListener("pointermove", onMove);
-      canvas.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 
@@ -583,7 +661,7 @@ export function BuiltStage() {
 
   return (
     <div className="mk-built" ref={stageRef}>
-      <div className="mk-built-tabs" role="tablist" aria-label="Core SphereX capabilities">
+      <div className="mk-built-tabs" role="tablist" aria-label="SphereX multi-step office workflows">
         {TABS.map((tab, i) => {
           const isSelected = i === active;
           return (
@@ -601,7 +679,7 @@ export function BuiltStage() {
               }}
             >
               <div className="mk-built-tab-head">
-                <tab.Icon size={17} aria-hidden="true" />
+                <tab.Icon size={16} aria-hidden="true" />
                 <strong>{tab.title}</strong>
               </div>
               <span className="mk-built-tab-tag mk-mono">{tab.tag}</span>
@@ -610,7 +688,12 @@ export function BuiltStage() {
         })}
       </div>
 
-      <div className="mk-built-stage" id="built-stage-panel" role="tabpanel" aria-labelledby={`built-tab-${current.id}`}>
+      <div
+        className="mk-built-stage"
+        id="built-stage-panel"
+        role="tabpanel"
+        aria-labelledby={`built-tab-${current.id}`}
+      >
         <div className="mk-built-bar">
           <span className="mk-mono">{current.badge}</span>
           <span className="mk-window-status mk-mono">
@@ -619,7 +702,12 @@ export function BuiltStage() {
         </div>
 
         <div className="mk-built-canvas-wrap">
-          <canvas ref={canvasRef} className="mk-built-canvas" aria-hidden="true" />
+          <canvas
+            ref={canvasRef}
+            className="mk-built-canvas"
+            role="img"
+            aria-label={`Live multi-step workflow diagram for ${current.title}`}
+          />
         </div>
 
         <div className="mk-built-readout">
@@ -638,4 +726,3 @@ export function BuiltStage() {
     </div>
   );
 }
-

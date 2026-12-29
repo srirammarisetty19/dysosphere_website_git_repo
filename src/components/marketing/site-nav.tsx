@@ -93,7 +93,7 @@ export function SiteNav() {
           <div className="mk-container mk-banner-inner">
             <span className="mk-banner-tag">Pilot</span>
             <p className="mk-banner-text">
-              30-day office pilots from <strong>₹50,000</strong>. Full refund if we miss the agreed goals.
+              30-day office pilots from <strong>₹25,000</strong> (your server) or <strong>₹50,000</strong> (with our hardware). Full refund if goals miss.
             </p>
             <Link href={`${GET_STARTED_HREF}?plan=pilot`} className="mk-banner-link" id="banner-pilot">
               Get started <ArrowRight size={13} />

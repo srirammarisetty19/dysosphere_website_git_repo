@@ -28,21 +28,21 @@ const INTENSITIES: Record<
     queriesPerDay: 12,
     tokensIn: 4000,
     tokensOut: 800,
-    seatInrMonth: 1800,
+    seatInrMonth: 1750,
   },
   daily: {
     label: "Docs & daily work",
     queriesPerDay: 25,
     tokensIn: 8000,
     tokensOut: 1200,
-    seatInrMonth: 2200,
+    seatInrMonth: 2000,
   },
   agents: {
     label: "24×7 Agents & WA",
     queriesPerDay: 45,
     tokensIn: 12000,
     tokensOut: 1500,
-    seatInrMonth: 2500,
+    seatInrMonth: 2250,
   },
 };
 
@@ -453,7 +453,7 @@ export function RoiCalculator() {
         </div>
         <div className="mk-roi-cta-cell">
           <Link href={`${GET_STARTED_HREF}?plan=pilot`} className="mk-btn mk-btn-primary mk-btn-md" id="roi-start-pilot">
-            Start a ₹50K pilot <ArrowRight size={15} className="mk-arrow" />
+            Start a ₹25K pilot <ArrowRight size={15} className="mk-arrow" />
           </Link>
         </div>
       </div>
